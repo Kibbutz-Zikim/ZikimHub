@@ -1,0 +1,54 @@
+# PR gate (ADR 0010). Every job must pass before merging to main.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint, types, translations, tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4 # version comes from package.json "packageManager"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Formatting
+        run: pnpm format:check
+
+      - name: Lint (incl. sub-app import boundaries, no hard-coded text)
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Translations complete (he, en, es, pt)
+        run: pnpm check:i18n
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Build (dev, includes dev-only apps)
+        run: pnpm build
+        env:
+          VITE_HUB_ENV: dev
+
+      - name: Build (prod)
+        run: pnpm build

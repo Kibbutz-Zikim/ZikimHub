@@ -1,0 +1,32 @@
+/* Global accessibility styles for the hub and every sub-app (ADR 0009). */
+
+:root {
+  --zikim-touch-target: 48px;
+}
+
+/* Unselected segmented-control options: keep them readable, not pale grey. */
+.mantine-SegmentedControl-label {
+  color: var(--mantine-color-text);
+}
+
+/* Strong, always-visible keyboard focus. */
+:focus-visible {
+  outline: 3px solid var(--mantine-color-zikim-9);
+  outline-offset: 2px;
+}
+
+/* High-contrast mode: colour variables come from ZikimProvider; these add strong borders. */
+html[data-contrast='high'] .mantine-Card-root,
+html[data-contrast='high'] .mantine-Paper-root {
+  border: 2px solid #000;
+}
+
+/* Respect people who ask their device for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

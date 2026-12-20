@@ -1,0 +1,7 @@
+{
+  "title": "Olá!",
+  "today": "Hoje é {{date}}",
+  "wave": "Acenar",
+  "count_one": "Você acenou uma vez",
+  "count_other": "Você acenou {{count}} vezes"
+}

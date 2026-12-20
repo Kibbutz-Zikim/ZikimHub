@@ -1,0 +1,38 @@
+{
+  "appName": "ZikimHub",
+  "skipToContent": "דילוג לתוכן הראשי",
+  "devEnvironment": "סביבת פיתוח",
+  "loading": "טוען…",
+  "goHome": "חזרה לדף הבית",
+  "notFoundTitle": "הדף הזה לא קיים",
+  "nav": {
+    "settings": "הגדרות"
+  },
+  "launcher": {
+    "title": "האפליקציות שלנו",
+    "emptyTitle": "עדיין אין כאן אפליקציות",
+    "emptyMessage": "אפליקציות חדשות יופיעו כאן ברגע שיתווספו."
+  },
+  "settings": {
+    "title": "הגדרות",
+    "language": "שפה",
+    "textSize": "גודל טקסט",
+    "textSizes": {
+      "normal": "רגיל",
+      "large": "גדול",
+      "xlarge": "גדול מאוד"
+    },
+    "textSizeSample": "כך ייראה הטקסט באפליקציה.",
+    "contrast": "ניגודיות",
+    "contrasts": {
+      "normal": "רגילה",
+      "high": "גבוהה"
+    }
+  },
+  "app": {
+    "notFoundTitle": "לא מצאנו את האפליקציה",
+    "notFoundMessage": "ייתכן שהיא הוסרה, או שהקישור שגוי.",
+    "crashedTitle": "משהו השתבש באפליקציה הזאת",
+    "crashedMessage": "שאר האפליקציות ממשיכות לעבוד כרגיל. אפשר לחזור לדף הבית ולנסות שוב מאוחר יותר."
+  }
+}

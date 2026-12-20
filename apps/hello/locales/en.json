@@ -1,0 +1,7 @@
+{
+  "title": "Hello!",
+  "today": "Today is {{date}}",
+  "wave": "Wave hello",
+  "count_one": "You waved once",
+  "count_other": "You waved {{count}} times"
+}

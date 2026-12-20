@@ -1,0 +1,20 @@
+{
+  "slug": "hello",
+  "kind": "internal",
+  "name": {
+    "he": "שלום",
+    "en": "Hello",
+    "es": "Hola",
+    "pt": "Olá"
+  },
+  "description": {
+    "he": "אפליקציית בדיקה של ההאב",
+    "en": "The hub's test app",
+    "es": "Aplicación de prueba del hub",
+    "pt": "Aplicativo de teste do hub"
+  },
+  "icon": "👋",
+  "sdkVersion": "0.1.0",
+  "environments": ["dev"],
+  "roles": ["member", "child"]
+}

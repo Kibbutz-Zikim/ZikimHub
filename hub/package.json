@@ -1,0 +1,23 @@
+{
+  "name": "@zikim/hub",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/rubik": "^5.3.1",
+    "@mantine/core": "^9.9.1",
+    "@tabler/icons-react": "^3.60.0",
+    "@zikim/sdk": "workspace:*",
+    "@zikim/ui": "workspace:*",
+    "i18next": "^27.2.15",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-i18next": "^18.0.3",
+    "react-router": "^8.5.5"
+  }
+}

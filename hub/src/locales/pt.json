@@ -1,0 +1,38 @@
+{
+  "appName": "ZikimHub",
+  "skipToContent": "Pular para o conteúdo principal",
+  "devEnvironment": "Desenvolvimento",
+  "loading": "Carregando…",
+  "goHome": "Voltar ao início",
+  "notFoundTitle": "Esta página não existe",
+  "nav": {
+    "settings": "Configurações"
+  },
+  "launcher": {
+    "title": "Nossos aplicativos",
+    "emptyTitle": "Ainda não há aplicativos",
+    "emptyMessage": "Novos aplicativos aparecerão aqui assim que forem adicionados."
+  },
+  "settings": {
+    "title": "Configurações",
+    "language": "Idioma",
+    "textSize": "Tamanho do texto",
+    "textSizes": {
+      "normal": "Normal",
+      "large": "Grande",
+      "xlarge": "Muito grande"
+    },
+    "textSizeSample": "É assim que o texto vai aparecer no aplicativo.",
+    "contrast": "Contraste",
+    "contrasts": {
+      "normal": "Normal",
+      "high": "Alto"
+    }
+  },
+  "app": {
+    "notFoundTitle": "Não encontramos este aplicativo",
+    "notFoundMessage": "Ele pode ter sido removido, ou o link está errado.",
+    "crashedTitle": "Algo deu errado neste aplicativo",
+    "crashedMessage": "Todos os outros aplicativos continuam funcionando. Você pode voltar ao início e tentar novamente mais tarde."
+  }
+}

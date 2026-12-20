@@ -1,0 +1,40 @@
+# ZikimHub: notes for agents working on the hub itself
+
+These notes are for work on the **hub platform**. Hackathon participants building a sub-app use the integration skill in `.claude/skills/` (coming soon) instead.
+
+## Read first
+
+- Decisions: `docs/adr/`. Follow them. To change one, propose a new ADR rather than silently deviating.
+- Open questions: `docs/open-topics.md`. Don't decide these on your own.
+- Budget is **$0**: anything that could add cost or approach a free-tier limit must be flagged (`docs/cost-watch.md`).
+
+## Non-negotiables
+
+- **No personal data in the repo**: no real names, emails or phones in code, seeds, tests, fixtures, issues or screenshots.
+- Every user-visible string is translated into `he`, `en`, `es` and `pt`. Hebrew is the default and right-to-left.
+- Sub-apps never see emails or phones. The SDK exposes only ID, display name, avatar, roles and locale.
+- Every database table has RLS turned on. Sub-app tables live in the `app_<slug>` schema.
+- UI goes through `packages/ui` (accessible, RTL-ready). No icon-only actions; touch targets of at least 48 px.
+- Keep `docs/` up to date when behavior changes, especially the DR runbook and the SDK CHANGELOG/CATALOG.
+
+## Environment
+
+- Windows dev machine; Node 24, pnpm 10. No Docker, so use the shared dev Supabase project, not a local stack.
+
+## Commands
+
+```
+pnpm install            # once
+pnpm dev                # hub at http://localhost:5173 (dev environment, includes dev-only apps)
+pnpm run check          # everything CI runs: format, lint, typecheck, translations, tests, build
+pnpm test               # unit tests only
+pnpm check:i18n         # translation completeness only
+```
+
+## How sub-apps are wired
+
+- `hub/build/zikimApps.ts` (a Vite plugin) discovers `apps/*/manifest.json` at build time and generates
+  `virtual:zikim-apps`. Apps whose `environments` don't include the build's environment are not imported at all.
+  An invalid manifest fails the build. Restart `pnpm dev` after adding a new app folder.
+- The hub loads each app lazily, inside an error boundary, with its translations under the namespace `app.<slug>`.
+- `apps/hello` is a dev-only test fixture for the hub. It is not the participant demo app.
