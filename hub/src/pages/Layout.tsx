@@ -41,10 +41,10 @@ export function Layout({ env, children }: { env: HubEnvironment; children: React
               <Anchor component={Link} to="/" underline="never" c="inherit">
                 <Group gap="xs" wrap="nowrap">
                   <img
-                    src={`${import.meta.env.BASE_URL}favicon.svg`}
+                    src={`${import.meta.env.BASE_URL}brand/zikim-mark.svg`}
                     alt=""
-                    width={40}
-                    height={40}
+                    width={44}
+                    height={44}
                   />
                   <Text fw={700} fz="lg" c="zikim.8">
                     {t('appName')}
