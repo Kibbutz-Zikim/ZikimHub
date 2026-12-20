@@ -40,7 +40,12 @@ export function Layout({ env, children }: { env: HubEnvironment; children: React
             <Group gap="sm" wrap="nowrap">
               <Anchor component={Link} to="/" underline="never" c="inherit">
                 <Group gap="xs" wrap="nowrap">
-                  <img src="/favicon.svg" alt="" width={40} height={40} />
+                  <img
+                    src={`${import.meta.env.BASE_URL}favicon.svg`}
+                    alt=""
+                    width={40}
+                    height={40}
+                  />
                   <Text fw={700} fz="lg" c="zikim.8">
                     {t('appName')}
                   </Text>

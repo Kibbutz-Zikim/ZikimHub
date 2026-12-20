@@ -16,7 +16,7 @@ import { HUB_ENV } from './env';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
       <Hub i18n={createHubI18n()} apps={buildRegistry()} env={HUB_ENV} />
     </BrowserRouter>
   </StrictMode>,
