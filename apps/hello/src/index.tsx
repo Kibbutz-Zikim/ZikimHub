@@ -13,7 +13,7 @@ export default function HelloApp() {
   return (
     <Page>
       <PageHeader title={t('title')} onBack={() => navigate('/')} />
-      <Card withBorder padding="lg" radius="lg">
+      <Card>
         <Stack gap="md">
           <Text>{t('today', { date: format.date(new Date(), { dateStyle: 'full' }) })}</Text>
           <Text fz="xl" fw={600}>

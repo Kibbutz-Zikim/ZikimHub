@@ -5,9 +5,17 @@ export {
   Page,
   PageHeader,
   AppTile,
+  Hero,
+  IconBubble,
+  OptionCard,
+  Section,
   StateMessage,
   type PageHeaderProps,
   type AppTileProps,
+  type HeroProps,
+  type IconBubbleProps,
+  type OptionCardProps,
+  type SectionProps,
   type StateMessageProps,
 } from './components';
 

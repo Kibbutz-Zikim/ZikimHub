@@ -15,6 +15,7 @@ These notes are for work on the **hub platform**. Hackathon participants buildin
 - Sub-apps never see emails or phones. The SDK exposes only ID, display name, avatar, roles and locale.
 - Every database table has RLS turned on. Sub-app tables live in the `app_<slug>` schema.
 - UI goes through `packages/ui` (accessible, RTL-ready). No icon-only actions; touch targets of at least 48 px.
+  For any visual or UX work, follow the `zikim-ui-ux` skill in `.claude/skills/`.
 - Keep `docs/` up to date when behavior changes, especially the DR runbook and the SDK CHANGELOG/CATALOG.
 
 ## Environment

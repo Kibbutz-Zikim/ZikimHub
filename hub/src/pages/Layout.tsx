@@ -1,47 +1,56 @@
 import type { ReactNode } from 'react';
-import { Anchor, Badge, Box, Button, Container, Group, Text } from '@mantine/core';
+import { Anchor, Box, Button, Container, Group, Text } from '@mantine/core';
 import { IconSettings } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import type { HubEnvironment } from '@zikim/sdk';
 
 export function Layout({ env, children }: { env: HubEnvironment; children: ReactNode }) {
   const { t } = useTranslation('hub');
   const navigate = useNavigate();
+  const onSettings = useLocation().pathname === '/settings';
   return (
     <>
       <Anchor
         href="#main"
-        style={{ position: 'absolute', insetInlineStart: -9999 }}
+        style={{ position: 'absolute', insetInlineStart: -9999, zIndex: 300 }}
         onFocus={(e) => (e.currentTarget.style.insetInlineStart = '8px')}
         onBlur={(e) => (e.currentTarget.style.insetInlineStart = '-9999px')}
       >
         {t('skipToContent')}
       </Anchor>
+      {env === 'dev' && (
+        <Text ta="center" fz="sm" fw={600} py={4} bg="sand.2" c="sand.9">
+          {t('devEnvironment')}
+        </Text>
+      )}
       <Box
         component="header"
-        style={{ borderBottom: '1px solid var(--mantine-color-default-border)' }}
+        bg="var(--mantine-color-body)"
+        style={{
+          position: 'sticky',
+          top: 0,
+          zIndex: 100,
+          boxShadow: 'var(--mantine-shadow-xs)',
+          borderBottom: '1px solid var(--mantine-color-sand-2)',
+        }}
       >
-        <Container size="md" py="sm" px="md">
-          <Group justify="space-between" wrap="nowrap">
+        <Container size="md" py="xs" px="md">
+          <Group justify="space-between" wrap="wrap" gap="xs">
             <Group gap="sm" wrap="nowrap">
               <Anchor component={Link} to="/" underline="never" c="inherit">
                 <Group gap="xs" wrap="nowrap">
                   <img src="/favicon.svg" alt="" width={40} height={40} />
-                  <Text fw={700} fz="xl">
+                  <Text fw={700} fz="lg" c="zikim.8">
                     {t('appName')}
                   </Text>
                 </Group>
               </Anchor>
-              {env === 'dev' && (
-                <Badge color="orange" variant="light" size="lg">
-                  {t('devEnvironment')}
-                </Badge>
-              )}
             </Group>
             <Button
-              variant="light"
+              variant={onSettings ? 'light' : 'subtle'}
               size="md"
+              aria-current={onSettings ? 'page' : undefined}
               leftSection={<IconSettings size={22} aria-hidden />}
               onClick={() => navigate('/settings')}
             >
@@ -50,7 +59,7 @@ export function Layout({ env, children }: { env: HubEnvironment; children: React
           </Group>
         </Container>
       </Box>
-      <main id="main" tabIndex={-1}>
+      <main id="main" tabIndex={-1} style={{ scrollMarginTop: '5rem' }}>
         {children}
       </main>
     </>

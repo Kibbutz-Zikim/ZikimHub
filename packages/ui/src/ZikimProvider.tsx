@@ -16,18 +16,27 @@ const ROOT_FONT_SIZE: Record<TextSize, string> = {
 };
 
 /**
- * Colour variables Mantine doesn't take from the theme. Mantine's default "dimmed"
- * grey is about 3.3:1 on white; ours is about 6:1 (WCAG AA). High contrast goes further.
+ * Colour variables Mantine doesn't take from the theme (values from the sand palette).
+ * `--mantine-color-body` stays white because cards, inputs and menus use it; the warm page
+ * background is `--zikim-page-bg`. Text: about 14:1, dimmed: about 6:1, control borders:
+ * about 3.3:1 (WCAG AA). High contrast goes further.
  */
 const normalColors: CSSVariablesResolver = () => ({
   variables: {},
-  light: { '--mantine-color-dimmed': '#565e66' },
+  light: {
+    '--zikim-page-bg': '#faf6ef',
+    '--mantine-color-text': '#2a2520',
+    '--mantine-color-dimmed': '#655b4f',
+    '--mantine-color-default-border': '#9c8b70',
+    '--mantine-color-placeholder': '#7d7060',
+  },
   dark: {},
 });
 
 const highContrastColors: CSSVariablesResolver = () => ({
   variables: {},
   light: {
+    '--zikim-page-bg': '#ffffff',
     '--mantine-color-text': '#000000',
     '--mantine-color-body': '#ffffff',
     '--mantine-color-dimmed': '#1a1a1a',

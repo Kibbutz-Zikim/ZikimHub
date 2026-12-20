@@ -11,19 +11,33 @@
   "launcher": {
     "title": "האפליקציות שלנו",
     "emptyTitle": "עדיין אין כאן אפליקציות",
-    "emptyMessage": "אפליקציות חדשות יופיעו כאן ברגע שיתווספו."
+    "emptyMessage": "אפליקציות חדשות יופיעו כאן ברגע שיתווספו.",
+    "greeting": {
+      "morning": "בוקר טוב",
+      "afternoon": "צהריים טובים",
+      "evening": "ערב טוב",
+      "night": "לילה טוב"
+    },
+    "tagline": "כל מה שקורה בזיקים, במקום אחד",
+    "moreTitle": "עוד בדרך",
+    "moreMessage": "אפליקציות חדשות מהקהילה יופיעו כאן."
   },
   "settings": {
     "title": "הגדרות",
+    "autoSaved": "השינויים נשמרים אוטומטית.",
     "language": "שפה",
+    "languageHint": "באיזו שפה להציג את האפליקציה.",
     "textSize": "גודל טקסט",
+    "textSizeHint": "אפשר להגדיל את כל הטקסט באפליקציה.",
     "textSizes": {
       "normal": "רגיל",
       "large": "גדול",
       "xlarge": "גדול מאוד"
     },
     "textSizeSample": "כך ייראה הטקסט באפליקציה.",
+    "textSizeGlyph": "אב",
     "contrast": "ניגודיות",
+    "contrastHint": "ניגודיות גבוהה מקלה על הקריאה.",
     "contrasts": {
       "normal": "רגילה",
       "high": "גבוהה"

@@ -78,10 +78,14 @@ describe('Hub', () => {
   it('scales text and turns on high contrast', async () => {
     const user = userEvent.setup();
     renderHub('/settings');
-    await user.click(screen.getByRole('radio', { name: 'גדול מאוד' }));
-    await user.click(screen.getByRole('radio', { name: 'גבוהה' }));
+    await user.click(screen.getByRole('button', { name: 'גדול מאוד' }));
+    await user.click(screen.getByRole('button', { name: 'גבוהה' }));
     await waitFor(() => expect(document.documentElement.style.fontSize).toBe('137.5%'));
     expect(document.documentElement.dataset.contrast).toBe('high');
+    expect(screen.getByRole('button', { name: 'גדול מאוד' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
   });
 
   it('opens a sub-app', async () => {

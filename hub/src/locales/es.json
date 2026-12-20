@@ -11,19 +11,33 @@
   "launcher": {
     "title": "Nuestras aplicaciones",
     "emptyTitle": "Todavía no hay aplicaciones",
-    "emptyMessage": "Las nuevas aplicaciones aparecerán aquí en cuanto se agreguen."
+    "emptyMessage": "Las nuevas aplicaciones aparecerán aquí en cuanto se agreguen.",
+    "greeting": {
+      "morning": "Buenos días",
+      "afternoon": "Buenas tardes",
+      "evening": "Buenas noches",
+      "night": "Buenas noches"
+    },
+    "tagline": "Todo lo que pasa en Zikim, en un solo lugar",
+    "moreTitle": "Vienen más",
+    "moreMessage": "Aquí aparecerán nuevas apps de la comunidad."
   },
   "settings": {
     "title": "Ajustes",
+    "autoSaved": "Los cambios se guardan automáticamente.",
     "language": "Idioma",
+    "languageHint": "Elige el idioma de la app.",
     "textSize": "Tamaño del texto",
+    "textSizeHint": "Agranda todo el texto de la app.",
     "textSizes": {
       "normal": "Normal",
       "large": "Grande",
       "xlarge": "Muy grande"
     },
     "textSizeSample": "Así se verá el texto en la aplicación.",
+    "textSizeGlyph": "Aa",
     "contrast": "Contraste",
+    "contrastHint": "El contraste alto facilita la lectura.",
     "contrasts": {
       "normal": "Normal",
       "high": "Alto"
