@@ -4,7 +4,7 @@ Everything a sub-app can use, with an example. **Check here before building anyt
 (ADR 0012). If something you need is missing, see "Needing something the SDK doesn't have" in the
 `zikim-app` skill.
 
-Current version: **SDK 0.2.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
+Current version: **SDK 0.3.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## `@zikim/sdk`
 
@@ -26,6 +26,22 @@ Current version: **SDK 0.2.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
 | `useCurrentUser()`       | `{ id, displayName, avatarUrl, roles, isAppAdmin }`, or `null` when sign-in is off. Never an email or phone. | `const me = useCurrentUser(); me?.isAppAdmin && <AdminTools />`                                                                          |
 | `CurrentUser`            | Type of the value above.                                                                                     |                                                                                                                                          |
 | `UserContext`, `HubUser` | For tests only: provide a fake signed-in person.                                                             | `<UserContext.Provider value={{ id: 'u1', displayName: 'Tester', avatarUrl: null, kind: 'member', isHubAdmin: false, appAdminOf: [] }}>` |
+
+### Saving and sharing data (ADR 0015)
+
+Records are JSON objects (up to about 16 KB) in named collections of your app. No SQL, no setup.
+
+| Export                                    | What it does                                                                                          | Example                                                           |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `useCollection<T>(name)`                  | `list(options)`, `get(id)`, `add(data, { visibility })`, `update(id, data)`, `remove(id)`; all async. | `await useCollection<Shape>('shapes').add({ kind: 'circle' })`    |
+| `useRecords<T>(name, opts)`               | Loads a list for you: `{ status, records, reload }`, status `loading`, `ready` or `error`.            | `const { status, records, reload } = useRecords<Shape>('shapes')` |
+| `ListOptions`                             | `mine`, `where` (data contains, e.g. `{ kind: 'circle' }`), `order` (`newest`/`oldest`), `limit`.     | `useRecords('shapes', { mine: true, order: 'oldest' })`           |
+| `AppRecord<T>`                            | `id`, `data`, `ownerId`, `ownerName`, `isMine`, `visibility`, `createdAt`, `updatedAt`.               | `record.isMine && <Button>…</Button>`                             |
+| `Visibility`                              | `members` (everyone signed in reads it) or `private` (only the owner and your app's admins).          | `add(data, { visibility: 'private' })`                            |
+| `DataContext`, `createLocalDataBackend()` | For tests only: an in-browser store.                                                                  | `<DataContext.Provider value={createLocalDataBackend('u1')}>`     |
+
+Only the owner or an app admin can change or remove a record. Never store secrets or contact
+details in records: any app the person uses could read what they can read.
 
 ### Translations
 
@@ -94,5 +110,5 @@ Actions and inputs: `Button`, `TextInput`, `Textarea`, `NumberInput`, `Select`, 
 Feedback and structure: `Alert`, `Loader`, `Skeleton`, `Modal`, `Tabs`, `Table`, `Image`.
 
 Not available yet: icons, Avatar, Chip, Menu, toast notifications, Accordion, date picker, image
-picker. Also not yet in the SDK: data storage, navigation, uploads, notifications.
+picker. Also not yet in the SDK: navigation, uploads, notifications.
 See the `zikim-app` skill's `not-yet` reference for what to do meanwhile.

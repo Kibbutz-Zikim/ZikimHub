@@ -5,3 +5,4 @@ export * from './format';
 export * from './app';
 export * from './version';
 export * from './user';
+export * from './data';

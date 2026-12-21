@@ -14,7 +14,7 @@
     "pt": "Veja e teste o que o SDK e os componentes fazem"
   },
   "icon": "🧭",
-  "sdkVersion": "0.2.0",
+  "sdkVersion": "0.3.0",
   "environments": ["dev"],
   "roles": ["member"]
 }

@@ -1,6 +1,15 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
 import type { Session, SupabaseClient } from '@supabase/supabase-js';
-import { UserContext, type HubRole, type HubUser } from '@zikim/sdk';
+import { DataContext, UserContext, type HubRole, type HubUser } from '@zikim/sdk';
+import { createSupabaseDataBackend } from '../data/supabaseData';
 
 /**
  * `disabled`: no backend for this build (tests, or sign-in switched off for a showcase).
@@ -113,10 +122,18 @@ export function AuthProvider({
   else if (!user || user.id !== userId) status = 'loading';
   else status = 'signedIn';
 
+  // Signed in: the record store goes to the database. Sign-in off: null, so the SDK falls back
+  // to its local stand-in (data stays in this browser).
+  const signedInId = status === 'signedIn' ? userId : undefined;
+  const data = useMemo(
+    () => (client && signedInId ? createSupabaseDataBackend(client, signedInId) : null),
+    [client, signedInId],
+  );
+
   return (
     <AuthContext.Provider value={{ status, user, client, signOut, retry }}>
       <UserContext.Provider value={status === 'signedIn' ? user : null}>
-        {children}
+        <DataContext.Provider value={data}>{children}</DataContext.Provider>
       </UserContext.Provider>
     </AuthContext.Provider>
   );

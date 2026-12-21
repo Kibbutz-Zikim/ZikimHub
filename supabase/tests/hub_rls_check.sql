@@ -59,14 +59,58 @@ begin
   exception when insufficient_privilege then failed := true;
   end;
   assert failed, 'a member can add to the allowlist';
-  assert not hub.is_hub_admin(), 'a member is reported as hub admin';
+  assert not hub_internal.is_hub_admin(), 'a member is reported as hub admin';
+
+  -- 2b. The record store (ADR 0015), still as member A, then as member B.
+  insert into hub.app_records (app_slug, collection, visibility, data)
+    values ('rls-test', 'things', 'members', '{"n": 1}'), ('rls-test', 'things', 'private', '{"n": 2}');
+  select count(*) into n from hub.app_records where app_slug = 'rls-test' and owner_id = a;
+  assert n = 2, 'a member cannot add records as themselves';
+
+  perform set_config('request.jwt.claims', json_build_object('sub', b, 'role', 'authenticated')::text, true);
+  select count(*) into n from hub.app_records where app_slug = 'rls-test';
+  assert n = 1, 'another member sees a private record (or not the shared one)';
+  update hub.app_records set data = '{"n": 99}' where app_slug = 'rls-test';
+  get diagnostics n = row_count;
+  assert n = 0, 'a member can change someone else''s record';
+  delete from hub.app_records where app_slug = 'rls-test';
+  get diagnostics n = row_count;
+  assert n = 0, 'a member can remove someone else''s record';
+  begin
+    insert into hub.app_records (app_slug, collection, owner_id) values ('rls-test', 'things', a);
+    failed := false;
+  exception when insufficient_privilege then failed := true;
+  end;
+  assert failed, 'a member can add a record in someone else''s name';
+  insert into hub.app_records (app_slug, collection, data) values ('rls-test', 'things', '{"n": 3}');
+  begin
+    update hub.app_records set app_slug = 'other-app' where app_slug = 'rls-test' and owner_id = b;
+    failed := false;
+  exception when insufficient_privilege then failed := true;
+  end;
+  assert failed, 'a record can be moved to another app';
+
+  -- B as app admin of rls-test: sees and manages everything in that app only.
+  execute 'reset role';
+  insert into hub.app_admins (app_slug, user_id) values ('rls-test', b);
+  execute 'set local role authenticated';
+  select count(*) into n from hub.app_records where app_slug = 'rls-test';
+  assert n = 3, 'an app admin cannot see all of their app''s records';
+  update hub.app_records set data = '{"n": 0}' where app_slug = 'rls-test' and owner_id = a;
+  get diagnostics n = row_count;
+  assert n = 2, 'an app admin cannot moderate records in their app';
+  assert hub_internal.is_app_admin('rls-test') and not hub_internal.is_app_admin('other-app'),
+    'app admin rights leak to other apps';
+
+  -- Back to A for the next section.
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
 
   -- 3. As an owner (granted directly, as the migration owner would).
   execute 'reset role';
   insert into hub.hub_admins (user_id, level) values (a, 'owner');
   execute 'set local role authenticated';
 
-  assert hub.is_hub_owner(), 'owner not recognised';
+  assert hub_internal.is_hub_owner(), 'owner not recognised';
   select count(*) into n from hub.allowed_identities where email like 'rls-%@example.test';
   assert n = 2, 'an owner cannot read the allowlist';
   insert into hub.hub_admins (user_id, level, granted_by) values (b, 'admin', a);
@@ -90,6 +134,8 @@ begin
 
   -- Cleanup.
   execute 'reset role';
+  delete from hub.app_records where app_slug = 'rls-test';
+  delete from hub.app_admins where app_slug = 'rls-test';
   delete from auth.users where id in (a, b);
   delete from hub.allowed_identities where email like 'rls-%@example.test';
   raise notice 'All hub RLS checks passed.';

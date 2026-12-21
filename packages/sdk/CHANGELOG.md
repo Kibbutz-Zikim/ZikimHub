@@ -4,6 +4,33 @@ Written for the agents and people who build sub-apps (ADR 0012). Each entry says
 to update your app, and gives an example. Before working on an app, read every entry newer than
 its `manifest.json` `sdkVersion`, then set `sdkVersion` to the newest version.
 
+## 0.3.0 (2026-12-21)
+
+- **New: saving and sharing data** (ADR 0015). No SQL: records are JSON objects in named
+  collections of your app.
+  - `useCollection<T>(name)` → `list(options)`, `get(id)`, `add(data, { visibility })`,
+    `update(id, data)`, `remove(id)`.
+  - `useRecords<T>(name, options)` → `{ status: 'loading' | 'ready' | 'error', records, reload }`,
+    the easy way to show a list without lint trouble.
+  - Each record has `id`, `data`, `ownerId`, `ownerName`, `isMine`, `visibility`, `createdAt`,
+    `updatedAt`. `visibility` is `members` (everyone signed in can read) or `private` (only the
+    owner and your app's admins). Only the owner or an app admin can change or remove a record.
+  - Without sign-in (tests, the public showcase) records stay in the browser, so your app works
+    the same.
+- **For tests:** `DataContext` and `createLocalDataBackend()`.
+
+How to update: move the data in your `src/data.ts` stand-in to `useCollection`, and replace
+hand-written loading effects with `useRecords`. Set `"sdkVersion": "0.3.0"`.
+
+```tsx
+const fruit = useCollection<{ name: string }>('fruit');
+const { status, records, reload } = useRecords<{ name: string }>('fruit');
+async function addApple() {
+  await fruit.add({ name: 'apple' });
+  reload();
+}
+```
+
 ## 0.2.0 (2026-12-21)
 
 - **New: `useCurrentUser()`** returns the signed-in person: `{ id, displayName, avatarUrl, roles,

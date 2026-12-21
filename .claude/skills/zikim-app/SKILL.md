@@ -50,14 +50,14 @@ Full details (manifest fields, validation rules, what the hub does for you):
    visual and text decision (it covers layout, states, all ages, writing, RTL).
 4. **Write every text in all four languages** as you go, not at the end:
    `references/translations.md`.
-5. **Keep data behind one module** (`src/data.ts`). The SDK has no data or user API yet
-   (see below), so start with demo data there; switching later then touches one file.
+5. **Save data with `useCollection` / `useRecords`** (no SQL). Put collection names and record
+   types in one module (`src/data.ts`) so the rest of the app stays simple.
 6. **Check it like a resident would** and run the checks: `references/testing-and-preview.md`.
 7. **Submit:** work on a branch named after your app, open a pull request that says what the app does and how you checked it
    (languages, text sizes, contrast). Only change files inside `apps/<slug>/`. If you need something from the hub, see
    "Needing something the SDK doesn't have" below.
 
-## What the SDK and kit give you today (SDK 0.2.0)
+## What the SDK and kit give you today (SDK 0.3.0)
 
 | Need                                  | Use                                                                                                                      |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
@@ -67,6 +67,7 @@ Full details (manifest fields, validation rules, what the hub does for you):
 | Text direction for a language         | `directionOf(locale)` → `'rtl' \| 'ltr'`                                                                                 |
 | Your manifest and URL path            | `const { manifest, basePath } = useApp();`                                                                               |
 | Who is signed in (no email, ever)     | `const me = useCurrentUser();` → `me?.displayName`, `me?.roles`, `me?.isAppAdmin` (null when sign-in is off)             |
+| Saving and sharing data (no SQL)      | `useCollection('items').add({ … })`, `useRecords('items')` → `{ status, records, reload }`                               |
 | Page structure                        | `Page`, `PageHeader`, `Hero`, `Section`, `StateMessage` (empty, error), `Skeleton` (loading)                             |
 | Choices and tiles                     | `OptionCard`, `AppTile`, `IconBubble`                                                                                    |
 | Standard controls                     | `Button`, `TextInput`, `Textarea`, `NumberInput`, `Select`, `Checkbox`, `Radio`, `Switch`, `Tabs`, `Modal`, `Table`…     |
@@ -75,15 +76,14 @@ The complete list with examples is `packages/sdk/CATALOG.md`.
 
 ## Not available yet: plan around it
 
-Sign-in works since SDK 0.2.0; the data client comes next. Until they land, **do not** add your own
+Sign-in (SDK 0.2.0) and data (SDK 0.3.0) work. Until they land, **do not** add your own
 backend, login, database client or analytics; they would bypass the residents' privacy protections
 and can't be merged.
 
-| Not yet                                           | Do this meanwhile                                                                                             |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Saving data, sharing between residents            | Demo data in memory or `localStorage` under a key that starts with `zikim.app.<slug>.`, behind `src/data.ts`. |
-| Navigation inside your app                        | Switch views with React state or `Tabs`. No router.                                                           |
-| Images and uploads, notifications, maps, payments | Leave them out, or use emoji and text. Never real money (the wallet is out of scope).                         |
+| Not yet                                           | Do this meanwhile                                                                     |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Navigation inside your app                        | Switch views with React state or `Tabs`. No router.                                   |
+| Images and uploads, notifications, maps, payments | Leave them out, or use emoji and text. Never real money (the wallet is out of scope). |
 
 Details and the expected shape of the coming APIs: `references/not-yet.md`.
 

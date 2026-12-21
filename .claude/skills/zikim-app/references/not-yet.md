@@ -12,17 +12,18 @@ display name, avatar, roles and whether they administer your app, or `null` when
 (tests, the public showcase). Handle `null` by showing a neutral "guest" view. There is never an
 email or phone number: don't ask people for them.
 
-## Saving and sharing data
+## Saving and sharing data: available since SDK 0.3.0
 
-**Coming:** a data client scoped to your app's own database schema (`app_<slug>`), with row-level
-security, plus a migrations folder in your app.
-
-**Meanwhile:** keep demo data in memory, or in `localStorage` under keys that start with
-`zikim.app.<slug>.`, all behind `src/data.ts` with async functions (`listItems()`, `addItem()`), so
-the rest of your app already waits for data the way it will with a real database. Show loading and
-error states for those calls. Don't connect to any outside database or API.
+Use `useCollection(name)` to add, change and remove records, and `useRecords(name)` to show them
+(see `packages/sdk/CATALOG.md`). No SQL, no setup, and the access rules are built in: records are
+readable by all members unless added as `private`, and only their owner or your app's admins can
+change them. Don't connect to any other database or API, and don't store contact details or secrets
+in records.
 
 ### Loading data without lint errors
+
+For records, `useRecords` already does all of this for you. For anything else you load
+asynchronously, use this pattern.
 
 The usual "set loading inside `useEffect`" pattern fails lint (`react-hooks/set-state-in-effect`).
 Set "loading" in the event that starts a load, and let the effect set state only when the data
