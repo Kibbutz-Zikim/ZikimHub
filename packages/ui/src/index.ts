@@ -40,6 +40,7 @@ export {
   Modal,
   NumberInput,
   Paper,
+  PasswordInput,
   Radio,
   SegmentedControl,
   Select,

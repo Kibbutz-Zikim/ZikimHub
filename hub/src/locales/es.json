@@ -68,7 +68,15 @@
     "tooMany": "Demasiados intentos. Espera unos minutos y vuelve a intentarlo.",
     "offline": "No hay conexión ahora. Revisa tu internet y vuelve a intentarlo.",
     "remembered": "Recordaremos este dispositivo, así no tendrás que entrar cada vez.",
-    "help": "¿No tienes acceso? El equipo de la comunidad puede añadirte."
+    "help": "¿No tienes acceso? El equipo de la comunidad puede añadirte.",
+    "test": {
+      "open": "Entrar con una cuenta de prueba (desarrollo)",
+      "title": "Cuenta de prueba",
+      "hint": "Solo en desarrollo, con datos ficticios. El equipo del hackathon puede darte la contraseña.",
+      "password": "Contraseña",
+      "failed": "El correo o la contraseña no son correctos.",
+      "show": "Mostrar la contraseña"
+    }
   },
   "auth": {
     "errorTitle": "No pudimos cargar tu cuenta",

@@ -18,7 +18,9 @@ The goal for the hackathon is not a finished hub. It's a hub that participants' 
 
 **Slipped, blocked on accounts:** the Supabase schema, email-code sign-in, and the SDK user, roles and data client (no Supabase dev project or sender Gmail yet). PWA install support. Per-PR preview deploys (waiting on the hosting decision, open topic 13).
 
-**Not started:** `pnpm new-app` scaffold, CODEOWNERS, PR and SDK-proposal templates, branch protection on `main`, migration/RLS and Playwright + axe gates, fake seed data, inviting collaborators (needs participant GitHub usernames, organizer question B1). Kit fixes found in the rehearsals (all-caps badges, unlabelled modal close button, wrapping at extra-large text, `NumberInput` in Hebrew, Hebrew relative time, a key check for translations used in code).
+**Done since (12-21, later):** the hub schema with RLS on dev, allowlisted email-code sign-in (waiting on the sender Gmail to test with real email), dev test accounts with password sign-in, SDK 0.2.0 `useCurrentUser()`, CODEOWNERS, PR and SDK-proposal templates, branch protection on `main`.
+
+**Not started:** `pnpm new-app` scaffold, migration/RLS and Playwright + axe gates, fake seed data, inviting collaborators (needs participant GitHub usernames, organizer question B1). Kit fixes found in the rehearsals (all-caps badges, unlabelled modal close button, wrapping at extra-large text, `NumberInput` in Hebrew, Hebrew relative time, a key check for translations used in code).
 
 ## Before the hackathon (P0)
 

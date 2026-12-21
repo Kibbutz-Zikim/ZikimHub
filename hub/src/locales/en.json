@@ -68,7 +68,15 @@
     "tooMany": "Too many tries. Please wait a few minutes and try again.",
     "offline": "Can't connect right now. Check your internet and try again.",
     "remembered": "We'll remember this device, so you won't need to sign in every time.",
-    "help": "No access? The community team can add you."
+    "help": "No access? The community team can add you.",
+    "test": {
+      "open": "Sign in with a test account (development)",
+      "title": "Test account",
+      "hint": "Development only, with fake data. The hackathon team can give you the password.",
+      "password": "Password",
+      "failed": "That email or password isn't right.",
+      "show": "Show the password"
+    }
   },
   "auth": {
     "errorTitle": "We couldn't load your account",

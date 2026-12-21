@@ -61,6 +61,17 @@ delete from auth.users where email = 'person@example.com';  -- signs them out ev
 delete from hub.allowed_identities where email = 'person@example.com';  -- stops them signing in again
 ```
 
+## Test accounts (dev project only)
+
+```
+node scripts/seed-dev-test-users.mjs
+```
+
+Creates or refreshes `tester1@example.test` (a hub admin), `tester2`, `tester3` and
+`testchild@example.test` (a child profile), all with one shared password kept in the git-ignored
+`supabase/.dev-test-password` (created on the first run). The script refuses to run unless the
+linked project is the dev project. Hand the password to participants in person.
+
 ## Check the access rules still hold
 
 After any change to the hub tables, from the repo root, against the **dev** project only:

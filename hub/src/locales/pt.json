@@ -68,7 +68,15 @@
     "tooMany": "Tentativas demais. Espere alguns minutos e tente de novo.",
     "offline": "Sem conexão agora. Confira a sua internet e tente de novo.",
     "remembered": "Vamos lembrar deste aparelho, então você não precisa entrar toda vez.",
-    "help": "Sem acesso? A equipe da comunidade pode adicionar você."
+    "help": "Sem acesso? A equipe da comunidade pode adicionar você.",
+    "test": {
+      "open": "Entrar com uma conta de teste (desenvolvimento)",
+      "title": "Conta de teste",
+      "hint": "Só no desenvolvimento, com dados fictícios. A equipe do hackathon pode passar a senha.",
+      "password": "Senha",
+      "failed": "O e-mail ou a senha não estão certos.",
+      "show": "Mostrar a senha"
+    }
   },
   "auth": {
     "errorTitle": "Não conseguimos carregar a sua conta",

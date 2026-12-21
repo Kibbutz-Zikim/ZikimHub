@@ -2,7 +2,9 @@ import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AuthApiError } from '@supabase/supabase-js';
 import { Alert, Button, Hero, Page, Section, Stack, Text, TextInput } from '@zikim/ui';
+import { HUB_ENV } from '../env';
 import { useAuth } from './AuthProvider';
+import { TestAccountSignIn } from './TestAccountSignIn';
 
 type Step = 'email' | 'code';
 type Problem = 'badEmail' | 'badCode' | 'tooMany' | 'offline' | null;
@@ -145,6 +147,8 @@ export function SignIn() {
           </Alert>
         )}
       </Section>
+
+      {HUB_ENV === 'dev' && <TestAccountSignIn />}
 
       <Text c="dimmed" ta="center">
         {t('signIn.remembered')}

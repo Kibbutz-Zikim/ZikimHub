@@ -92,6 +92,7 @@ function baseTheme(highContrast: boolean): MantineThemeOverride {
     components: {
       Button: { defaultProps: { size: 'lg' } },
       TextInput: { defaultProps: { size: 'lg' } },
+      PasswordInput: { defaultProps: { size: 'lg' } },
       Textarea: { defaultProps: { size: 'lg' } },
       Select: { defaultProps: { size: 'lg' } },
       NumberInput: { defaultProps: { size: 'lg' } },

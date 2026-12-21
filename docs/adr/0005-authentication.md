@@ -24,7 +24,8 @@ Only community members may use the hub, but it isn't a high-security system. Use
 - A second trigger creates the `hub.profiles` row with the display name from the allowlist.
 - Sessions are stored in the browser under `zikim.auth.v1` and refresh automatically.
 - Day-to-day steps: [runbooks/people-and-access.md](../runbooks/people-and-access.md).
-- Not built yet: dev-only password sign-in for seeded test users, QR device pairing.
+- Dev only: fake test accounts (`tester1..3@example.test`, `testchild@example.test`) sign in with a shared password from `node scripts/seed-dev-test-users.mjs`; the option appears only in dev builds. The password lives in the git-ignored `supabase/.dev-test-password`.
+- Not built yet: QR device pairing.
 
 ## Why this is secure enough
 

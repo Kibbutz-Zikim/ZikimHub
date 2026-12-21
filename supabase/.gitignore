@@ -10,3 +10,6 @@
 # Local CLI defaults (localhost URLs, default auth settings). Kept out of the repo so the
 # GitHub integration never pushes them over settings made in the dashboard.
 config.jsonc
+
+# Shared password of the fake dev test accounts (scripts/seed-dev-test-users.mjs).
+.dev-test-password
