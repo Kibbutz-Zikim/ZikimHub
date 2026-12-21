@@ -1,0 +1,395 @@
+{
+  "home": {
+    "title": "SDK tour",
+    "subtitle": "Try what the hub gives every app, and copy the code.",
+    "sections_one": "{{count}} section",
+    "sections_other": "{{count}} sections",
+    "footer": "Everything here comes from the SDK and the UI kit. The full list:"
+  },
+  "sections": {
+    "app": {
+      "title": "Your app",
+      "tile": "Manifest, path and SDK version",
+      "description": "What the hub knows about your app, from manifest.json."
+    },
+    "translations": {
+      "title": "Texts and plurals",
+      "tile": "Four languages, plurals, text people type",
+      "description": "Every text in Hebrew, English, Spanish and Portuguese, with the right plural form."
+    },
+    "formatting": {
+      "title": "Formatting lab",
+      "tile": "Dates, times, numbers and units",
+      "description": "Change a value and see it written in every language."
+    },
+    "settings": {
+      "title": "Settings, live",
+      "tile": "Language, direction, text size, contrast",
+      "description": "The resident's settings, and how your app follows them."
+    },
+    "gallery": {
+      "title": "Component gallery",
+      "tile": "Every @zikim/ui component",
+      "description": "Each component with its variants and states. Tap, type and choose."
+    },
+    "states": {
+      "title": "Loading, empty, error",
+      "tile": "Patterns for waiting and for problems",
+      "description": "Every screen with data needs all of these, not only the happy path."
+    },
+    "soon": {
+      "title": "Coming soon",
+      "tile": "Not in the SDK yet, and what to do now",
+      "description": "What SDK {{version}} doesn't have yet, and the stand-in to use meanwhile."
+    }
+  },
+  "nav": {
+    "allSections": "All sections",
+    "previous": "{{arrow}} {{title}}",
+    "next": "{{title}} {{arrow}}"
+  },
+  "code": {
+    "title": "The code",
+    "copy": "Copy code",
+    "copied": "Copied"
+  },
+  "common": {
+    "yourLanguage": "Your language",
+    "close": "Close"
+  },
+  "fruit": {
+    "apple": "Apple",
+    "banana": "Banana",
+    "cherry": "Cherry"
+  },
+  "app": {
+    "context": {
+      "title": "useApp()",
+      "description": "Your manifest and your URL path, from any component.",
+      "name": "Name on the tile",
+      "descriptionLabel": "Line under the name",
+      "path": "Your path",
+      "roles": "Who sees it",
+      "environments": "Where it's included",
+      "sdk": "Built against SDK",
+      "upToDate": "Up to date",
+      "outdated": "Newer SDK: {{SDK_VERSION}}"
+    },
+    "roles": {
+      "member": "Adults",
+      "child": "Children"
+    },
+    "environments": {
+      "dev": "Development",
+      "prod": "Residents' app"
+    },
+    "names": {
+      "title": "The name in every language",
+      "description": "manifest.json has the tile name in all four languages."
+    },
+    "manifest": {
+      "title": "manifest.json",
+      "description": "This app's own manifest, as the hub reads it."
+    }
+  },
+  "translations": {
+    "plurals": {
+      "title": "Plurals in four languages",
+      "description": "Pick a number. Each language picks its own form; Hebrew has one just for two.",
+      "presets": "Quick numbers",
+      "howMany": "How many apples?",
+      "form": "Form used:",
+      "apples_zero": "No apples in the basket",
+      "apples_one": "One apple in the basket",
+      "apples_other": "{{n}} apples in the basket"
+    },
+    "direction": {
+      "title": "Text people type",
+      "description": "Show anything a person wrote with dir=\"auto\", so it reads the right way in any language.",
+      "label": "Type something in any language",
+      "hint": "Or fill in a sample below.",
+      "sample": "Hello! The meeting is at 10:00.",
+      "tryHebrew": "Hebrew sample",
+      "tryEnglish": "English sample",
+      "withAuto": "With dir=\"auto\"",
+      "withoutAuto": "Without it"
+    },
+    "missing": {
+      "title": "A key with a typo",
+      "description": "If a key doesn't exist, the screen shows the key itself. The translation check can't see this.",
+      "alertTitle": "This is what a typo looks like:"
+    }
+  },
+  "formatting": {
+    "inputs": {
+      "title": "Your values",
+      "description": "Change any of these. The results below update in every language.",
+      "date": "Day",
+      "time": "Time",
+      "number": "Number",
+      "unit": "Unit",
+      "relative": "How far from now",
+      "relativeHint": "Negative is the past, positive the future.",
+      "relativeUnit": "In"
+    },
+    "units": {
+      "kilometer": "Kilometres",
+      "kilogram": "Kilograms",
+      "liter": "Litres",
+      "celsius": "Degrees Celsius",
+      "minute": "Minutes",
+      "percent": "Percent"
+    },
+    "relUnits": {
+      "minute": "Minutes",
+      "hour": "Hours",
+      "day": "Days",
+      "week": "Weeks",
+      "month": "Months"
+    },
+    "results": {
+      "title": "In every language",
+      "description": "Your language goes through useFormat(); the others use the same options."
+    },
+    "rows": {
+      "longDate": "Long date",
+      "shortDate": "Short date",
+      "time": "Time",
+      "number": "Number",
+      "unit": "With a unit",
+      "relative": "From now"
+    },
+    "knownIssue": {
+      "title": "Known issue",
+      "message": "In Hebrew, one or two hours or minutes come out like \"{{example}}\". Prefer days, or show the time instead."
+    }
+  },
+  "settings": {
+    "note": {
+      "title": "These change the whole hub",
+      "message": "Same as the hub's Settings screen. Your app never needs its own settings for these."
+    },
+    "language": {
+      "title": "Language",
+      "description": "Hebrew reads right to left; the others left to right."
+    },
+    "textSize": {
+      "title": "Text size",
+      "description": "The hub scales everything. Size with theme tokens and it just works.",
+      "sample": "Aa",
+      "normal": "Normal",
+      "large": "Large",
+      "xlarge": "Extra large"
+    },
+    "contrast": {
+      "title": "Contrast",
+      "description": "High contrast swaps tints and shadows for black, white and outlines.",
+      "normal": "Normal",
+      "high": "High contrast"
+    },
+    "live": {
+      "title": "What useSettings() says now",
+      "description": "These update the moment a setting changes.",
+      "locale": "locale",
+      "direction": "direction",
+      "textSize": "textSize",
+      "contrast": "contrast"
+    },
+    "flip": {
+      "title": "Start and end",
+      "description": "Rows flip with the language on their own. Switch language above and watch.",
+      "start": "Start",
+      "end": "End",
+      "nowRtl": "Right to left now: start is on the right.",
+      "nowLtr": "Left to right now: start is on the left."
+    }
+  },
+  "gallery": {
+    "title": "@zikim/ui",
+    "description": "Pick a group. The code under it changes with the group.",
+    "tabs": {
+      "actions": "Buttons",
+      "inputs": "Inputs",
+      "choices": "Choices",
+      "display": "Display",
+      "feedback": "Feedback",
+      "kit": "Hub pieces"
+    },
+    "actions": {
+      "filled": "Filled: the one main action",
+      "light": "Light: secondary",
+      "default": "Default: neutral",
+      "subtle": "Subtle: quietest",
+      "loading": "Loading: can't tap twice",
+      "disabled": "Disabled",
+      "danger": "Red: only to confirm removing",
+      "fullWidth": "Full width: main action on phones",
+      "tapMe": "Tap me",
+      "wait": "Wait a moment",
+      "notNow": "Not now",
+      "reset": "Reset count",
+      "taps_zero": "No taps yet",
+      "taps_one": "One tap",
+      "taps_other": "{{count}} taps"
+    },
+    "inputs": {
+      "word": "Your favourite word",
+      "wordHint": "A short line under the label helps.",
+      "colour": "A colour",
+      "colourError": "Type the colour's name, like \"blue\".",
+      "locked": "Read only",
+      "number": "A number from 0 to 10",
+      "fruit": "A fruit",
+      "pick": "Choose one",
+      "day": "A day",
+      "hour": "A time",
+      "note": "A note",
+      "optional": "Optional"
+    },
+    "choices": {
+      "ripe": "Only ripe fruit",
+      "sound": "Play a sound",
+      "fruit": "Pick a fruit",
+      "segmented": "Segmented control (short labels only)",
+      "one": "One",
+      "two": "Two",
+      "three": "Three",
+      "cards": "Option cards (better for big choices)"
+    },
+    "display": {
+      "badges": "Badges",
+      "filled": "Filled",
+      "light": "Light",
+      "outline": "Outline",
+      "dot": "Dot",
+      "accent": "Accent",
+      "text": "Three levels of text",
+      "heading": "A heading",
+      "body": "Body text, for reading.",
+      "secondary": "Secondary text, dimmer and smaller.",
+      "card": "Card",
+      "cardText": "A soft shadow, no border.",
+      "paper": "Paper",
+      "paperText": "A flat tinted surface.",
+      "list": "List",
+      "item": "Item {{n}}",
+      "table": "Table",
+      "fruitCol": "Fruit",
+      "countCol": "How many"
+    },
+    "feedback": {
+      "infoTitle": "Good to know",
+      "infoText": "Blue for information.",
+      "successTitle": "Done",
+      "successText": "Green for success. Always with words.",
+      "warningTitle": "Careful",
+      "warningText": "Amber for warnings.",
+      "errorTitle": "Something went wrong",
+      "errorText": "Red for errors: say what happened and what to do.",
+      "loader": "Loader, with words",
+      "loading": "Loading…",
+      "skeleton": "Skeleton, in the shape of what's coming",
+      "modal": "Modal",
+      "openModal": "Open a modal",
+      "modalTitle": "A modal",
+      "modalText": "Add a labelled Close button: the corner one is only an icon."
+    },
+    "kit": {
+      "bubbles": "IconBubble: sand, sea, sunset",
+      "tile": "AppTile",
+      "tileLabel": "Lemon tile",
+      "tileTaps_zero": "Tap the tile",
+      "tileTaps_one": "Tapped once",
+      "tileTaps_other": "Tapped {{count}} times",
+      "state": "StateMessage",
+      "stateTitle": "The basket is empty",
+      "stateText": "Things you add will show up here.",
+      "stateAction": "Add a lemon",
+      "elsewhere": "Hero is at the top of the tour's first screen, PageHeader at the top of this one, and every card here is a Section."
+    }
+  },
+  "states": {
+    "list": {
+      "title": "A list that loads",
+      "description": "Choose what happens, then load again.",
+      "choose": "What should happen?",
+      "reload": "Load again",
+      "loading": "Loading shapes"
+    },
+    "scenarios": {
+      "content": "Shapes arrive",
+      "empty": "Nothing there",
+      "error": "It fails",
+      "slow": "It's slow"
+    },
+    "error": {
+      "title": "We couldn't load the shapes",
+      "message": "Nothing was lost. Check your connection and try again.",
+      "retry": "Try again"
+    },
+    "empty": {
+      "title": "No shapes yet",
+      "message": "When there are shapes, they'll show up here.",
+      "action": "Bring the shapes"
+    },
+    "shapes": {
+      "circle": "Circle",
+      "square": "Square",
+      "triangle": "Triangle",
+      "star": "Star",
+      "heart": "Heart"
+    },
+    "sides_zero": "No straight sides",
+    "sides_one": "One side",
+    "sides_other": "{{count}} sides",
+    "action": {
+      "title": "Feedback for an action",
+      "description": "The button shows it's working, then the result is said in words.",
+      "shuffle": "Shuffle the shapes",
+      "doneTitle": "Shuffled",
+      "doneText": "Done at {{time}}."
+    }
+  },
+  "soon": {
+    "badge": "Not in the SDK yet",
+    "coming": "Coming",
+    "meanwhile": "Meanwhile",
+    "items": {
+      "user": {
+        "title": "Who is signed in",
+        "coming": "ID, display name, avatar and roles. Never email or phone.",
+        "meanwhile": "A fake user in src/data.ts with exactly those fields."
+      },
+      "data": {
+        "title": "Saving and sharing data",
+        "coming": "A data client for your app's own tables, with privacy rules.",
+        "meanwhile": "Memory or localStorage behind async functions in src/data.ts."
+      },
+      "navigation": {
+        "title": "Screens with their own address",
+        "coming": "Deep links and the back button inside your app.",
+        "meanwhile": "Switch views with React state or Tabs, like this tour."
+      },
+      "media": {
+        "title": "Images, uploads, maps",
+        "coming": "Not planned for 0.1. Ask for it with an SDK proposal.",
+        "meanwhile": "Use emoji and text."
+      },
+      "notifications": {
+        "title": "Notifications",
+        "coming": "Not planned for 0.1.",
+        "meanwhile": "Show what's new on your own screen."
+      },
+      "components": {
+        "title": "More components",
+        "coming": "Avatar, Chip, Menu, toasts, Accordion, a date picker, a code block.",
+        "meanwhile": "Build simple ones from Button, Badge, Card and Group. Dates: TextInput type=\"date\"."
+      }
+    },
+    "standins": {
+      "title": "Stand-ins with the right shape",
+      "description": "Shape your stand-ins like the coming APIs, so switching later is small.",
+      "tip": "If two or more apps would need something, build it in src/shared-candidate/ and propose it for the SDK."
+    }
+  }
+}

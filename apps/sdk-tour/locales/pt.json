@@ -1,0 +1,396 @@
+{
+  "home": {
+    "title": "Tour do SDK",
+    "subtitle": "Experimente o que o hub dá a cada aplicativo e copie o código.",
+    "sections_one": "{{count}} seção",
+    "sections_other": "{{count}} seções",
+    "footer": "Tudo aqui vem do SDK e dos componentes. A lista completa:"
+  },
+  "sections": {
+    "app": {
+      "title": "Seu aplicativo",
+      "tile": "Manifesto, caminho e versão do SDK",
+      "description": "O que o hub sabe sobre o seu aplicativo, a partir do manifest.json."
+    },
+    "translations": {
+      "title": "Textos e plurais",
+      "tile": "Quatro idiomas, plurais, texto que as pessoas digitam",
+      "description": "Cada texto em hebraico, inglês, espanhol e português, com o plural certo."
+    },
+    "formatting": {
+      "title": "Laboratório de formatos",
+      "tile": "Datas, horas, números e unidades",
+      "description": "Mude um valor e veja como ele fica em cada idioma."
+    },
+    "settings": {
+      "title": "Configurações ao vivo",
+      "tile": "Idioma, direção, tamanho do texto, contraste",
+      "description": "As configurações de cada morador e como o seu aplicativo as segue."
+    },
+    "gallery": {
+      "title": "Galeria de componentes",
+      "tile": "Todos os componentes de @zikim/ui",
+      "description": "Cada componente com suas variantes e estados. Toque, digite e escolha."
+    },
+    "states": {
+      "title": "Carregando, vazio, erro",
+      "tile": "Padrões para esperar e para problemas",
+      "description": "Toda tela com dados precisa de todos estes, não só do caminho feliz."
+    },
+    "soon": {
+      "title": "Em breve",
+      "tile": "O que ainda não está no SDK e o que fazer agora",
+      "description": "O que o SDK {{version}} ainda não tem e o que usar enquanto isso."
+    }
+  },
+  "nav": {
+    "allSections": "Todas as seções",
+    "previous": "{{arrow}} {{title}}",
+    "next": "{{title}} {{arrow}}"
+  },
+  "code": {
+    "title": "O código",
+    "copy": "Copiar o código",
+    "copied": "Copiado"
+  },
+  "common": {
+    "yourLanguage": "Seu idioma",
+    "close": "Fechar"
+  },
+  "fruit": {
+    "apple": "Maçã",
+    "banana": "Banana",
+    "cherry": "Cereja"
+  },
+  "app": {
+    "context": {
+      "title": "useApp()",
+      "description": "Seu manifesto e seu caminho, de qualquer componente.",
+      "name": "Nome no bloco",
+      "descriptionLabel": "Linha sob o nome",
+      "path": "Seu caminho",
+      "roles": "Quem vê",
+      "environments": "Onde está incluído",
+      "sdk": "Feito com o SDK",
+      "upToDate": "Atualizado",
+      "outdated": "SDK mais novo: {{SDK_VERSION}}"
+    },
+    "roles": {
+      "member": "Adultos",
+      "child": "Crianças"
+    },
+    "environments": {
+      "dev": "Desenvolvimento",
+      "prod": "App dos moradores"
+    },
+    "names": {
+      "title": "O nome em cada idioma",
+      "description": "O manifest.json tem o nome do bloco nos quatro idiomas."
+    },
+    "manifest": {
+      "title": "manifest.json",
+      "description": "O manifesto deste aplicativo, como o hub o lê."
+    }
+  },
+  "translations": {
+    "plurals": {
+      "title": "Plurais em quatro idiomas",
+      "description": "Escolha um número. Cada idioma escolhe sua forma; o hebraico tem uma só para dois.",
+      "presets": "Números rápidos",
+      "howMany": "Quantas maçãs?",
+      "form": "Forma usada:",
+      "apples_zero": "Nenhuma maçã na cesta",
+      "apples_one": "Uma maçã na cesta",
+      "apples_many": "{{n}} de maçãs na cesta",
+      "apples_other": "{{n}} maçãs na cesta"
+    },
+    "direction": {
+      "title": "Texto que as pessoas digitam",
+      "description": "Mostre o que alguém escreveu com dir=\"auto\", para ler do jeito certo em qualquer idioma.",
+      "label": "Digite algo em qualquer idioma",
+      "hint": "Ou use um exemplo abaixo.",
+      "sample": "Olá! A reunião é às 10:00.",
+      "tryHebrew": "Exemplo em hebraico",
+      "tryEnglish": "Exemplo em inglês",
+      "withAuto": "Com dir=\"auto\"",
+      "withoutAuto": "Sem ele"
+    },
+    "missing": {
+      "title": "Uma chave com erro de digitação",
+      "description": "Se uma chave não existe, a tela mostra a própria chave. A verificação de traduções não vê isso.",
+      "alertTitle": "É assim que um erro de digitação aparece:"
+    }
+  },
+  "formatting": {
+    "inputs": {
+      "title": "Seus valores",
+      "description": "Mude qualquer um. Os resultados abaixo se atualizam em todos os idiomas.",
+      "date": "Dia",
+      "time": "Hora",
+      "number": "Número",
+      "unit": "Unidade",
+      "relative": "A quanto de agora",
+      "relativeHint": "Negativo é passado, positivo é futuro.",
+      "relativeUnit": "Em"
+    },
+    "units": {
+      "kilometer": "Quilômetros",
+      "kilogram": "Quilogramas",
+      "liter": "Litros",
+      "celsius": "Graus Celsius",
+      "minute": "Minutos",
+      "percent": "Por cento"
+    },
+    "relUnits": {
+      "minute": "Minutos",
+      "hour": "Horas",
+      "day": "Dias",
+      "week": "Semanas",
+      "month": "Meses"
+    },
+    "results": {
+      "title": "Em cada idioma",
+      "description": "Seu idioma passa por useFormat(); os outros usam as mesmas opções."
+    },
+    "rows": {
+      "longDate": "Data longa",
+      "shortDate": "Data curta",
+      "time": "Hora",
+      "number": "Número",
+      "unit": "Com unidade",
+      "relative": "A partir de agora"
+    },
+    "knownIssue": {
+      "title": "Problema conhecido",
+      "message": "Em hebraico, uma ou duas horas ou minutos aparecem como \"{{example}}\". Prefira dias ou mostre a hora."
+    }
+  },
+  "settings": {
+    "note": {
+      "title": "Isto muda o hub inteiro",
+      "message": "Igual à tela de Configurações do hub. Seu aplicativo não precisa de configurações próprias para isso."
+    },
+    "language": {
+      "title": "Idioma",
+      "description": "O hebraico se lê da direita para a esquerda; os outros, da esquerda para a direita."
+    },
+    "textSize": {
+      "title": "Tamanho do texto",
+      "description": "O hub aumenta tudo. Com os tamanhos do tema, funciona sozinho.",
+      "sample": "Aa",
+      "normal": "Normal",
+      "large": "Grande",
+      "xlarge": "Muito grande"
+    },
+    "contrast": {
+      "title": "Contraste",
+      "description": "O alto contraste troca tons e sombras por preto, branco e contornos.",
+      "normal": "Normal",
+      "high": "Alto contraste"
+    },
+    "live": {
+      "title": "O que useSettings() diz agora",
+      "description": "Atualiza no momento em que uma configuração muda.",
+      "locale": "idioma (locale)",
+      "direction": "direção",
+      "textSize": "tamanho",
+      "contrast": "contraste"
+    },
+    "flip": {
+      "title": "Início e fim",
+      "description": "As linhas se invertem sozinhas com o idioma. Mude o idioma acima e veja.",
+      "start": "Início",
+      "end": "Fim",
+      "nowRtl": "Agora da direita para a esquerda: o início fica à direita.",
+      "nowLtr": "Agora da esquerda para a direita: o início fica à esquerda."
+    }
+  },
+  "gallery": {
+    "title": "@zikim/ui",
+    "description": "Escolha um grupo. O código abaixo muda com o grupo.",
+    "tabs": {
+      "actions": "Botões",
+      "inputs": "Campos",
+      "choices": "Escolhas",
+      "display": "Exibição",
+      "feedback": "Avisos",
+      "kit": "Peças do hub"
+    },
+    "actions": {
+      "filled": "Preenchido: a ação principal",
+      "light": "Claro: secundário",
+      "default": "Padrão: neutro",
+      "subtle": "Sutil: o mais discreto",
+      "loading": "Carregando: não dá para tocar duas vezes",
+      "disabled": "Desativado",
+      "danger": "Vermelho: só para confirmar uma remoção",
+      "fullWidth": "Largura total: ação principal no celular",
+      "tapMe": "Toque aqui",
+      "wait": "Espere um pouco",
+      "notNow": "Agora não",
+      "reset": "Zerar a contagem",
+      "taps_zero": "Nenhum toque ainda",
+      "taps_one": "Um toque",
+      "taps_other": "{{count}} toques"
+    },
+    "inputs": {
+      "word": "Sua palavra favorita",
+      "wordHint": "Uma linha curta sob o rótulo ajuda.",
+      "colour": "Uma cor",
+      "colourError": "Digite o nome da cor, como \"azul\".",
+      "locked": "Somente leitura",
+      "number": "Um número de 0 a 10",
+      "fruit": "Uma fruta",
+      "pick": "Escolha uma",
+      "day": "Um dia",
+      "hour": "Um horário",
+      "note": "Uma nota",
+      "optional": "Opcional"
+    },
+    "choices": {
+      "ripe": "Só fruta madura",
+      "sound": "Tocar um som",
+      "fruit": "Escolha uma fruta",
+      "segmented": "Controle segmentado (só rótulos curtos)",
+      "one": "Um",
+      "two": "Dois",
+      "three": "Três",
+      "cards": "Cartões de opção (melhor para escolhas grandes)"
+    },
+    "display": {
+      "badges": "Etiquetas",
+      "filled": "Preenchida",
+      "light": "Clara",
+      "outline": "Contorno",
+      "dot": "Ponto",
+      "accent": "Destaque",
+      "text": "Três níveis de texto",
+      "heading": "Um título",
+      "body": "Texto normal, para ler.",
+      "secondary": "Texto secundário, mais claro e menor.",
+      "card": "Cartão",
+      "cardText": "Uma sombra suave, sem borda.",
+      "paper": "Superfície",
+      "paperText": "Uma superfície plana com cor.",
+      "list": "Lista",
+      "item": "Item {{n}}",
+      "table": "Tabela",
+      "fruitCol": "Fruta",
+      "countCol": "Quantas"
+    },
+    "feedback": {
+      "infoTitle": "Bom saber",
+      "infoText": "Azul para informação.",
+      "successTitle": "Pronto",
+      "successText": "Verde para sucesso. Sempre com palavras.",
+      "warningTitle": "Cuidado",
+      "warningText": "Âmbar para avisos.",
+      "errorTitle": "Algo deu errado",
+      "errorText": "Vermelho para erros: diga o que aconteceu e o que fazer.",
+      "loader": "Indicador de carregamento, com palavras",
+      "loading": "Carregando…",
+      "skeleton": "Esqueleto, no formato do que vem",
+      "modal": "Janela",
+      "openModal": "Abrir uma janela",
+      "modalTitle": "Uma janela",
+      "modalText": "Adicione um botão Fechar com texto: o do canto é só um ícone."
+    },
+    "kit": {
+      "bubbles": "IconBubble: areia, mar, pôr do sol",
+      "tile": "AppTile",
+      "tileLabel": "Bloco de limão",
+      "tileTaps_zero": "Toque no bloco",
+      "tileTaps_one": "Tocado uma vez",
+      "tileTaps_other": "Tocado {{count}} vezes",
+      "state": "StateMessage",
+      "stateTitle": "A cesta está vazia",
+      "stateText": "O que você adicionar vai aparecer aqui.",
+      "stateAction": "Adicionar um limão",
+      "elsewhere": "O Hero fica no topo da primeira tela do tour, o PageHeader no topo desta, e cada cartão aqui é um Section."
+    }
+  },
+  "states": {
+    "list": {
+      "title": "Uma lista que carrega",
+      "description": "Escolha o que acontece e carregue de novo.",
+      "choose": "O que deve acontecer?",
+      "reload": "Carregar de novo",
+      "loading": "Carregando formas"
+    },
+    "scenarios": {
+      "content": "As formas chegam",
+      "empty": "Não há nada",
+      "error": "Dá erro",
+      "slow": "Fica lento"
+    },
+    "error": {
+      "title": "Não conseguimos carregar as formas",
+      "message": "Nada foi perdido. Verifique sua conexão e tente de novo.",
+      "retry": "Tentar de novo"
+    },
+    "empty": {
+      "title": "Ainda não há formas",
+      "message": "Quando houver formas, elas vão aparecer aqui.",
+      "action": "Trazer as formas"
+    },
+    "shapes": {
+      "circle": "Círculo",
+      "square": "Quadrado",
+      "triangle": "Triângulo",
+      "star": "Estrela",
+      "heart": "Coração"
+    },
+    "sides_zero": "Sem lados retos",
+    "sides_one": "Um lado",
+    "sides_other": "{{count}} lados",
+    "action": {
+      "title": "Resposta a uma ação",
+      "description": "O botão mostra que está trabalhando e depois o resultado é dito em palavras.",
+      "shuffle": "Embaralhar as formas",
+      "doneTitle": "Embaralhadas",
+      "doneText": "Pronto às {{time}}."
+    }
+  },
+  "soon": {
+    "badge": "Ainda não está no SDK",
+    "coming": "O que vem",
+    "meanwhile": "Enquanto isso",
+    "items": {
+      "user": {
+        "title": "Quem está conectado",
+        "coming": "ID, nome de exibição, avatar e papéis. Nunca e-mail ou telefone.",
+        "meanwhile": "Um usuário falso em src/data.ts com exatamente esses campos."
+      },
+      "data": {
+        "title": "Salvar e compartilhar dados",
+        "coming": "Acesso às tabelas do seu aplicativo, com regras de privacidade.",
+        "meanwhile": "Memória ou localStorage atrás de funções async em src/data.ts."
+      },
+      "navigation": {
+        "title": "Telas com endereço próprio",
+        "coming": "Links diretos e o botão voltar dentro do seu aplicativo.",
+        "meanwhile": "Troque de tela com estado do React ou Tabs, como este tour."
+      },
+      "media": {
+        "title": "Imagens, envios, mapas",
+        "coming": "Não previsto para a 0.1. Peça com uma proposta para o SDK.",
+        "meanwhile": "Use emoji e texto."
+      },
+      "notifications": {
+        "title": "Notificações",
+        "coming": "Não previsto para a 0.1.",
+        "meanwhile": "Mostre as novidades na sua própria tela."
+      },
+      "components": {
+        "title": "Mais componentes",
+        "coming": "Avatar, Chip, Menu, avisos rápidos, Accordion, seletor de datas, bloco de código.",
+        "meanwhile": "Monte versões simples com Button, Badge, Card e Group. Datas: TextInput type=\"date\"."
+      }
+    },
+    "standins": {
+      "title": "Substitutos no formato certo",
+      "description": "Dê aos seus substitutos o formato das APIs que vêm, para a troca ser pequena.",
+      "tip": "Se dois ou mais aplicativos precisariam de algo, crie em src/shared-candidate/ e proponha para o SDK."
+    }
+  }
+}

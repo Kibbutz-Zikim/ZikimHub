@@ -1,0 +1,20 @@
+{
+  "slug": "sdk-tour",
+  "kind": "internal",
+  "name": {
+    "he": "סיור ב־SDK",
+    "en": "SDK tour",
+    "es": "Recorrido del SDK",
+    "pt": "Tour do SDK"
+  },
+  "description": {
+    "he": "לראות ולנסות את מה שה־SDK וערכת הרכיבים יודעים",
+    "en": "See and try what the SDK and UI kit can do",
+    "es": "Mira y prueba lo que hacen el SDK y los componentes",
+    "pt": "Veja e teste o que o SDK e os componentes fazem"
+  },
+  "icon": "🧭",
+  "sdkVersion": "0.1.0",
+  "environments": ["dev"],
+  "roles": ["member"]
+}

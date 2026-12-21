@@ -54,7 +54,6 @@ export function Layout({ env, children }: { env: HubEnvironment; children: React
             </Group>
             <Button
               variant={onSettings ? 'light' : 'subtle'}
-              size="md"
               aria-current={onSettings ? 'page' : undefined}
               leftSection={<IconSettings size={22} aria-hidden />}
               onClick={() => navigate('/settings')}

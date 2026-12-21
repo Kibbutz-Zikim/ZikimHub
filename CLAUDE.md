@@ -1,6 +1,6 @@
 # ZikimHub: notes for agents working on the hub itself
 
-These notes are for work on the **hub platform**. Hackathon participants building a sub-app use the integration skill in `.claude/skills/` (coming soon) instead.
+These notes are for work on the **hub platform**. Hackathon participants building a sub-app use the `zikim-app` skill in `.claude/skills/` instead.
 
 ## Read first
 

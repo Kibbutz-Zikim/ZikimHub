@@ -44,7 +44,6 @@ export function PageHeader({ title, description, onBack, backLabel }: PageHeader
         <Group>
           <Button
             variant="subtle"
-            size="md"
             ms="calc(var(--mantine-spacing-md) * -1)"
             leftSection={<BackIcon size={22} aria-hidden />}
             onClick={onBack}
@@ -164,7 +163,7 @@ export function Hero({ title, subtitle, children }: HeroProps) {
 export interface SectionProps {
   title: string;
   description?: string;
-  /** A Tabler icon element, shown in a bubble next to the title. */
+  /** Shown in a bubble next to the title: an emoji in sub-apps (hub code may pass an icon element). */
   icon?: ReactNode;
   children: ReactNode;
   /** Id for the heading, so a group of controls inside can use aria-labelledby. */

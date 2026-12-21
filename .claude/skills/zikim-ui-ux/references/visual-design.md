@@ -88,7 +88,7 @@ they can do.
 
 ## Icons, emoji and imagery
 
-- Tabler icons (from `@zikim/ui`) at one stroke width, sized relative to the text they sit
+- Sub-apps have no icon set yet: use emoji, always next to a text label. Hub code may use Tabler icons (`@tabler/icons-react`) at one stroke width, sized relative to the text they sit
   next to (about 1.25× the font size).
 - Icons always come with a visible label. Use familiar meanings only: a house for home, a gear
   for settings, a magnifier for search. If you need to explain an icon, it's the wrong icon.

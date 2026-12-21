@@ -1,0 +1,90 @@
+# SDK and UI kit catalog
+
+Everything a sub-app can use, with an example. **Check here before building anything generic**
+(ADR 0012). If something you need is missing, see "Needing something the SDK doesn't have" in the
+`zikim-app` skill.
+
+Current version: **SDK 0.1.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
+
+## `@zikim/sdk`
+
+### App
+
+| Export           | What it does                                         | Example                                       |
+| ---------------- | ---------------------------------------------------- | --------------------------------------------- |
+| `useApp()`       | Your manifest and the app's URL path.                | `const { manifest, basePath } = useApp();`    |
+| `AppManifest`    | Type of `manifest.json`.                             | `manifest as AppManifest`                     |
+| `HubRole`        | `'member' \| 'child'`.                               | `manifest.roles.includes('child')`            |
+| `HubEnvironment` | `'dev' \| 'prod'`.                                   |                                               |
+| `SDK_VERSION`    | The SDK version string, for `manifest.sdkVersion`.   | `SDK_VERSION // "0.1.0"`                      |
+| `AppContext`     | For tests only: provides `useApp()` outside the hub. | See the `zikim-app` skill, testing reference. |
+
+### Translations
+
+| Export                        | What it does                                                                                            | Example                                                                         |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `useAppT()`                   | `t()` for your app's texts (`locales/*.json`, namespace `app.<slug>`). Pass `lng` for another language. | `const { t } = useAppT(); t('replies', { count })`, `t('title', { lng: 'pt' })` |
+| `createI18n`, `loadNamespace` | For tests only: set up translations like the hub does.                                                  | See the testing reference.                                                      |
+
+### Language, settings, direction
+
+| Export                    | What it does                                                           | Example                                       |
+| ------------------------- | ---------------------------------------------------------------------- | --------------------------------------------- |
+| `useSettings()`           | The resident's language, text size and contrast; re-renders on change. | `const { locale, textSize } = useSettings();` |
+| `updateSettings(patch)`   | Change a setting (rarely needed; the hub has a Settings screen).       | `updateSettings({ locale: 'en' })`            |
+| `Locale`                  | Type: `'he' \| 'en' \| 'es' \| 'pt'`.                                  |                                               |
+| `SUPPORTED_LOCALES`       | `['he', 'en', 'es', 'pt']`.                                            |                                               |
+| `DEFAULT_LOCALE`          | `'he'`.                                                                |                                               |
+| `LOCALE_NATIVE_NAMES`     | Each language's name in its own script.                                | `LOCALE_NATIVE_NAMES.pt // "Português"`       |
+| `directionOf(locale)`     | `'rtl'` or `'ltr'`.                                                    | `dir={directionOf(locale)}`                   |
+| `TEXT_SIZES`, `CONTRASTS` | The setting values: `normal/large/xlarge`, `normal/high`.              |                                               |
+| `resetSettingsCache()`    | For tests only: re-read settings from storage.                         | `beforeEach(() => resetSettingsCache())`      |
+
+### Formatting
+
+`const format = useFormat();` formats in the resident's language. Never format by hand.
+
+| Method                           | Example                                                              | Hebrew result (example) |
+| -------------------------------- | -------------------------------------------------------------------- | ----------------------- |
+| `format.date(value, options?)`   | `format.date(d, { weekday: 'long', day: 'numeric', month: 'long' })` | "יום שני, 21 בדצמבר"    |
+| `format.time(value, options?)`   | `format.time(d)`                                                     | "18:30"                 |
+| `format.number(value, options?)` | `format.number(12.5, { style: 'unit', unit: 'kilometer' })`          | "12.5 ק״מ"              |
+| `format.relative(value, unit)`   | `format.relative(3, 'day')`                                          | "בעוד 3 ימים"           |
+
+Options are the standard `Intl.DateTimeFormat` / `Intl.NumberFormat` options. Known issue:
+`format.relative` in Hebrew shows "לפני שעה (1)" for one or two hours or minutes.
+
+## `@zikim/ui`
+
+Import every component from `@zikim/ui`, never from `@mantine/*`: the hub sets their defaults
+(sizes, radius, contrast). Follow the `zikim-ui-ux` skill for how to use them.
+
+### ZikimHub components
+
+Each screen has exactly one main heading (h1): use **either** `PageHeader` **or** `Hero` at the top,
+not both. `Section` and `StateMessage` titles are h2.
+
+| Component      | Props                                                                          | Heading | Use it for                                                   |
+| -------------- | ------------------------------------------------------------------------------ | ------- | ------------------------------------------------------------ |
+| `Page`         | `children`                                                                     |         | The outer wrapper of every screen (width, spacing).          |
+| `PageHeader`   | `title`, `description?`, `onBack?`, `backLabel?`                               | h1      | A screen's title; `onBack` adds a labelled back button.      |
+| `Hero`         | `title`, `subtitle?`, `children?`                                              | h1      | A friendly coloured band at the top of a main screen.        |
+| `Section`      | `title`, `description?`, `icon?` (emoji), `titleId?`, `children`               | h2      | A titled card for grouping content.                          |
+| `OptionCard`   | `selected`, `onClick`, `children`, `lang?`                                     |         | A big selectable card for choices; better than small radios. |
+| `AppTile`      | `icon` (emoji), `label`, `description?`, `onClick`                             |         | A large tappable tile, e.g. a menu of your app's areas.      |
+| `IconBubble`   | `children` (emoji), `size?` (`md`/`lg`/`xl`), `color?` (`sand`/`sea`/`sunset`) |         | An emoji on a soft tinted circle.                            |
+| `StateMessage` | `title`, `icon?`, `message?`, `action?: { label, onClick }`                    | h2      | Empty and error states.                                      |
+
+Example: `<StateMessage icon="🍋" title={t('empty.title')} action={{ label: t('add'), onClick: add }} />`
+
+### Standard building blocks
+
+Layout: `Box`, `Container`, `Stack`, `Group`, `Grid`, `SimpleGrid`, `Center`, `Divider`, `Paper`, `Card`.
+Text: `Title`, `Text`, `Anchor`, `List`, `Badge` (pass `tt="none"` for now).
+Actions and inputs: `Button`, `TextInput`, `Textarea`, `NumberInput`, `Select`, `Checkbox`,
+`Radio`, `Switch`, `SegmentedControl` (short labels only).
+Feedback and structure: `Alert`, `Loader`, `Skeleton`, `Modal`, `Tabs`, `Table`, `Image`.
+
+Not available yet: icons, Avatar, Chip, Menu, toast notifications, Accordion, date picker, image
+picker. Also not yet in the SDK: the current user, data storage, navigation, uploads, notifications.
+See the `zikim-app` skill's `not-yet` reference for what to do meanwhile.

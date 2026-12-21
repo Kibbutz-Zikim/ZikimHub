@@ -4,6 +4,22 @@ The community hub for Kibbutz Zikim: one installable app (Android, iOS, PC) that
 
 > **Status:** pre-alpha. The foundations are being built ahead of the hackathon on 2026-12-24.
 
+## Building a sub-app (hackathon participants)
+
+Each project is a folder under `apps/<slug>/` that plugs into the hub. With Claude Code, the
+`zikim-app` skill in `.claude/skills/` guides your agent; it triggers on its own when you work on an
+app. With another tool, point it at [.claude/skills/zikim-app/SKILL.md](.claude/skills/zikim-app/SKILL.md)
+and its `references/` folder: they are plain Markdown.
+
+```
+pnpm install        # once
+pnpm dev            # the hub at http://localhost:5173
+pnpm run check      # everything CI checks on your pull request
+```
+
+What the SDK and UI kit offer: [packages/sdk/CATALOG.md](packages/sdk/CATALOG.md). What changed:
+[packages/sdk/CHANGELOG.md](packages/sdk/CHANGELOG.md).
+
 ## Docs
 
 - [Architecture decisions (ADRs)](docs/adr/README.md)

@@ -1,0 +1,12 @@
+{
+  "name": "@zikim-app/sdk-tour",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dev-only interactive tour of @zikim/sdk and @zikim/ui for hackathon participants.",
+  "dependencies": {
+    "@zikim/sdk": "workspace:*",
+    "@zikim/ui": "workspace:*",
+    "react": "^19.3.1"
+  }
+}

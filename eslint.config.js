@@ -42,6 +42,11 @@ export default tseslint.config(
               message: 'Sub-apps use @zikim/sdk and @zikim/ui instead (ADR 0001).',
             },
             {
+              group: ['react-router', 'react-router-dom'],
+              message:
+                'Sub-apps have no router yet: switch views with React state or Tabs. The hub header links home.',
+            },
+            {
               group: ['**/hub/**', '**/packages/**', '../../*'],
               message: 'Sub-apps may only import from their own folder, @zikim/sdk and @zikim/ui.',
             },

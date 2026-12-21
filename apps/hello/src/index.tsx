@@ -1,18 +1,16 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
 import { useAppT, useFormat } from '@zikim/sdk';
 import { Button, Card, Page, PageHeader, Stack, Text } from '@zikim/ui';
 
-/** Minimal sub-app: translations, formatting, UI kit and navigation. */
+/** Minimal sub-app: translations, formatting and the UI kit. */
 export default function HelloApp() {
   const { t } = useAppT();
   const format = useFormat();
-  const navigate = useNavigate();
   const [count, setCount] = useState(0);
 
   return (
     <Page>
-      <PageHeader title={t('title')} onBack={() => navigate('/')} />
+      <PageHeader title={t('title')} />
       <Card>
         <Stack gap="md">
           <Text>{t('today', { date: format.date(new Date(), { dateStyle: 'full' }) })}</Text>

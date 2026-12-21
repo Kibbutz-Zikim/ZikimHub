@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "pnpm --filter @zikim/hub dev",
     "build": "pnpm --filter @zikim/hub build",
+    "build:dev": "pnpm --filter @zikim/hub exec vite build --mode dev --outDir dist/dev",
     "preview": "pnpm --filter @zikim/hub preview",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc -p tsconfig.json --noEmit",
@@ -17,7 +18,7 @@
     "check:i18n": "node scripts/check-i18n.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm check:i18n && pnpm test && pnpm build"
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm check:i18n && pnpm test && pnpm build && pnpm build:dev"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
