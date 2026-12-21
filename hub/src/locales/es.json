@@ -6,7 +6,8 @@
   "goHome": "Volver al inicio",
   "notFoundTitle": "Esta página no existe",
   "nav": {
-    "settings": "Ajustes"
+    "settings": "Ajustes",
+    "profile": "Yo"
   },
   "launcher": {
     "title": "Nuestras aplicaciones",
@@ -83,10 +84,40 @@
     "errorMessage": "Revisa tu conexión a internet y vuelve a intentarlo.",
     "retry": "Intentar de nuevo"
   },
-  "account": {
-    "title": "Mi cuenta",
-    "signedInAs": "Has entrado como {{name}}",
-    "signOut": "Salir",
-    "signOutHint": "Sale solo en este dispositivo."
+  "profile": {
+    "title": "Mi perfil",
+    "picture": "Tu imagen",
+    "pictureHint": "Así te reconocen en las apps.",
+    "useInitials": "Iniciales",
+    "useEmoji": "Emoji",
+    "usePhoto": "Foto",
+    "changePhoto": "Cambiar foto",
+    "chooseEmoji": "Elige un emoji",
+    "emojiLabel": "Elegir el emoji {{emoji}}",
+    "saving": "Guardando…",
+    "pictureSaved": "Imagen guardada.",
+    "photoNotImage": "Elige un archivo de imagen, por favor.",
+    "photoFailed": "No pudimos subir la foto. Inténtalo de nuevo.",
+    "childNoPhoto": "Los perfiles de niños no tienen fotos. Puedes elegir un emoji.",
+    "name": "Tu nombre",
+    "nameHint": "El nombre que ven los demás, por ejemplo en listas y respuestas.",
+    "nameLabel": "Nombre visible",
+    "nameInvalid": "Usa entre 1 y 60 caracteres.",
+    "saveName": "Guardar nombre",
+    "nameSaved": "Nombre guardado.",
+    "saveFailed": "No se guardó. Inténtalo de nuevo.",
+    "roles": "Tus roles",
+    "roleMember": "Miembro de la comunidad",
+    "roleChild": "Niño o niña",
+    "roleHubAdmin": "Admin del hub",
+    "roleAppAdmin": "Admin de {{app}}",
+    "signOutTitle": "Salir",
+    "signOutHint": "Después de salir necesitarás un código nuevo para entrar.",
+    "signOut": "Salir en este dispositivo",
+    "signOutEverywhere": "Salir en todos los dispositivos",
+    "everywhereTitle": "¿Salir en todos los dispositivos?",
+    "everywhereText": "Se cerrará la sesión en cada teléfono y computadora con tu cuenta. Útil si pierdes un dispositivo.",
+    "cancel": "Cancelar",
+    "toSettings": "Idioma y pantalla"
   }
 }

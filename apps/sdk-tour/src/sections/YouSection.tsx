@@ -27,6 +27,7 @@ const SAMPLE: CurrentUser = {
   id: 'sample',
   displayName: '',
   avatarUrl: null,
+  avatarEmoji: null,
   roles: ['member'],
   isAppAdmin: false,
 };

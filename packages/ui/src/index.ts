@@ -1,6 +1,7 @@
 export { ZikimProvider, type ZikimProviderProps } from './ZikimProvider';
 export { normalTheme, highContrastTheme } from './theme';
 export { uiResources } from './resources';
+export { Avatar, initialsOf, type AvatarProps } from './Avatar';
 export {
   Page,
   PageHeader,

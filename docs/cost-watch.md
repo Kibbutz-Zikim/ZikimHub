@@ -4,19 +4,19 @@
 
 Limits change, so re-check them against the providers' pricing pages at every review. _Last checked: 2026-12-19._
 
-| Service                       | Free limit                                                                  | 🟡 Flag at           | 🔴 Decide at   | What happens at the limit            | Where to check                         |
-| ----------------------------- | --------------------------------------------------------------------------- | -------------------- | -------------- | ------------------------------------ | -------------------------------------- |
-| Supabase DB size              | 500 MB per project                                                          | 300 MB               | 425 MB         | Database becomes read-only           | Supabase dashboard → Usage             |
-| Supabase file storage         | 1 GB                                                                        | 600 MB               | 850 MB         | Uploads fail                         | Dashboard → Usage                      |
-| Supabase egress               | 5 GB/month                                                                  | 3 GB                 | 4.25 GB        | Service restricted                   | Dashboard → Usage                      |
-| Supabase monthly active users | 50,000                                                                      | n/a for us           | n/a            | n/a                                  | Dashboard → Usage                      |
-| Supabase inactivity pause     | Paused after about 7 days with low activity                                 | Keep-alive job fails | Project paused | App down until it's restored by hand | Keep-alive workflow status             |
-| Supabase projects             | 2 (dev + prod)                                                              | n/a                  | Need a third   | Can't create more                    | n/a                                    |
-| Gmail SMTP (sign-in codes)    | About 500 recipients/day                                                    | 200/day              | 400/day        | Codes not delivered                  | Gmail sent folder / Supabase auth logs |
-| Cloudflare Pages builds       | 500/month (we use direct upload instead)                                    | 300                  | 450            | Builds blocked                       | Cloudflare dashboard                   |
-| Cloudflare Pages files        | 20,000 per site                                                             | 10,000               | 17,000         | Deploy fails                         | Build output                           |
-| GitHub Actions                | Unlimited for public repos; **2,000 min/month for the private backup repo** | 1,000 min            | 1,700 min      | Backup job stops                     | GitHub → Settings → Billing            |
-| Supabase Edge Functions       | 500k invocations/month                                                      | 250k                 | 400k           | Functions throttled                  | Dashboard → Usage                      |
+| Service                                                  | Free limit                                                                  | 🟡 Flag at           | 🔴 Decide at   | What happens at the limit            | Where to check                         |
+| -------------------------------------------------------- | --------------------------------------------------------------------------- | -------------------- | -------------- | ------------------------------------ | -------------------------------------- |
+| Supabase DB size                                         | 500 MB per project                                                          | 300 MB               | 425 MB         | Database becomes read-only           | Supabase dashboard → Usage             |
+| Supabase file storage (profile photos, about 20 KB each) | 1 GB                                                                        | 600 MB               | 850 MB         | Uploads fail                         | Dashboard → Usage                      |
+| Supabase egress                                          | 5 GB/month                                                                  | 3 GB                 | 4.25 GB        | Service restricted                   | Dashboard → Usage                      |
+| Supabase monthly active users                            | 50,000                                                                      | n/a for us           | n/a            | n/a                                  | Dashboard → Usage                      |
+| Supabase inactivity pause                                | Paused after about 7 days with low activity                                 | Keep-alive job fails | Project paused | App down until it's restored by hand | Keep-alive workflow status             |
+| Supabase projects                                        | 2 (dev + prod)                                                              | n/a                  | Need a third   | Can't create more                    | n/a                                    |
+| Gmail SMTP (sign-in codes)                               | About 500 recipients/day                                                    | 200/day              | 400/day        | Codes not delivered                  | Gmail sent folder / Supabase auth logs |
+| Cloudflare Pages builds                                  | 500/month (we use direct upload instead)                                    | 300                  | 450            | Builds blocked                       | Cloudflare dashboard                   |
+| Cloudflare Pages files                                   | 20,000 per site                                                             | 10,000               | 17,000         | Deploy fails                         | Build output                           |
+| GitHub Actions                                           | Unlimited for public repos; **2,000 min/month for the private backup repo** | 1,000 min            | 1,700 min      | Backup job stops                     | GitHub → Settings → Billing            |
+| Supabase Edge Functions                                  | 500k invocations/month                                                      | 250k                 | 400k           | Functions throttled                  | Dashboard → Usage                      |
 
 ## Known extra costs if a feature is turned on
 

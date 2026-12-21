@@ -22,8 +22,10 @@ interface AuthState {
   status: AuthStatus;
   user: HubUser | null;
   client: SupabaseClient | null;
-  signOut: () => Promise<void>;
+  signOut: (everywhere?: boolean) => Promise<void>;
   retry: () => void;
+  /** Reloads the profile after a change (name, picture), without leaving the screen. */
+  refresh: () => void;
 }
 
 const AuthContext = createContext<AuthState>({
@@ -32,6 +34,7 @@ const AuthContext = createContext<AuthState>({
   client: null,
   signOut: async () => {},
   retry: () => {},
+  refresh: () => {},
 });
 
 export function useAuth(): AuthState {
@@ -43,17 +46,29 @@ async function loadHubUser(client: SupabaseClient, session: Session): Promise<Hu
   const hub = client.schema('hub');
   const id = session.user.id;
   const [profile, admin, appAdmins] = await Promise.all([
-    hub.from('profiles').select('display_name, avatar_url, kind').eq('id', id).single(),
+    hub
+      .from('profiles')
+      .select('display_name, avatar_emoji, avatar_path, kind')
+      .eq('id', id)
+      .single(),
     hub.from('hub_admins').select('level').eq('user_id', id).maybeSingle(),
     hub.from('app_admins').select('app_slug').eq('user_id', id),
   ]);
   if (profile.error) throw profile.error;
   if (admin.error) throw admin.error;
   if (appAdmins.error) throw appAdmins.error;
+  // Photos are in a private bucket: hand out a link that expires (a reload makes a new one).
+  const path = profile.data.avatar_path as string | null;
+  let avatarUrl: string | null = null;
+  if (path) {
+    const signed = await client.storage.from('avatars').createSignedUrl(path, 6 * 60 * 60);
+    avatarUrl = signed.data?.signedUrl ?? null;
+  }
   return {
     id,
     displayName: profile.data.display_name as string,
-    avatarUrl: (profile.data.avatar_url as string | null) ?? null,
+    avatarUrl,
+    avatarEmoji: (profile.data.avatar_emoji as string | null) ?? null,
     kind: profile.data.kind as HubRole,
     isHubAdmin: admin.data !== null,
     appAdminOf: appAdmins.data.map((row) => row.app_slug as string),
@@ -108,11 +123,16 @@ export function AuthProvider({
     setAttempt((n) => n + 1);
   }, []);
 
-  const signOut = useCallback(async () => {
-    if (!client) return;
-    await client.auth.signOut({ scope: 'local' });
-    setUser(null);
-  }, [client]);
+  const refresh = useCallback(() => setAttempt((n) => n + 1), []);
+
+  const signOut = useCallback(
+    async (everywhere = false) => {
+      if (!client) return;
+      await client.auth.signOut({ scope: everywhere ? 'global' : 'local' });
+      setUser(null);
+    },
+    [client],
+  );
 
   let status: AuthStatus;
   if (!client) status = 'disabled';
@@ -131,7 +151,7 @@ export function AuthProvider({
   );
 
   return (
-    <AuthContext.Provider value={{ status, user, client, signOut, retry }}>
+    <AuthContext.Provider value={{ status, user, client, signOut, retry, refresh }}>
       <UserContext.Provider value={status === 'signedIn' ? user : null}>
         <DataContext.Provider value={data}>{children}</DataContext.Provider>
       </UserContext.Provider>

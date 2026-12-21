@@ -4,11 +4,16 @@ import { IconSettings } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useNavigate } from 'react-router';
 import type { HubEnvironment } from '@zikim/sdk';
+import { Avatar } from '@zikim/ui';
+import { useAuth } from '../auth/AuthProvider';
 
 export function Layout({ env, children }: { env: HubEnvironment; children: ReactNode }) {
   const { t } = useTranslation('hub');
   const navigate = useNavigate();
-  const onSettings = useLocation().pathname === '/settings';
+  const { pathname } = useLocation();
+  const onSettings = pathname === '/settings';
+  const onProfile = pathname === '/profile';
+  const { status, user } = useAuth();
   return (
     <>
       <Anchor
@@ -36,15 +41,15 @@ export function Layout({ env, children }: { env: HubEnvironment; children: React
         }}
       >
         <Container size="md" py="xs" px="md">
-          <Group justify="space-between" wrap="wrap" gap="xs">
+          <Group justify="space-between" wrap="wrap" gap={6}>
             <Group gap="sm" wrap="nowrap">
               <Anchor component={Link} to="/" underline="never" c="inherit">
                 <Group gap="xs" wrap="nowrap">
                   <img
                     src={`${import.meta.env.BASE_URL}brand/zikim-mark.svg`}
                     alt=""
-                    width={44}
-                    height={44}
+                    width={40}
+                    height={40}
                   />
                   <Text fw={700} fz="lg" c="zikim.8">
                     {t('appName')}
@@ -52,14 +57,36 @@ export function Layout({ env, children }: { env: HubEnvironment; children: React
                 </Group>
               </Anchor>
             </Group>
-            <Button
-              variant={onSettings ? 'light' : 'subtle'}
-              aria-current={onSettings ? 'page' : undefined}
-              leftSection={<IconSettings size={22} aria-hidden />}
-              onClick={() => navigate('/settings')}
-            >
-              {t('nav.settings')}
-            </Button>
+            <Group gap={4} wrap="nowrap">
+              {status === 'signedIn' && user && (
+                <Button
+                  variant={onProfile ? 'light' : 'subtle'}
+                  px="xs"
+                  aria-current={onProfile ? 'page' : undefined}
+                  leftSection={
+                    <Avatar
+                      name={user.displayName}
+                      seed={user.id}
+                      src={user.avatarUrl}
+                      emoji={user.avatarEmoji}
+                      size="sm"
+                    />
+                  }
+                  onClick={() => navigate('/profile')}
+                >
+                  {t('nav.profile')}
+                </Button>
+              )}
+              <Button
+                variant={onSettings ? 'light' : 'subtle'}
+                px="xs"
+                aria-current={onSettings ? 'page' : undefined}
+                leftSection={<IconSettings size={22} aria-hidden />}
+                onClick={() => navigate('/settings')}
+              >
+                {t('nav.settings')}
+              </Button>
+            </Group>
           </Group>
         </Container>
       </Box>

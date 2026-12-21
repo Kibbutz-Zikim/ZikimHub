@@ -1,7 +1,8 @@
 # Showcase site on GitHub Pages: shows the organizers the hub's look and feel.
 # Final hosting is still an open topic (docs/open-topics.md); ADR 0004 is unchanged.
 # Built as the dev environment, so the "development environment" strip is shown and
-# dev-only demo apps are included. Sign-in is off, so it shows no data.
+# dev-only demo apps are included. It talks to the dev Supabase project (fake data): sign in
+# with an allowlisted email or a dev test account.
 name: Showcase (GitHub Pages)
 
 on:
@@ -38,8 +39,6 @@ jobs:
         run: pnpm build
         env:
           VITE_HUB_ENV: dev
-          # The showcase is for looking around: no sign-in, no data.
-          VITE_HUB_AUTH: 'off'
           VITE_BASE: /${{ github.event.repository.name }}/
 
       # Pages has no SPA rewrites: serve the app for deep links like /settings too.

@@ -1,8 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
-import { IconContrast, IconLanguage, IconTextSize, IconUser } from '@tabler/icons-react';
-import { Box, Button, OptionCard, Page, PageHeader, Section, SimpleGrid, Text } from '@zikim/ui';
-import { useAuth } from '../auth/AuthProvider';
+import { IconContrast, IconLanguage, IconTextSize } from '@tabler/icons-react';
+import { Box, OptionCard, Page, PageHeader, Section, SimpleGrid, Text } from '@zikim/ui';
 import {
   CONTRASTS,
   LOCALE_NATIVE_NAMES,
@@ -24,7 +23,6 @@ export function Settings() {
   const { t } = useTranslation('hub');
   const navigate = useNavigate();
   const settings = useSettings();
-  const { status, user, signOut } = useAuth();
   // Bigger text needs wider options: fewer per row, so labels never break mid-word.
   const pairCols = settings.textSize === 'xlarge' ? 1 : 2;
   const sizeCols = settings.textSize === 'normal' ? 3 : 1;
@@ -123,20 +121,6 @@ export function Settings() {
           ))}
         </SimpleGrid>
       </Section>
-      {status === 'signedIn' && user && (
-        <Section
-          title={t('account.title')}
-          description={t('account.signOutHint')}
-          icon={<IconUser size={26} />}
-        >
-          <Text fz="lg" fw={600} dir="auto" mb="md">
-            {t('account.signedInAs', { name: user.displayName })}
-          </Text>
-          <Button variant="light" onClick={() => void signOut()}>
-            {t('account.signOut')}
-          </Button>
-        </Section>
-      )}
     </Page>
   );
 }

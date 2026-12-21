@@ -9,6 +9,8 @@ export interface HubUser {
   id: string;
   displayName: string;
   avatarUrl: string | null;
+  /** An emoji the person chose to show instead of their initials. */
+  avatarEmoji: string | null;
   /** `member` for adults, `child` for a guardian-managed profile. */
   kind: HubRole;
   isHubAdmin: boolean;
@@ -24,7 +26,10 @@ export interface CurrentUser {
   /** Stable ID; use it to link your app's records to a person. */
   id: string;
   displayName: string;
+  /** A short-lived link to their photo, or null. Show it with the kit's `Avatar`. */
   avatarUrl: string | null;
+  /** An emoji they chose instead of initials, or null. */
+  avatarEmoji: string | null;
   /** `['member']` or `['child']`. */
   roles: HubRole[];
   /** Whether this person may manage this sub-app (its own admins, plus hub admins). */
@@ -46,6 +51,7 @@ export function useCurrentUser(): CurrentUser | null {
       id: user.id,
       displayName: user.displayName,
       avatarUrl: user.avatarUrl,
+      avatarEmoji: user.avatarEmoji,
       roles: [user.kind],
       isAppAdmin: user.isHubAdmin || (slug !== undefined && user.appAdminOf.includes(slug)),
     };

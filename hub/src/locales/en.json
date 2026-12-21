@@ -6,7 +6,8 @@
   "goHome": "Back to home",
   "notFoundTitle": "This page doesn't exist",
   "nav": {
-    "settings": "Settings"
+    "settings": "Settings",
+    "profile": "Me"
   },
   "launcher": {
     "title": "Our apps",
@@ -83,10 +84,40 @@
     "errorMessage": "Check your internet connection and try again.",
     "retry": "Try again"
   },
-  "account": {
-    "title": "My account",
-    "signedInAs": "Signed in as {{name}}",
-    "signOut": "Sign out",
-    "signOutHint": "Signs out on this device only."
+  "profile": {
+    "title": "My profile",
+    "picture": "Your picture",
+    "pictureHint": "How people recognise you in the apps.",
+    "useInitials": "Initials",
+    "useEmoji": "Emoji",
+    "usePhoto": "Photo",
+    "changePhoto": "Change photo",
+    "chooseEmoji": "Choose an emoji",
+    "emojiLabel": "Choose the {{emoji}} emoji",
+    "saving": "Saving…",
+    "pictureSaved": "Picture saved.",
+    "photoNotImage": "Please choose an image file.",
+    "photoFailed": "We couldn't upload the photo. Please try again.",
+    "childNoPhoto": "Children's profiles don't have photos. You can pick an emoji.",
+    "name": "Your name",
+    "nameHint": "The name others see, for example in lists and replies.",
+    "nameLabel": "Display name",
+    "nameInvalid": "Use 1 to 60 characters.",
+    "saveName": "Save name",
+    "nameSaved": "Name saved.",
+    "saveFailed": "That didn't save. Please try again.",
+    "roles": "Your roles",
+    "roleMember": "Community member",
+    "roleChild": "Child",
+    "roleHubAdmin": "Hub admin",
+    "roleAppAdmin": "Admin of {{app}}",
+    "signOutTitle": "Sign out",
+    "signOutHint": "After signing out you'll need a new code to sign in.",
+    "signOut": "Sign out on this device",
+    "signOutEverywhere": "Sign out everywhere",
+    "everywhereTitle": "Sign out everywhere?",
+    "everywhereText": "Every phone and computer signed in to your account will be signed out. Useful if a device is lost.",
+    "cancel": "Cancel",
+    "toSettings": "Language and display settings"
   }
 }

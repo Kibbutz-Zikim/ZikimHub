@@ -4,7 +4,7 @@ Everything a sub-app can use, with an example. **Check here before building anyt
 (ADR 0012). If something you need is missing, see "Needing something the SDK doesn't have" in the
 `zikim-app` skill.
 
-Current version: **SDK 0.3.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
+Current version: **SDK 0.4.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## `@zikim/sdk`
 
@@ -16,7 +16,7 @@ Current version: **SDK 0.3.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
 | `AppManifest`    | Type of `manifest.json`.                             | `manifest as AppManifest`                     |
 | `HubRole`        | `'member' \| 'child'`.                               | `manifest.roles.includes('child')`            |
 | `HubEnvironment` | `'dev' \| 'prod'`.                                   |                                               |
-| `SDK_VERSION`    | The SDK version string, for `manifest.sdkVersion`.   | `SDK_VERSION // "0.3.0"`                      |
+| `SDK_VERSION`    | The SDK version string, for `manifest.sdkVersion`.   | `SDK_VERSION // "0.4.0"`                      |
 | `AppContext`     | For tests only: provides `useApp()` outside the hub. | See the `zikim-app` skill, testing reference. |
 
 ### The signed-in person
@@ -112,16 +112,17 @@ Import every component from `@zikim/ui`, never from `@mantine/*`: the hub sets t
 Each screen has exactly one main heading (h1): use **either** `PageHeader` **or** `Hero` at the top,
 not both. `Section` and `StateMessage` titles are h2.
 
-| Component      | Props                                                                          | Heading | Use it for                                                   |
-| -------------- | ------------------------------------------------------------------------------ | ------- | ------------------------------------------------------------ |
-| `Page`         | `children`                                                                     |         | The outer wrapper of every screen (width, spacing).          |
-| `PageHeader`   | `title`, `description?`, `onBack?`, `backLabel?`                               | h1      | A screen's title; `onBack` adds a labelled back button.      |
-| `Hero`         | `title`, `subtitle?`, `children?`                                              | h1      | A friendly coloured band at the top of a main screen.        |
-| `Section`      | `title`, `description?`, `icon?` (emoji), `titleId?`, `children`               | h2      | A titled card for grouping content.                          |
-| `OptionCard`   | `selected`, `onClick`, `children`, `lang?`                                     |         | A big selectable card for choices; better than small radios. |
-| `AppTile`      | `icon` (emoji), `label`, `description?`, `onClick`                             |         | A large tappable tile, e.g. a menu of your app's areas.      |
-| `IconBubble`   | `children` (emoji), `size?` (`md`/`lg`/`xl`), `color?` (`sand`/`sea`/`sunset`) |         | An emoji on a soft tinted circle.                            |
-| `StateMessage` | `title`, `icon?`, `message?`, `action?: { label, onClick }`                    | h2      | Empty and error states.                                      |
+| Component      | Props                                                                                                             | Heading | Use it for                                                                                                                              |
+| -------------- | ----------------------------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `Page`         | `children`                                                                                                        |         | The outer wrapper of every screen (width, spacing).                                                                                     |
+| `PageHeader`   | `title`, `description?`, `onBack?`, `backLabel?`                                                                  | h1      | A screen's title; `onBack` adds a labelled back button.                                                                                 |
+| `Hero`         | `title`, `subtitle?`, `children?`                                                                                 | h1      | A friendly coloured band at the top of a main screen.                                                                                   |
+| `Section`      | `title`, `description?`, `icon?` (emoji), `titleId?`, `children`                                                  | h2      | A titled card for grouping content.                                                                                                     |
+| `OptionCard`   | `selected`, `onClick`, `children`, `lang?`                                                                        |         | A big selectable card for choices; better than small radios.                                                                            |
+| `AppTile`      | `icon` (emoji), `label`, `description?`, `onClick`                                                                |         | A large tappable tile, e.g. a menu of your app's areas.                                                                                 |
+| `IconBubble`   | `children` (emoji), `size?` (`md`/`lg`/`xl`), `color?` (`sand`/`sea`/`sunset`)                                    |         | An emoji on a soft tinted circle.                                                                                                       |
+| `Avatar`       | `name`, `seed?` (the person's id, for a stable colour), `src?`, `emoji?`, `size?` (`sm`/`md`/`lg`/`xl`), `label?` |         | A person's picture: photo, emoji or initials. `<Avatar name={me.displayName} seed={me.id} src={me.avatarUrl} emoji={me.avatarEmoji} />` |
+| `StateMessage` | `title`, `icon?`, `message?`, `action?: { label, onClick }`                                                       | h2      | Empty and error states.                                                                                                                 |
 
 Example: `<StateMessage icon="🍋" title={t('empty.title')} action={{ label: t('add'), onClick: add }} />`
 
@@ -133,6 +134,6 @@ Actions and inputs: `Button`, `TextInput`, `Textarea`, `NumberInput`, `Select`, 
 `Radio`, `Switch`, `SegmentedControl` (short labels only).
 Feedback and structure: `Alert`, `Loader`, `Skeleton`, `Modal`, `Tabs`, `Table`, `Image`.
 
-Not available yet: icons, Avatar, Chip, Menu, toast notifications, Accordion, date picker, image
+Not available yet: icons, Chip, Menu, toast notifications, Accordion, date picker, image
 picker. Also not yet in the SDK: navigation, uploads, notifications.
 See the `zikim-app` skill's `not-yet` reference for what to do meanwhile.

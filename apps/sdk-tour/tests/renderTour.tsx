@@ -19,6 +19,7 @@ export const TESTER: HubUser = {
   id: 'u1',
   displayName: 'Tester One',
   avatarUrl: null,
+  avatarEmoji: null,
   kind: 'member',
   isHubAdmin: false,
   appAdminOf: [],

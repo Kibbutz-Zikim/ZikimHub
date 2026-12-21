@@ -4,6 +4,20 @@ Written for the agents and people who build sub-apps (ADR 0012). Each entry says
 to update your app, and gives an example. Before working on an app, read every entry newer than
 its `manifest.json` `sdkVersion`, then set `sdkVersion` to the newest version.
 
+## 0.4.0 (2026-12-21)
+
+- **New in the kit: `Avatar`** shows a person's photo, chosen emoji, or initials on a colour that
+  stays the same for them: `<Avatar name={me.displayName} seed={me.id} src={me.avatarUrl}
+emoji={me.avatarEmoji} />`.
+- **`useCurrentUser()`** now also has `avatarEmoji`. `avatarUrl` is a short-lived link to the
+  person's photo (adults only; children never have photos).
+- **Hub:** a profile page (picture, display name, roles, sign out here or everywhere), reached from
+  the "Me" button in the header.
+- **Kit:** buttons wrap long labels instead of cutting them off.
+
+How to update: nothing breaks. Use `Avatar` wherever you show the current person. Set
+`"sdkVersion": "0.4.0"`.
+
 ## 0.3.0 (2026-12-21)
 
 - **New: saving and sharing data** (ADR 0015). No SQL: records are JSON objects in named

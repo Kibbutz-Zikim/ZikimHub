@@ -6,7 +6,8 @@
   "goHome": "Voltar ao início",
   "notFoundTitle": "Esta página não existe",
   "nav": {
-    "settings": "Ajustes"
+    "settings": "Ajustes",
+    "profile": "Eu"
   },
   "launcher": {
     "title": "Nossos aplicativos",
@@ -83,10 +84,40 @@
     "errorMessage": "Confira a sua conexão com a internet e tente de novo.",
     "retry": "Tentar de novo"
   },
-  "account": {
-    "title": "Minha conta",
-    "signedInAs": "Você entrou como {{name}}",
-    "signOut": "Sair",
-    "signOutHint": "Sai só neste aparelho."
+  "profile": {
+    "title": "Meu perfil",
+    "picture": "Sua imagem",
+    "pictureHint": "É assim que as pessoas reconhecem você nos apps.",
+    "useInitials": "Iniciais",
+    "useEmoji": "Emoji",
+    "usePhoto": "Foto",
+    "changePhoto": "Trocar foto",
+    "chooseEmoji": "Escolha um emoji",
+    "emojiLabel": "Escolher o emoji {{emoji}}",
+    "saving": "Salvando…",
+    "pictureSaved": "Imagem salva.",
+    "photoNotImage": "Escolha um arquivo de imagem, por favor.",
+    "photoFailed": "Não conseguimos enviar a foto. Tente de novo.",
+    "childNoPhoto": "Perfis de crianças não têm fotos. Você pode escolher um emoji.",
+    "name": "Seu nome",
+    "nameHint": "O nome que os outros veem, por exemplo em listas e respostas.",
+    "nameLabel": "Nome de exibição",
+    "nameInvalid": "Use de 1 a 60 caracteres.",
+    "saveName": "Salvar nome",
+    "nameSaved": "Nome salvo.",
+    "saveFailed": "Não salvou. Tente de novo.",
+    "roles": "Seus papéis",
+    "roleMember": "Membro da comunidade",
+    "roleChild": "Criança",
+    "roleHubAdmin": "Admin do hub",
+    "roleAppAdmin": "Admin de {{app}}",
+    "signOutTitle": "Sair",
+    "signOutHint": "Depois de sair, você vai precisar de um código novo para entrar.",
+    "signOut": "Sair neste aparelho",
+    "signOutEverywhere": "Sair em todos os aparelhos",
+    "everywhereTitle": "Sair em todos os aparelhos?",
+    "everywhereText": "Todos os celulares e computadores com a sua conta vão sair dela. Útil se um aparelho se perder.",
+    "cancel": "Cancelar",
+    "toSettings": "Idioma e tela"
   }
 }

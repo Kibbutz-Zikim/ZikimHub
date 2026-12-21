@@ -80,7 +80,7 @@ and open the issue.
 
 - **Icons:** sub-apps have no icon set. Use emoji (on an `IconBubble` for emphasis), always with a
   text label.
-- **Missing components:** no Avatar, Chip, Menu, toast notification, Accordion, date picker or image
+- **Missing components:** no Chip, Menu, toast notification, Accordion, date picker or image
   picker. Build simple versions from `Button`, `Badge`, `Card` and `Group`, or use `TextInput` with
   `type="date"` / `type="time"`.
 - **Badge** text is upper-case in English, Spanish and Portuguese by default. Pass `tt="none"` until
@@ -92,9 +92,8 @@ and open the issue.
 - **Button sizes:** keep the default size (48 px tall). Don't pass `size="md"` or smaller: it makes
   touch targets too small. The same goes for the small up/down arrows of `NumberInput`: offer
   `Button`s for "−" and "+" next to it when people will change the number often.
-- **Extra-large text, especially in Portuguese and Spanish:** button labels don't wrap and
-  `AppTile` text can overflow in two columns. Keep button labels to a few words, and switch grids to
-  one column when `useSettings().textSize === 'xlarge'`.
+- **Extra-large text, especially in Portuguese and Spanish:** `AppTile` text can overflow in two
+  columns, so switch grids to one column when `useSettings().textSize === 'xlarge'`.
 - **NumberInput** shows a negative number as "2-" in Hebrew. Pass `dir="ltr"` to it.
 - **High contrast:** `Alert` keeps its tinted background and `Skeleton` is hard to see. Don't rely on
   them alone to carry meaning; the text must say it.

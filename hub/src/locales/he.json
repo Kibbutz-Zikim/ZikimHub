@@ -6,7 +6,8 @@
   "goHome": "חזרה לדף הבית",
   "notFoundTitle": "הדף הזה לא קיים",
   "nav": {
-    "settings": "הגדרות"
+    "settings": "הגדרות",
+    "profile": "אני"
   },
   "launcher": {
     "title": "האפליקציות שלנו",
@@ -83,10 +84,40 @@
     "errorMessage": "כדאי לבדוק את החיבור לאינטרנט ולנסות שוב.",
     "retry": "לנסות שוב"
   },
-  "account": {
-    "title": "החשבון שלי",
-    "signedInAs": "החשבון של {{name}}",
-    "signOut": "לצאת מהחשבון",
-    "signOutHint": "היציאה היא רק מהמכשיר הזה."
+  "profile": {
+    "title": "הפרופיל שלי",
+    "picture": "התמונה שלך",
+    "pictureHint": "כך אנשים יזהו אותך באפליקציות.",
+    "useInitials": "ראשי תיבות",
+    "useEmoji": "אימוג'י",
+    "usePhoto": "תמונה",
+    "changePhoto": "להחליף תמונה",
+    "chooseEmoji": "בחירת אימוג'י",
+    "emojiLabel": "לבחור באימוג'י {{emoji}}",
+    "saving": "שומרים…",
+    "pictureSaved": "התמונה נשמרה.",
+    "photoNotImage": "אפשר לבחור רק קובץ תמונה.",
+    "photoFailed": "לא הצלחנו להעלות את התמונה. כדאי לנסות שוב.",
+    "childNoPhoto": "בפרופיל של ילדים אין תמונות. אפשר לבחור אימוג'י.",
+    "name": "השם שלך",
+    "nameHint": "השם שאחרים רואים, למשל ברשימות ובתגובות.",
+    "nameLabel": "שם להצגה",
+    "nameInvalid": "השם צריך להכיל בין 1 ל־60 תווים.",
+    "saveName": "לשמור את השם",
+    "nameSaved": "השם נשמר.",
+    "saveFailed": "השמירה לא הצליחה. כדאי לנסות שוב.",
+    "roles": "התפקידים שלך",
+    "roleMember": "חבר/ת קהילה",
+    "roleChild": "ילד/ה",
+    "roleHubAdmin": "מנהל/ת האב",
+    "roleAppAdmin": "מנהל/ת של {{app}}",
+    "signOutTitle": "יציאה מהחשבון",
+    "signOutHint": "אחרי יציאה צריך קוד חדש כדי להיכנס שוב.",
+    "signOut": "לצאת מהמכשיר הזה",
+    "signOutEverywhere": "לצאת מכל המכשירים",
+    "everywhereTitle": "לצאת מכל המכשירים?",
+    "everywhereText": "כל טלפון ומחשב שנכנס לחשבון שלך ייצא ממנו. זה שימושי אם מכשיר אבד.",
+    "cancel": "ביטול",
+    "toSettings": "הגדרות שפה ותצוגה"
   }
 }

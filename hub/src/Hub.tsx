@@ -13,6 +13,7 @@ import { Launcher } from './pages/Launcher';
 import { Settings } from './pages/Settings';
 import { AppHost } from './pages/AppHost';
 import { NotFound } from './pages/NotFound';
+import { Profile } from './profile/Profile';
 
 export interface HubProps {
   i18n: I18nInstance;
@@ -75,6 +76,7 @@ function HubRoutes({ apps }: { apps: RegisteredApp[] }) {
     <Routes>
       <Route path="/" element={<Launcher apps={visible} />} />
       <Route path="/settings" element={<Settings />} />
+      <Route path="/profile" element={<Profile apps={apps} />} />
       <Route path="/apps/:slug/*" element={<AppHost apps={visible} />} />
       <Route path="*" element={<NotFound />} />
     </Routes>

@@ -21,6 +21,15 @@ Emails (and, if WhatsApp is ever added, phone numbers) are personal data and mus
 6. **No third-party analytics or trackers.**
 7. **Deleting an account** removes the personal data. A sub-app may keep records it needs (such as a loan history), shown as "former member".
 
+## As built (2026-12-21): profile pictures
+
+- A person's picture is their initials by default, or an emoji they pick, or (adults only) a photo.
+- Photos are shrunk on the device to a 256 px square (about 20 KB) and kept in the **private**
+  `avatars` storage bucket, one folder per person. Only signed-in members can see them, through
+  links that expire; only the person can add, replace or remove their own.
+- **Children can't upload photos.** The database refuses a photo for a child profile, and the
+  profile page offers them emoji only.
+
 ## Consequences
 
 - Sub-apps that need to contact a user (for example "your book is due") use the SDK's notification service, never the address directly.
