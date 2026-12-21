@@ -11,8 +11,9 @@ its `manifest.json` `sdkVersion`, then set `sdkVersion` to the newest version.
 emoji={me.avatarEmoji} />`.
 - **`useCurrentUser()`** now also has `avatarEmoji`. `avatarUrl` is a short-lived link to the
   person's photo (adults only; children never have photos).
-- **Hub:** a profile page (picture, display name, roles, sign out here or everywhere), reached from
-  the "Me" button in the header.
+- **Hub:** a profile page (picture, roles, sign out here or everywhere), reached from the "Me"
+  button in the header. People can't change their own display name: the community team sets it,
+  so `displayName` reliably identifies the person.
 - **Kit:** buttons wrap long labels instead of cutting them off.
 
 How to update: nothing breaks. Use `Avatar` wherever you show the current person. Set

@@ -36,7 +36,20 @@ values ('person@example.com', 'First name or nickname');
 ```
 
 They can now sign in with an email code. Their profile is created at their first sign-in, with
-this display name (they can change it later).
+this display name. People can't change their own name (the hub isn't anonymous, and nobody should
+be able to pose as someone else); only hub owners can, as below.
+
+## Change someone's name
+
+Update both places, so a future re-registration gets the same name:
+
+```sql
+update hub.allowed_identities set display_name = 'New name' where email = 'person@example.com';
+update hub.profiles set display_name = 'New name'
+where id = (select id from auth.users where email = 'person@example.com');
+```
+
+They see the new name the next time the hub loads.
 
 ## Make someone a hub owner or admin
 

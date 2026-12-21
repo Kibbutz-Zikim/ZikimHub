@@ -21,6 +21,13 @@ Emails (and, if WhatsApp is ever added, phone numbers) are personal data and mus
 6. **No third-party analytics or trackers.**
 7. **Deleting an account** removes the personal data. A sub-app may keep records it needs (such as a loan history), shown as "former member".
 
+## As built (2026-12-21): names
+
+- **People can't rename themselves.** The display name comes from the allowlist entry made by a hub
+  admin, and only hub owners change it (runbooks/people-and-access.md). The database refuses a
+  rename from the person's own account. Reason: the hub isn't anonymous, and a member must not be
+  able to pose as someone else.
+
 ## As built (2026-12-21): profile pictures
 
 - A person's picture is their initials by default, or an emoji they pick, or (adults only) a photo.

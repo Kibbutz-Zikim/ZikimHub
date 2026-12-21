@@ -99,12 +99,6 @@
     "photoNotImage": "Escolha um arquivo de imagem, por favor.",
     "photoFailed": "Não conseguimos enviar a foto. Tente de novo.",
     "childNoPhoto": "Perfis de crianças não têm fotos. Você pode escolher um emoji.",
-    "name": "Seu nome",
-    "nameHint": "O nome que os outros veem, por exemplo em listas e respostas.",
-    "nameLabel": "Nome de exibição",
-    "nameInvalid": "Use de 1 a 60 caracteres.",
-    "saveName": "Salvar nome",
-    "nameSaved": "Nome salvo.",
     "saveFailed": "Não salvou. Tente de novo.",
     "roles": "Seus papéis",
     "roleMember": "Membro da comunidade",
@@ -118,6 +112,7 @@
     "everywhereTitle": "Sair em todos os aparelhos?",
     "everywhereText": "Todos os celulares e computadores com a sua conta vão sair dela. Útil se um aparelho se perder.",
     "cancel": "Cancelar",
-    "toSettings": "Idioma e tela"
+    "toSettings": "Idioma e tela",
+    "nameByTeam": "Seu nome é definido pela equipe da comunidade."
   }
 }

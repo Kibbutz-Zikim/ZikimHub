@@ -35,12 +35,18 @@ begin
   assert n = 0, 'a regular member can read the allowlist (emails)';
   select count(*) into n from hub.profiles where id in (a, b);
   assert n = 2, 'a member cannot read profiles';
-  update hub.profiles set display_name = 'Tester A2' where id = a;
+  begin
+    update hub.profiles set display_name = 'Someone Else' where id = a;
+    failed := false;
+  exception when insufficient_privilege then failed := true;
+  end;
+  assert failed, 'a member can rename themselves (names are set by hub admins)';
+  update hub.profiles set avatar_emoji = '🐢' where id = a;
   get diagnostics n = row_count;
-  assert n = 1, 'a member cannot edit their own profile';
-  update hub.profiles set display_name = 'Hacked' where id = b;
+  assert n = 1, 'a member cannot change their own picture';
+  update hub.profiles set avatar_emoji = '🦊' where id = b;
   get diagnostics n = row_count;
-  assert n = 0, 'a member can edit someone else''s profile';
+  assert n = 0, 'a member can change someone else''s picture';
   begin
     update hub.profiles set kind = 'child' where id = a;
     failed := false;

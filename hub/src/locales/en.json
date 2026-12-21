@@ -99,12 +99,6 @@
     "photoNotImage": "Please choose an image file.",
     "photoFailed": "We couldn't upload the photo. Please try again.",
     "childNoPhoto": "Children's profiles don't have photos. You can pick an emoji.",
-    "name": "Your name",
-    "nameHint": "The name others see, for example in lists and replies.",
-    "nameLabel": "Display name",
-    "nameInvalid": "Use 1 to 60 characters.",
-    "saveName": "Save name",
-    "nameSaved": "Name saved.",
     "saveFailed": "That didn't save. Please try again.",
     "roles": "Your roles",
     "roleMember": "Community member",
@@ -118,6 +112,7 @@
     "everywhereTitle": "Sign out everywhere?",
     "everywhereText": "Every phone and computer signed in to your account will be signed out. Useful if a device is lost.",
     "cancel": "Cancel",
-    "toSettings": "Language and display settings"
+    "toSettings": "Language and display settings",
+    "nameByTeam": "Your name is set by the community team."
   }
 }

@@ -1,4 +1,4 @@
-import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useRef, useState, type ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { useSettings } from '@zikim/sdk';
@@ -16,7 +16,6 @@ import {
   SimpleGrid,
   Stack,
   Text,
-  TextInput,
 } from '@zikim/ui';
 import type { RegisteredApp } from '../apps/registeredApp';
 import { useAuth } from '../auth/AuthProvider';
@@ -54,10 +53,8 @@ export function Profile({ apps }: { apps: RegisteredApp[] }) {
   const { locale, textSize } = useSettings();
   const { user, client, refresh, signOut } = useAuth();
   const fileInput = useRef<HTMLInputElement>(null);
-  const [name, setName] = useState(user?.displayName ?? '');
-  const [busy, setBusy] = useState<'name' | 'picture' | null>(null);
+  const [busy, setBusy] = useState<'picture' | null>(null);
   const [notice, setNotice] = useState<Notice>(null);
-  const [nameError, setNameError] = useState(false);
   const [choosingEmoji, setChoosingEmoji] = useState(false);
   const [confirmEverywhere, setConfirmEverywhere] = useState(false);
 
@@ -127,26 +124,6 @@ export function Profile({ apps }: { apps: RegisteredApp[] }) {
     }
   }
 
-  async function saveName(event: FormEvent) {
-    event.preventDefault();
-    const trimmed = name.trim();
-    if (trimmed.length < 1 || trimmed.length > 60) {
-      setNameError(true);
-      return;
-    }
-    setNameError(false);
-    setBusy('name');
-    setNotice(null);
-    const { error } = await profiles.update({ display_name: trimmed }).eq('id', me.id);
-    setBusy(null);
-    setNotice(
-      error
-        ? { kind: 'error', text: t('profile.saveFailed') }
-        : { kind: 'ok', text: t('profile.nameSaved') },
-    );
-    if (!error) refresh();
-  }
-
   const appName = (slug: string) =>
     apps.find((a) => a.manifest.slug === slug)?.manifest.name[locale] ?? slug;
 
@@ -170,9 +147,14 @@ export function Profile({ apps }: { apps: RegisteredApp[] }) {
               emoji={me.avatarEmoji}
               size="xl"
             />
-            <Text fz="xl" fw={700} dir="auto">
-              {me.displayName}
-            </Text>
+            <Stack gap={2}>
+              <Text fz="xl" fw={700} dir="auto">
+                {me.displayName}
+              </Text>
+              <Text c="dimmed" fz="sm">
+                {t('profile.nameByTeam')}
+              </Text>
+            </Stack>
           </Group>
 
           <SimpleGrid cols={cols} spacing="sm" role="group" aria-label={t('profile.picture')}>
@@ -255,29 +237,6 @@ export function Profile({ apps }: { apps: RegisteredApp[] }) {
             </SimpleGrid>
           )}
         </Stack>
-      </Section>
-
-      <Section title={t('profile.name')} description={t('profile.nameHint')} icon="✏️">
-        <form onSubmit={saveName} noValidate>
-          <Stack gap="md">
-            <TextInput
-              label={t('profile.nameLabel')}
-              dir="auto"
-              maxLength={60}
-              autoComplete="nickname"
-              value={name}
-              onChange={(e) => setName(e.currentTarget.value)}
-              error={nameError ? t('profile.nameInvalid') : undefined}
-            />
-            <Button
-              type="submit"
-              loading={busy === 'name'}
-              disabled={name.trim() === me.displayName}
-            >
-              {t('profile.saveName')}
-            </Button>
-          </Stack>
-        </form>
       </Section>
 
       <Section title={t('profile.roles')} icon="🏷️">

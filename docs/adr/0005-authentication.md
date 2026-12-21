@@ -21,7 +21,8 @@ Only community members may use the hub, but it isn't a high-security system. Use
 - The allowlist check is a `before insert` trigger on `auth.users` (`hub.enforce_allowlist`): an
   email that isn't in `hub.allowed_identities` can't become a user, so no code is sent. The sign-in
   screen shows the same neutral message either way.
-- A second trigger creates the `hub.profiles` row with the display name from the allowlist.
+- A second trigger creates the `hub.profiles` row with the display name from the allowlist. People
+  can't change that name themselves (ADR 0007); hub owners can.
 - Sessions are stored in the browser under `zikim.auth.v1` and refresh automatically.
 - Day-to-day steps: [runbooks/people-and-access.md](../runbooks/people-and-access.md).
 - Dev only: fake test accounts (`tester1..3@example.test`, `testchild@example.test`) sign in with a shared password from `node scripts/seed-dev-test-users.mjs`; the option appears only in dev builds. The password lives in the git-ignored `supabase/.dev-test-password`.
