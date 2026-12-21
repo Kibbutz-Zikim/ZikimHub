@@ -172,12 +172,18 @@ html[data-contrast='high'] .zikim-option[data-selected] {
   box-shadow: none;
 }
 
-/* Respect people who ask their device for less motion. */
+/*
+ * Respect people who ask their device for less motion: animations jump to their end and play once.
+ * The iteration count matters: an endless animation squeezed to 0.01ms would spin at full speed.
+ * Busy indicators (Loader) are exempt and keep their normal, calm pace, because a frozen spinner
+ * no longer says "still working".
+ */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  :not(.mantine-Loader-root, .mantine-Loader-root *),
+  :not(.mantine-Loader-root, .mantine-Loader-root *)::before,
+  :not(.mantine-Loader-root, .mantine-Loader-root *)::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
