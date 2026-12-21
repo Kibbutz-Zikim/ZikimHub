@@ -6,11 +6,19 @@ The goal for the hackathon is not a finished hub. It's a hub that participants' 
 
 ## Accounts Ofir needs to create (these can't be done by the agent)
 
-- [ ] GitHub: a free organization (recommended, see open-topics #7) or a personal repo, public.
+- [x] GitHub: a free organization (`Kibbutz-Zikim`), public repo `ZikimHub`. Done 2026-12-20.
 - [ ] Supabase account, with two free projects: `zikimhub-dev` and `zikimhub-prod`. Region: closest to Israel (for example, Frankfurt `eu-central-1`).
-- [ ] Cloudflare account (free) for Pages.
+- [ ] Cloudflare account (free) for Pages. Only if we keep Cloudflare for per-PR previews (open topic 13).
 - [ ] A dedicated Gmail account for sending sign-in codes (2-step verification on, plus an app password).
 - [ ] A private GitHub repo `zikimhub-backups` (can wait until after the hackathon).
+
+## Status on Mon 2026-12-21
+
+**Done, including work pulled forward from Tue/Wed:** restyled hub and UI kit, kibbutz logo, app name, GitHub org and push, showcase on GitHub Pages, the participant skill (`zikim-app`), SDK CATALOG and CHANGELOG, the SDK tour reference app, two participant rehearsals (logs in `docs/trials/`), router and boundary lint, dev build in the local check, LICENSE and draft CLA.
+
+**Slipped, blocked on accounts:** the Supabase schema, email-code sign-in, and the SDK user, roles and data client (no Supabase dev project or sender Gmail yet). PWA install support. Per-PR preview deploys (waiting on the hosting decision, open topic 13).
+
+**Not started:** `pnpm new-app` scaffold, CODEOWNERS, PR and SDK-proposal templates, branch protection on `main`, migration/RLS and Playwright + axe gates, fake seed data, inviting collaborators (needs participant GitHub usernames, organizer question B1). Kit fixes found in the rehearsals (all-caps badges, unlabelled modal close button, wrapping at extra-large text, `NumberInput` in Hebrew, Hebrew relative time, a key check for translations used in code).
 
 ## Before the hackathon (P0)
 
