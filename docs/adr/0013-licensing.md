@@ -1,6 +1,6 @@
 # 0013 — Licensing: CLA + PolyForm Noncommercial
 
-**Status:** Proposed. Direction agreed; **the legal owner is still open** (see open-topics).
+**Status:** Proposed. Direction agreed and the owner is known; **pending a short legal review** of the license notice and the CLA.
 
 ## Context
 
@@ -10,10 +10,10 @@ The repo is public. We want every hackathon participant to contribute now, but k
 
 - **A Contributor License Agreement (CLA)**, enforced on every PR by the CLA Assistant GitHub app. It grants the project owner the right to use, modify and relicense contributions.
 - **License: PolyForm Noncommercial 1.0.0.** Source is visible, and non-commercial use is allowed. Commercial use needs permission.
-- **The owner is intended to be the kibbutz entity.** Its exact legal form is still to be confirmed with the hackathon owners.
+- **The owner is מתיישבי זיקים - אגודה להתיישבות קהילתית אגודה שיתופית בע"מ** (in English, transliterated: "Zikim Residents - Community Settlement Cooperative Society Ltd."; there is no official English name). Confirmed by the hackathon organizers on 2026-12-21.
 
-## Until the owner is settled
+## Current state (2026-12-21)
 
-- No `LICENSE` file is added yet, so the default is "all rights reserved".
-- The CLA text is drafted with the owner as a placeholder and must be finalized **before the first external contribution** (the hackathon start).
-- Get a short legal review of the CLA and license before publishing them. We are not lawyers.
+- `LICENSE.md` holds the official PolyForm Noncommercial 1.0.0 text, unchanged, with a `Required Notice:` line naming the owner in English and Hebrew.
+- `CLA.md` is a plain-language draft naming the owner. It is not in force until reviewed.
+- Before the first external contribution (the hackathon start): get a short legal review of both, then set up the CLA Assistant app to point at the final CLA. We are not lawyers.

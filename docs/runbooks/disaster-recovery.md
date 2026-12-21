@@ -67,7 +67,7 @@
 ### H. Personal data may have leaked
 
 1. Contain it (G, and remove any public copy).
-2. Notify the legal owner (the kibbutz entity) right away. Israeli privacy law may require reporting to the Privacy Protection Authority and telling the affected people.
+2. Notify the legal owner (מתיישבי זיקים - אגודה להתיישבות קהילתית אגודה שיתופית בע"מ) right away. Israeli privacy law may require reporting to the Privacy Protection Authority and telling the affected people.
 3. Record what was exposed, when, and who was affected.
 
 ### I. A hub admin's account is compromised

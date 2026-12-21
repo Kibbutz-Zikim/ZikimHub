@@ -30,4 +30,4 @@ What the SDK and UI kit offer: [packages/sdk/CATALOG.md](packages/sdk/CATALOG.md
 
 ## License
 
-Not yet decided. See [ADR 0013](docs/adr/0013-licensing.md). Until a license is published, all rights are reserved.
+[PolyForm Noncommercial 1.0.0](LICENSE.md): free to use, change and share for non-commercial purposes. Commercial use needs permission from the owner, Zikim Residents - Community Settlement Cooperative Society Ltd. (מתיישבי זיקים - אגודה להתיישבות קהילתית אגודה שיתופית בע"מ). Contributors sign the [Contributor License Agreement](CLA.md) (draft, pending legal review). See [ADR 0013](docs/adr/0013-licensing.md).
