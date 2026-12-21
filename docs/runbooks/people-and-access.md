@@ -8,7 +8,12 @@ type them only into the SQL Editor.
 
 Done once per Supabase project (dev now, prod later):
 
-1. **Expose the hub schema:** Project Settings → Data API → Exposed schemas → add `hub`.
+1. **Expose the hub schema:** Project Settings → Data API → Exposed schemas → add `hub`, Save.
+   Check from a terminal that it took effect (expect `permission denied for schema hub`, not
+   `Invalid schema: hub`):
+   `curl -H "apikey: <publishable key>" -H "Accept-Profile: hub" https://<ref>.supabase.co/rest/v1/profiles`.
+   If it still says "Invalid schema", the saved setting didn't reach the Data API service (seen on
+   2026-12-21; a project restart didn't help): untick `hub`, Save, tick it again, Save.
 2. **Email codes instead of links:** Authentication → Emails → Templates. In both **Confirm
    signup** and **Magic link**, make the body show the code, for example:
 
