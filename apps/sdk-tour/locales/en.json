@@ -160,6 +160,12 @@
       "title": "A key with a typo",
       "description": "If a key doesn't exist, the screen shows the key itself. The translation check can't see this.",
       "alertTitle": "This is what a typo looks like:"
+    },
+    "userText": {
+      "title": "Text people write: <UserText>",
+      "description": "Always shown in the language it was written in, whatever the reader's settings. On devices that can translate on their own, a small button below offers a translation and the way back.",
+      "sample": "The lemons on the tree are almost ready.",
+      "note": "Translation happens on the device itself: free, and the text is never sent to any service. On devices that can't translate, the button simply doesn't appear."
     }
   },
   "formatting": {

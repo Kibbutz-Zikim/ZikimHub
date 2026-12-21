@@ -19,6 +19,7 @@ import {
   Stack,
   Text,
   TextInput,
+  UserText,
 } from '@zikim/ui';
 import { Demo, LocalePanel } from '../parts';
 import { formatterFor } from '../shared-candidate/formatterFor';
@@ -44,6 +45,16 @@ t('apples', { count, n: format.number(count) });`;
 
 const DIR_CODE = `// Text that people type can be in any language:
 <Text dir="auto">{typedText}</Text>`;
+
+const USER_TEXT_CODE = `// What people write is shown as written, in any language.
+// Where the device can translate on its own, a small button
+// offers a translation into the reader's language, and back.
+<UserText>{record.data.text}</UserText>
+
+// If you saved the language it was written in, pass it:
+<UserText lang={record.data.lang}>{record.data.text}</UserText>`;
+
+const SAMPLES = ['he', 'en', 'es', 'pt'] as const;
 
 const MISSING_CODE = `// typo: the screen shows the key itself
 t('aples', { count })
@@ -171,6 +182,24 @@ export function TranslationsSection() {
               </Stack>
             </Paper>
           </SimpleGrid>
+        </Stack>
+      </Demo>
+
+      <Demo
+        icon="🌐"
+        title={t('translations.userText.title')}
+        description={t('translations.userText.description')}
+        code={USER_TEXT_CODE}
+      >
+        <Stack gap="md">
+          {SAMPLES.map((lng) => (
+            <Paper key={lng} p="md" bg="sand.0" shadow="none">
+              <UserText lang={lng}>{t('translations.userText.sample', { lng })}</UserText>
+            </Paper>
+          ))}
+          <Text c="dimmed" fz="sm">
+            {t('translations.userText.note')}
+          </Text>
         </Stack>
       </Demo>
 

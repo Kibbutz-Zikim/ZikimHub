@@ -161,6 +161,12 @@
       "title": "Una clave con un error",
       "description": "Si una clave no existe, la pantalla muestra la clave. La revisión de traducciones no lo ve.",
       "alertTitle": "Así se ve un error de escritura:"
+    },
+    "userText": {
+      "title": "Texto que escribe la gente: <UserText>",
+      "description": "Siempre se muestra en el idioma en que se escribió, sin importar la configuración de quien lee. En dispositivos que pueden traducir por sí mismos, un botón pequeño debajo ofrece la traducción y la vuelta al original.",
+      "sample": "Los limones del árbol están casi listos.",
+      "note": "La traducción ocurre en el propio dispositivo: gratis, y el texto nunca se envía a ningún servicio. En dispositivos que no pueden traducir, el botón simplemente no aparece."
     }
   },
   "formatting": {

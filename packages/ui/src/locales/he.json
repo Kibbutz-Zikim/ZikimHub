@@ -1,5 +1,16 @@
 {
   "back": "חזרה",
   "retry": "לנסות שוב",
-  "loading": "טוען…"
+  "loading": "טוען…",
+  "userText": {
+    "translate": "לתרגם ל{{language}}",
+    "showOriginal": "להציג את המקור",
+    "translatedFrom": "תורגם אוטומטית מ{{language}}, במכשיר שלך",
+    "working": "מתרגמים…",
+    "downloading": "מורידים חבילת שפה למכשיר… {{percent}}%",
+    "same": "הטקסט כבר בשפה שלך.",
+    "unavailable": "במכשיר הזה אין תרגום בין השפות האלה.",
+    "unknownLanguage": "לא הצלחנו לזהות באיזו שפה זה כתוב.",
+    "failed": "התרגום לא הצליח. אפשר לנסות שוב מאוחר יותר."
+  }
 }

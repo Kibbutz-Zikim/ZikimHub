@@ -1,5 +1,16 @@
 {
   "back": "Volver",
   "retry": "Intentar de nuevo",
-  "loading": "Cargando…"
+  "loading": "Cargando…",
+  "userText": {
+    "translate": "Traducir al {{language}}",
+    "showOriginal": "Ver el original",
+    "translatedFrom": "Traducido automáticamente del {{language}}, en tu dispositivo",
+    "working": "Traduciendo…",
+    "downloading": "Descargando un paquete de idioma a tu dispositivo… {{percent}}%",
+    "same": "Ya está en tu idioma.",
+    "unavailable": "Este dispositivo no puede traducir entre estos idiomas.",
+    "unknownLanguage": "No pudimos saber en qué idioma está.",
+    "failed": "La traducción no funcionó. Puedes intentarlo más tarde."
+  }
 }

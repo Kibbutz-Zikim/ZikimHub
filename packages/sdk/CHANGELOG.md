@@ -4,6 +4,18 @@ Written for the agents and people who build sub-apps (ADR 0012). Each entry says
 to update your app, and gives an example. Before working on an app, read every entry newer than
 its `manifest.json` `sdkVersion`, then set `sdkVersion` to the newest version.
 
+## 0.5.0 (2026-12-21)
+
+- **New in the kit: `UserText`** for anything a resident wrote (posts, comments, descriptions). It
+  always shows the original language, whatever the reader's settings, and right-to-left or
+  left-to-right as the text needs. Where the device can translate on its own (currently mostly
+  Chrome and Edge on computers), a small "Translate to …" / "Show original" button appears below.
+  Translation runs on the device: free, and the text is never sent anywhere. Elsewhere, no button.
+
+How to update: replace `<Text dir="auto">{userWritten}</Text>` with
+`<UserText>{userWritten}</UserText>`. If you know the language it was written in (for example you
+saved the writer's `useSettings().locale` with the record), pass `lang`. Set `"sdkVersion": "0.5.0"`.
+
 ## 0.4.0 (2026-12-21)
 
 - **New in the kit: `Avatar`** shows a person's photo, chosen emoji, or initials on a colour that

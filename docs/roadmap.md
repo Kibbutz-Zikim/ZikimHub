@@ -51,3 +51,22 @@ The goal for the hackathon is not a finished hub. It's a hub that participants' 
 - Opt-in resident directory.
 - Wallet gateway to the kibbutz account system (ADR 0014).
 - WhatsApp sign-in codes (when the budget allows).
+
+## Feature backlog (added 2026-12-21, not yet scheduled)
+
+1. **Dark/light theme in Settings.** A third setting next to text size and contrast (light, dark,
+   follow the device). The kit provides both palettes; a sub-app can optionally supply its own
+   light and dark colour overrides through the SDK, checked for 4.5:1 contrast in both.
+2. **"Report a bug / suggest a feature" button** in the hub (and offered to every app). It opens a
+   short form and creates a GitHub issue through a small server function holding a GitHub token, so
+   residents need no GitHub account. No email account is needed for this. Issues are public: the form
+   must warn people not to include personal details, and the function must never attach the
+   reporter's email.
+3. **Charge approvals (wallet groundwork).** The kibbutz keeps a list of residents who allowed
+   charges to their account, plus a lookup by kibbutz member number. Open questions first (open
+   topics 5, organizer D1/D2): who owns that data, can we read it online, and may we store member
+   numbers at all. Until decided, the XML must never enter the repo or a shared chat; any import
+   would go straight into an admin-only table, with only an "approved: yes/no" flag visible to apps.
+4. **Fake users on demand for the hackathon.** A dev-only tool (admin page or script) where a
+   participant creates test users for their app: adult, child, app admin, different languages and
+   text sizes, without touching real email. Extends today's fixed `tester1..3` accounts.

@@ -68,9 +68,19 @@ right after the Latin word in the translation.
 
 ## Text written by residents
 
-Show user-written text (posts, names, comments) with `dir="auto"` on its element, so a Hebrew post
-reads right-to-left even when the screen is in English, and vice versa:
-`<Text dir="auto">{post.body}</Text>`.
+Show anything a resident wrote (a post, a comment, a description) with the kit's `UserText`:
+
+```tsx
+const { locale } = useSettings();
+await notes.add({ text, lang: locale }); // save the writer's language with the record
+<UserText lang={record.data.lang}>{record.data.text}</UserText>;
+```
+
+It always shows the **original** language, whatever the reader's settings, reading right-to-left or
+left-to-right as the text needs. Never translate it for them automatically. Where the device can
+translate on its own, `UserText` adds a small "Translate / Show original" button; nothing is sent
+to any outside service. Don't add other translation services: they cost money or send residents'
+words to a third party.
 
 ## Writing style
 

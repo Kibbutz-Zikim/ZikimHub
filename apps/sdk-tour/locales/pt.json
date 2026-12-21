@@ -161,6 +161,12 @@
       "title": "Uma chave com erro de digitação",
       "description": "Se uma chave não existe, a tela mostra a própria chave. A verificação de traduções não vê isso.",
       "alertTitle": "É assim que um erro de digitação aparece:"
+    },
+    "userText": {
+      "title": "Texto que as pessoas escrevem: <UserText>",
+      "description": "Sempre aparece no idioma em que foi escrito, seja qual for a configuração de quem lê. Em aparelhos que traduzem sozinhos, um botão pequeno abaixo oferece a tradução e a volta ao original.",
+      "sample": "Os limões da árvore estão quase prontos.",
+      "note": "A tradução acontece no próprio aparelho: grátis, e o texto nunca é enviado a nenhum serviço. Em aparelhos que não traduzem, o botão simplesmente não aparece."
     }
   },
   "formatting": {
