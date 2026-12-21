@@ -93,7 +93,7 @@ If a capability would help two or more apps (a date picker, image upload, a QR s
 
 1. Build the smallest version inside your app under `apps/<slug>/src/shared-candidate/`, behind a
    clean interface, so the hub can later move it into the SDK.
-2. Open a GitHub issue titled **"SDK proposal: <name>"** describing what it does, the API, which
+2. Open a GitHub issue with the **"SDK proposal"** form (New issue → SDK proposal): what it does, the API, which
    other apps could use it, and where your version lives.
 3. Never edit `packages/`, `hub/` or other apps in your pull request; the hub team promotes accepted
    proposals.

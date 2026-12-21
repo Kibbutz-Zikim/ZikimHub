@@ -1,0 +1,41 @@
+name: SDK proposal
+description: Something two or more sub-apps need, to add to @zikim/sdk or @zikim/ui (ADR 0012).
+title: 'SDK proposal: '
+labels: ['sdk-proposal']
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What it does
+      description: In plain words, what problem it solves for an app.
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: Proposed API
+      description: How an app would use it. A short code example is best.
+      render: tsx
+    validations:
+      required: true
+  - type: textarea
+    id: who
+    attributes:
+      label: Which other apps could use it
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where your version lives
+      description: The path in your app, e.g. apps/my-app/src/shared-candidate/datePicker.tsx
+      placeholder: apps/<slug>/src/shared-candidate/...
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Checks
+      options:
+        - label: It handles all four languages and right-to-left.
+          required: true
+        - label: It needs no personal data (emails, phones) and no new outside service or cost.
+          required: true

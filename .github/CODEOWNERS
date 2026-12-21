@@ -1,0 +1,8 @@
+# Who must approve changes (ADR 0010). Later lines win over earlier ones.
+# Hub code owners own everything by default: the hub, the SDK and UI kit, the database, CI.
+*                       @FluffyBunnyO
+
+# Each sub-app adds its own team here when it's created, keeping the hub owners as backup, e.g.:
+# /apps/library/        @library-author @FluffyBunnyO
+/apps/sdk-tour/         @FluffyBunnyO
+/apps/hello/            @FluffyBunnyO
