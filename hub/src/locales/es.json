@@ -114,5 +114,14 @@
     "cancel": "Cancelar",
     "toSettings": "Idioma y pantalla",
     "nameByTeam": "Tu nombre lo pone el equipo de la comunidad."
+  },
+  "install": {
+    "title": "Instalar en tu teléfono",
+    "hint": "Así Nuestro Zikim se abre desde la pantalla de inicio, como cualquier app.",
+    "button": "Instalar la app",
+    "appleIntro": "En iPhone y iPad, en Safari:",
+    "appleStep1": "Toca el botón Compartir (un cuadrado con una flecha hacia arriba).",
+    "appleStep2": "Elige \"Añadir a pantalla de inicio\".",
+    "appleStep3": "Toca \"Añadir\"."
   }
 }

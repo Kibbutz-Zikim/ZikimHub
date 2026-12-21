@@ -26,6 +26,13 @@ There are currently **no Zikim-owned accounts** (GitHub, Google, hosting), so ow
 | A4  | To be checked with two community members.                                                                                                                                                                                      | Waiting. Hosting doesn't depend on it: a domain can be added to any host later.                                                                                                                         |
 | A5  | Use the kibbutz logo. A Hebrew name is preferred; no name proposed yet.                                                                                                                                                        | Logo being redrawn as a vector. Name for now: "זיקים שלנו".                                                                                                                                             |
 
+### Answers received (2026-12-21)
+
+| #   | Organizers' answer                                      | What we do now                                                              |
+| --- | ------------------------------------------------------- | --------------------------------------------------------------------------- |
+| B2  | No participants under 18.                               | No guardian co-signing needed for the CLA at the hackathon.                 |
+| B6  | It ends the day after, at noon (Fri 2026-12-25, 12:00). | About 17 hours. Plan reviews and merges for the end of the event and after. |
+
 ## B. Participants and the event. Needed by Tuesday 12-22
 
 | #   | Question                                                                                                                                                                       | Why we need it                                                                                                                 | If no answer, we will                                                                     |

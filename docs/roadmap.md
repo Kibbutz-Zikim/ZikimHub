@@ -8,7 +8,7 @@ The goal for the hackathon is not a finished hub. It's a hub that participants' 
 
 - [x] GitHub: a free organization (`Kibbutz-Zikim`), public repo `ZikimHub`. Done 2026-12-20.
 - [x] Supabase organization and the **dev** project ("Zikim Hub", eu-central-1, free). Done 2026-12-21. Prod project: later (P1).
-- [ ] Cloudflare account (free) for Pages. Only if we keep Cloudflare for per-PR previews (open topic 13).
+- [ ] ~~Cloudflare account~~: not needed for the hackathon. GitHub Pages only for now; participants preview locally (open topic 13).
 - [ ] A dedicated Gmail account for sending sign-in codes (2-step verification on, plus an app password).
 - [ ] A private GitHub repo `zikimhub-backups` (can wait until after the hackathon).
 
@@ -16,7 +16,7 @@ The goal for the hackathon is not a finished hub. It's a hub that participants' 
 
 **Done, including work pulled forward from Tue/Wed:** restyled hub and UI kit, kibbutz logo, app name, GitHub org and push, showcase on GitHub Pages, the participant skill (`zikim-app`), SDK CATALOG and CHANGELOG, the SDK tour reference app, two participant rehearsals (logs in `docs/trials/`), router and boundary lint, dev build in the local check, LICENSE and draft CLA.
 
-**Slipped, blocked on accounts:** the Supabase schema, email-code sign-in, and the SDK user, roles and data client (no Supabase dev project or sender Gmail yet). PWA install support. Per-PR preview deploys (waiting on the hosting decision, open topic 13).
+**Slipped, blocked on accounts:** the Supabase schema, email-code sign-in, and the SDK user, roles and data client (no Supabase dev project or sender Gmail yet). ~~PWA install support~~ (done 12-21). Per-PR preview deploys (waiting on the hosting decision, open topic 13).
 
 **Done since (12-21, later):** the hub schema with RLS on dev, allowlisted email-code sign-in (waiting on the sender Gmail to test with real email), dev test accounts with password sign-in, SDK 0.2.0 `useCurrentUser()`, CODEOWNERS, PR and SDK-proposal templates, branch protection on `main`.
 

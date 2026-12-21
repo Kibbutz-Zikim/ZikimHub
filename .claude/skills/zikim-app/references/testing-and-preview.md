@@ -10,6 +10,12 @@ Open `http://localhost:5173/apps/<slug>`. Edits reload instantly. Restart `pnpm 
 new app folder or changing `environments` in the manifest. Run only one dev server; it has to be
 on port 5173.
 
+## Showing it to others
+
+There are no per-pull-request preview links during the hackathon. Demo from your own machine
+(`pnpm dev`; it talks to the shared dev database, so test accounts and data are real). Once your pull
+request is merged, your app also appears on the showcase site within a few minutes.
+
 ## Look at it like a resident
 
 Check at phone size (375×812, the browser's device toolbar) and on a desktop width. Switch

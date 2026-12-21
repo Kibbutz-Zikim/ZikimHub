@@ -114,5 +114,14 @@
     "cancel": "Cancelar",
     "toSettings": "Idioma e tela",
     "nameByTeam": "Seu nome é definido pela equipe da comunidade."
+  },
+  "install": {
+    "title": "Instalar no celular",
+    "hint": "Assim o Nosso Zikim abre da tela inicial, como qualquer app.",
+    "button": "Instalar o app",
+    "appleIntro": "No iPhone e no iPad, no Safari:",
+    "appleStep1": "Toque no botão Compartilhar (um quadrado com uma seta para cima).",
+    "appleStep2": "Escolha \"Adicionar à Tela de Início\".",
+    "appleStep3": "Toque em \"Adicionar\"."
   }
 }

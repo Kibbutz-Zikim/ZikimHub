@@ -114,5 +114,14 @@
     "cancel": "Cancel",
     "toSettings": "Language and display settings",
     "nameByTeam": "Your name is set by the community team."
+  },
+  "install": {
+    "title": "Install on your phone",
+    "hint": "Our Zikim then opens from your home screen, like any app.",
+    "button": "Install the app",
+    "appleIntro": "On iPhone and iPad, in Safari:",
+    "appleStep1": "Tap the Share button (a square with an arrow pointing up).",
+    "appleStep2": "Choose \"Add to Home Screen\".",
+    "appleStep3": "Tap \"Add\"."
   }
 }

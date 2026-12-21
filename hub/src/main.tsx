@@ -14,6 +14,8 @@ import { createHubI18n } from './i18n';
 import { buildRegistry } from './apps/registry';
 import { HUB_ENV } from './env';
 import { createHubClient } from './auth/client';
+import { registerSW } from 'virtual:pwa-register';
+import './install/installPrompt';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -27,3 +29,6 @@ createRoot(document.getElementById('root')!).render(
     </BrowserRouter>
   </StrictMode>,
 );
+
+// Offline support and updates: a new version takes over on the next visit.
+if (import.meta.env.PROD) registerSW({ immediate: true });

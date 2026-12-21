@@ -20,5 +20,10 @@
     "react-dom": "^19.3.1",
     "react-i18next": "^18.0.3",
     "react-router": "^8.5.5"
+  },
+  "devDependencies": {
+    "vite-plugin-pwa": "^2.0.0",
+    "workbox-build": "^7.4.1",
+    "workbox-window": "^7.4.1"
   }
 }

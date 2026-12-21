@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { IconContrast, IconLanguage, IconTextSize } from '@tabler/icons-react';
 import { Box, OptionCard, Page, PageHeader, Section, SimpleGrid, Text } from '@zikim/ui';
+import { InstallSection } from '../install/InstallSection';
 import {
   CONTRASTS,
   LOCALE_NATIVE_NAMES,
@@ -121,6 +122,7 @@ export function Settings() {
           ))}
         </SimpleGrid>
       </Section>
+      <InstallSection />
     </Page>
   );
 }
