@@ -41,12 +41,15 @@ function isAppleMobile(): boolean {
   return /iPhone|iPad|iPod/.test(ua) || (ua.includes('Macintosh') && navigator.maxTouchPoints > 1);
 }
 
-export type InstallState = 'installed' | 'available' | 'apple' | 'unavailable';
+/** `appleOtherBrowser`: iPhone/iPad in Chrome, Firefox etc., where only Safari can add to the home screen. */
+export type InstallState =
+  'installed' | 'available' | 'apple' | 'appleOtherBrowser' | 'unavailable';
 
 function snapshot(): InstallState {
   if (runningAsApp()) return 'installed';
   if (offer) return 'available';
-  if (isAppleMobile()) return 'apple';
+  if (isAppleMobile())
+    return /CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent) ? 'appleOtherBrowser' : 'apple';
   return 'unavailable';
 }
 
@@ -68,4 +71,29 @@ export async function installApp(): Promise<boolean> {
   offer = null;
   notify();
   return outcome === 'accepted';
+}
+
+/** The link to share or put in a QR code: opens the hub with the install banner showing. */
+export function installLink(): string {
+  return `${window.location.origin}${import.meta.env.BASE_URL}?install=1`;
+}
+
+const DISMISSED_KEY = 'zikim.install.dismissed';
+
+/** Whether the person said "not now" to the install banner (a QR/install link shows it again). */
+export function bannerDismissed(): boolean {
+  if (new URLSearchParams(window.location.search).has('install')) return false;
+  try {
+    return localStorage.getItem(DISMISSED_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function dismissBanner(): void {
+  try {
+    localStorage.setItem(DISMISSED_KEY, '1');
+  } catch {
+    // Storage unavailable: it just shows again next time.
+  }
 }

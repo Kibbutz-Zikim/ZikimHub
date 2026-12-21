@@ -26,3 +26,9 @@ Ship one web app that is installable as a PWA (home-screen icon, full screen, of
 - Settings has "Install on your phone": the browser's install button where offered (Chrome, Edge,
   Android), step-by-step "Add to Home Screen" instructions on iPhone and iPad, nothing once installed.
 - Checked in Edge: no installability errors, service worker in control, opens with the network off.
+- **Shortcut to install:** a link ending in `?install=1` opens the hub with an install banner (also
+  shown on the home and sign-in screens until someone taps "Not now"): one tap on Android and
+  computers, the single Share-menu step on iPhone (Safari only; other iPhone browsers are told to
+  open Safari). Settings shows that link as a QR code, so one phone can install the hub on another.
+  A printable QR for the showcase is in `docs/print/install-qr-showcase.svg`; regenerate it when the
+  address changes.

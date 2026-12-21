@@ -14,6 +14,7 @@ import {
 } from '@zikim/ui';
 import { useFormat, useSettings } from '@zikim/sdk';
 import type { RegisteredApp } from '../apps/registeredApp';
+import { InstallBanner } from '../install/InstallBanner';
 
 /** Below this many apps, a "more on the way" tile keeps the grid from looking empty. */
 const FEW_APPS = 4;
@@ -42,6 +43,8 @@ export function Launcher({ apps }: { apps: RegisteredApp[] }) {
           {t('launcher.tagline')}
         </Text>
       </Hero>
+
+      <InstallBanner />
 
       {apps.length === 0 ? (
         <StateMessage

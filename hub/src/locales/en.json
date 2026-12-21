@@ -122,6 +122,19 @@
     "appleIntro": "On iPhone and iPad, in Safari:",
     "appleStep1": "Tap the Share button (a square with an arrow pointing up).",
     "appleStep2": "Choose \"Add to Home Screen\".",
-    "appleStep3": "Tap \"Add\"."
+    "appleStep3": "Tap \"Add\".",
+    "bannerTitle": "Add Our Zikim to your home screen",
+    "bannerHint": "Then it opens with one tap, like any app.",
+    "notNow": "Not now",
+    "appleShort1": "Tap the Share button",
+    "appleShort2": "at the bottom of the screen, then \"Add to Home Screen\".",
+    "shareIcon": "Share",
+    "openInSafari": "On iPhone, only Safari can add apps to the home screen. Please open this page in Safari.",
+    "alreadyInstalled": "The app is installed on this device.",
+    "qrTitle": "Install on another phone",
+    "qrHint": "Scan this code with the other phone's camera. The app opens with an install button.",
+    "qrAlt": "QR code that opens Our Zikim with an install button",
+    "copyLink": "Copy the link",
+    "copied": "Link copied"
   }
 }

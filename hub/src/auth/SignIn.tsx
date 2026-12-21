@@ -5,6 +5,7 @@ import { Alert, Button, Hero, Page, Section, Stack, Text, TextInput } from '@zik
 import { HUB_ENV } from '../env';
 import { useAuth } from './AuthProvider';
 import { TestAccountSignIn } from './TestAccountSignIn';
+import { InstallBanner } from '../install/InstallBanner';
 
 type Step = 'email' | 'code';
 type Problem = 'badEmail' | 'badCode' | 'tooMany' | 'offline' | null;
@@ -79,6 +80,8 @@ export function SignIn() {
   return (
     <Page>
       <Hero title={t('signIn.title')} subtitle={t('signIn.intro')} />
+
+      <InstallBanner />
 
       <Section
         title={step === 'email' ? t('signIn.emailTitle') : t('signIn.codeTitle')}

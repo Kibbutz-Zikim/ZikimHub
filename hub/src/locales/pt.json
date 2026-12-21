@@ -122,6 +122,19 @@
     "appleIntro": "No iPhone e no iPad, no Safari:",
     "appleStep1": "Toque no botão Compartilhar (um quadrado com uma seta para cima).",
     "appleStep2": "Escolha \"Adicionar à Tela de Início\".",
-    "appleStep3": "Toque em \"Adicionar\"."
+    "appleStep3": "Toque em \"Adicionar\".",
+    "bannerTitle": "Adicione o Nosso Zikim à tela inicial",
+    "bannerHint": "Assim ele abre com um toque, como qualquer app.",
+    "notNow": "Agora não",
+    "appleShort1": "Toque no botão Compartilhar",
+    "appleShort2": "na parte de baixo da tela, e depois em \"Adicionar à Tela de Início\".",
+    "shareIcon": "Compartilhar",
+    "openInSafari": "No iPhone, só o Safari adiciona apps à tela inicial. Abra esta página no Safari.",
+    "alreadyInstalled": "O app está instalado neste aparelho.",
+    "qrTitle": "Instalar em outro celular",
+    "qrHint": "Escaneie este código com a câmera do outro celular. O app abre com um botão para instalar.",
+    "qrAlt": "Código QR que abre o Nosso Zikim com um botão para instalar",
+    "copyLink": "Copiar o link",
+    "copied": "Link copiado"
   }
 }
