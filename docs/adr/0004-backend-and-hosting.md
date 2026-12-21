@@ -10,6 +10,7 @@ Under 50 users at first, maybe more later. **The budget is strictly $0.** If we 
 
 - **Supabase (free plan):** Postgres, sign-in, file storage, realtime and Edge Functions.
   Two free projects: `zikimhub-dev` (hackathon and testing, fake data) and `zikimhub-prod` (real residents).
+  _As built (2026-12-21):_ the dev project is "Zikim Hub" (`dqwmzqmlarepxeldwheg`, eu-central-1) in the Kibbutz Zikim Supabase organization; prod is not created yet. Project URLs and publishable keys live in `hub/src/backend.ts`.
 - **Cloudflare Pages (free plan)** hosts the static app at `*.pages.dev`. No paid domain for now.
 - Builds run in **GitHub Actions** (unlimited minutes on public repos), and the output is uploaded to Pages with `wrangler pages deploy`. This keeps us off Cloudflare's own build quota (500 builds per month). _Check that direct uploads really don't count toward that quota._
 - **Email codes** are sent through custom SMTP from a dedicated Gmail account (with an app password). That is free and doesn't need a domain we own. _Check that Gmail app-password SMTP is still available when we set it up._

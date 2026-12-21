@@ -7,7 +7,7 @@ The goal for the hackathon is not a finished hub. It's a hub that participants' 
 ## Accounts Ofir needs to create (these can't be done by the agent)
 
 - [x] GitHub: a free organization (`Kibbutz-Zikim`), public repo `ZikimHub`. Done 2026-12-20.
-- [ ] Supabase account, with two free projects: `zikimhub-dev` and `zikimhub-prod`. Region: closest to Israel (for example, Frankfurt `eu-central-1`).
+- [x] Supabase organization and the **dev** project ("Zikim Hub", eu-central-1, free). Done 2026-12-21. Prod project: later (P1).
 - [ ] Cloudflare account (free) for Pages. Only if we keep Cloudflare for per-PR previews (open topic 13).
 - [ ] A dedicated Gmail account for sending sign-in codes (2-step verification on, plus an app password).
 - [ ] A private GitHub repo `zikimhub-backups` (can wait until after the hackathon).
