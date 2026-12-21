@@ -1,0 +1,123 @@
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import type { Session, SupabaseClient } from '@supabase/supabase-js';
+import { UserContext, type HubRole, type HubUser } from '@zikim/sdk';
+
+/**
+ * `disabled`: no backend for this build (tests, or sign-in switched off for a showcase).
+ * `loading`:  checking the remembered session, or loading the profile after sign-in.
+ * `signedOut`, `signedIn`: as named. `error`: signed in, but the profile couldn't be loaded.
+ */
+export type AuthStatus = 'disabled' | 'loading' | 'signedOut' | 'signedIn' | 'error';
+
+interface AuthState {
+  status: AuthStatus;
+  user: HubUser | null;
+  client: SupabaseClient | null;
+  signOut: () => Promise<void>;
+  retry: () => void;
+}
+
+const AuthContext = createContext<AuthState>({
+  status: 'disabled',
+  user: null,
+  client: null,
+  signOut: async () => {},
+  retry: () => {},
+});
+
+export function useAuth(): AuthState {
+  return useContext(AuthContext);
+}
+
+/** Reads what the SDK may know about the signed-in person from the hub schema. */
+async function loadHubUser(client: SupabaseClient, session: Session): Promise<HubUser> {
+  const hub = client.schema('hub');
+  const id = session.user.id;
+  const [profile, admin, appAdmins] = await Promise.all([
+    hub.from('profiles').select('display_name, avatar_url, kind').eq('id', id).single(),
+    hub.from('hub_admins').select('level').eq('user_id', id).maybeSingle(),
+    hub.from('app_admins').select('app_slug').eq('user_id', id),
+  ]);
+  if (profile.error) throw profile.error;
+  if (admin.error) throw admin.error;
+  if (appAdmins.error) throw appAdmins.error;
+  return {
+    id,
+    displayName: profile.data.display_name as string,
+    avatarUrl: (profile.data.avatar_url as string | null) ?? null,
+    kind: profile.data.kind as HubRole,
+    isHubAdmin: admin.data !== null,
+    appAdminOf: appAdmins.data.map((row) => row.app_slug as string),
+  };
+}
+
+export function AuthProvider({
+  client,
+  children,
+}: {
+  client: SupabaseClient | null;
+  children: ReactNode;
+}) {
+  const [session, setSession] = useState<Session | null | undefined>(undefined);
+  const [user, setUser] = useState<HubUser | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    if (!client) return;
+    let alive = true;
+    void client.auth.getSession().then(({ data }) => alive && setSession(data.session));
+    const { data } = client.auth.onAuthStateChange((_event, next) => {
+      if (!alive) return;
+      setSession(next);
+      if (!next) setUser(null);
+    });
+    return () => {
+      alive = false;
+      data.subscription.unsubscribe();
+    };
+  }, [client]);
+
+  // Load the profile whenever the signed-in person changes (not on every token refresh).
+  const userId = session?.user.id;
+  useEffect(() => {
+    if (!client || !session || !userId) return;
+    let alive = true;
+    loadHubUser(client, session).then(
+      (loaded) => alive && setUser(loaded),
+      () => alive && setFailed(true),
+    );
+    return () => {
+      alive = false;
+    };
+    // `session` changes on every token refresh; reload only for a different person or a retry.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [client, userId, attempt]);
+
+  const retry = useCallback(() => {
+    setFailed(false);
+    setAttempt((n) => n + 1);
+  }, []);
+
+  const signOut = useCallback(async () => {
+    if (!client) return;
+    await client.auth.signOut({ scope: 'local' });
+    setUser(null);
+  }, [client]);
+
+  let status: AuthStatus;
+  if (!client) status = 'disabled';
+  else if (session === undefined) status = 'loading';
+  else if (session === null) status = 'signedOut';
+  else if (failed) status = 'error';
+  else if (!user || user.id !== userId) status = 'loading';
+  else status = 'signedIn';
+
+  return (
+    <AuthContext.Provider value={{ status, user, client, signOut, retry }}>
+      <UserContext.Provider value={status === 'signedIn' ? user : null}>
+        {children}
+      </UserContext.Provider>
+    </AuthContext.Provider>
+  );
+}

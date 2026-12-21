@@ -5,14 +5,12 @@ a few services come next. Build so that adopting them later changes as little of
 possible, and read `packages/sdk/CHANGELOG.md` whenever you update the repo: each new version
 explains how to move from the stand-ins below.
 
-## The current user
+## The current user: available since SDK 0.2.0
 
-**Coming:** a hook that returns the signed-in resident: an ID, display name, avatar and roles
-(`member`, `child`, and app-admin roles). Sub-apps will **never** get emails or phone numbers.
-
-**Meanwhile:** put a fake user in `src/data.ts` with only those fields, and read it through one
-function, e.g. `getCurrentUser()`. Use clearly fake names. Don't build a login screen, ask for an
-email, or store anything that identifies a real person.
+Use `useCurrentUser()` (see `packages/sdk/CATALOG.md`). It returns the signed-in person's ID,
+display name, avatar, roles and whether they administer your app, or `null` when sign-in is off
+(tests, the public showcase). Handle `null` by showing a neutral "guest" view. There is never an
+email or phone number: don't ask people for them.
 
 ## Saving and sharing data
 

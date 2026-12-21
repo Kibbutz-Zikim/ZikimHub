@@ -57,7 +57,7 @@ Full details (manifest fields, validation rules, what the hub does for you):
    (languages, text sizes, contrast). Only change files inside `apps/<slug>/`. If you need something from the hub, see
    "Needing something the SDK doesn't have" below.
 
-## What the SDK and kit give you today (SDK 0.1.0)
+## What the SDK and kit give you today (SDK 0.2.0)
 
 | Need                                  | Use                                                                                                                      |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
@@ -66,6 +66,7 @@ Full details (manifest fields, validation rules, what the hub does for you):
 | Current language, text size, contrast | `const { locale, textSize, contrast } = useSettings();`                                                                  |
 | Text direction for a language         | `directionOf(locale)` → `'rtl' \| 'ltr'`                                                                                 |
 | Your manifest and URL path            | `const { manifest, basePath } = useApp();`                                                                               |
+| Who is signed in (no email, ever)     | `const me = useCurrentUser();` → `me?.displayName`, `me?.roles`, `me?.isAppAdmin` (null when sign-in is off)             |
 | Page structure                        | `Page`, `PageHeader`, `Hero`, `Section`, `StateMessage` (empty, error), `Skeleton` (loading)                             |
 | Choices and tiles                     | `OptionCard`, `AppTile`, `IconBubble`                                                                                    |
 | Standard controls                     | `Button`, `TextInput`, `Textarea`, `NumberInput`, `Select`, `Checkbox`, `Radio`, `Switch`, `Tabs`, `Modal`, `Table`…     |
@@ -74,16 +75,15 @@ The complete list with examples is `packages/sdk/CATALOG.md`.
 
 ## Not available yet: plan around it
 
-The hub's sign-in and database arrive after SDK 0.1.0. Until they land, **do not** add your own
+Sign-in works since SDK 0.2.0; the data client comes next. Until they land, **do not** add your own
 backend, login, database client or analytics; they would bypass the residents' privacy protections
 and can't be merged.
 
-| Not yet                                            | Do this meanwhile                                                                                             |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Who is signed in (ID, display name, avatar, roles) | A fake current user in `src/data.ts` with exactly those fields and nothing more (never email or phone).       |
-| Saving data, sharing between residents             | Demo data in memory or `localStorage` under a key that starts with `zikim.app.<slug>.`, behind `src/data.ts`. |
-| Navigation inside your app                         | Switch views with React state or `Tabs`. No router.                                                           |
-| Images and uploads, notifications, maps, payments  | Leave them out, or use emoji and text. Never real money (the wallet is out of scope).                         |
+| Not yet                                           | Do this meanwhile                                                                                             |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Saving data, sharing between residents            | Demo data in memory or `localStorage` under a key that starts with `zikim.app.<slug>.`, behind `src/data.ts`. |
+| Navigation inside your app                        | Switch views with React state or `Tabs`. No router.                                                           |
+| Images and uploads, notifications, maps, payments | Leave them out, or use emoji and text. Never real money (the wallet is out of scope).                         |
 
 Details and the expected shape of the coming APIs: `references/not-yet.md`.
 

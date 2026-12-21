@@ -16,6 +16,16 @@ Only community members may use the hub, but it isn't a high-security system. Use
 - **QR device pairing** (no code typing) for children and for anyone who needs help, such as seniors. See ADR 0006.
 - **Dev project only:** seeded fake test users can also sign in with a password, so hackathon participants don't use up the email quota. Password sign-in stays **off** in prod.
 
+## As built (2026-12-21)
+
+- The allowlist check is a `before insert` trigger on `auth.users` (`hub.enforce_allowlist`): an
+  email that isn't in `hub.allowed_identities` can't become a user, so no code is sent. The sign-in
+  screen shows the same neutral message either way.
+- A second trigger creates the `hub.profiles` row with the display name from the allowlist.
+- Sessions are stored in the browser under `zikim.auth.v1` and refresh automatically.
+- Day-to-day steps: [runbooks/people-and-access.md](../runbooks/people-and-access.md).
+- Not built yet: dev-only password sign-in for seeded test users, QR device pairing.
+
 ## Why this is secure enough
 
 - One-time codes avoid password reuse, which is the most common way accounts get taken over.

@@ -48,5 +48,37 @@
     "notFoundMessage": "It may have been removed, or the link is wrong.",
     "crashedTitle": "Something went wrong in this app",
     "crashedMessage": "All the other apps still work. You can go back home and try again later."
+  },
+  "signIn": {
+    "title": "Welcome to Our Zikim",
+    "intro": "To sign in, we'll email you a code.",
+    "emailTitle": "Sign in with email",
+    "codeTitle": "Enter your code",
+    "email": "Email",
+    "emailHint": "The email the community team registered for you.",
+    "sendCode": "Email me a code",
+    "sent": "If {{email}} is registered with us, we've sent it a code.",
+    "code": "Code from the email",
+    "codeHint": "It usually arrives within a minute. Check your spam folder too.",
+    "verify": "Sign in",
+    "resend": "Send a new code",
+    "otherEmail": "Use a different email",
+    "badEmail": "That email doesn't look right. Please check it.",
+    "badCode": "That code didn't work. Check it, or ask for a new one.",
+    "tooMany": "Too many tries. Please wait a few minutes and try again.",
+    "offline": "Can't connect right now. Check your internet and try again.",
+    "remembered": "We'll remember this device, so you won't need to sign in every time.",
+    "help": "No access? The community team can add you."
+  },
+  "auth": {
+    "errorTitle": "We couldn't load your account",
+    "errorMessage": "Check your internet connection and try again.",
+    "retry": "Try again"
+  },
+  "account": {
+    "title": "My account",
+    "signedInAs": "Signed in as {{name}}",
+    "signOut": "Sign out",
+    "signOutHint": "Signs out on this device only."
   }
 }

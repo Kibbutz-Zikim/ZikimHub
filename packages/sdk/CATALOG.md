@@ -4,7 +4,7 @@ Everything a sub-app can use, with an example. **Check here before building anyt
 (ADR 0012). If something you need is missing, see "Needing something the SDK doesn't have" in the
 `zikim-app` skill.
 
-Current version: **SDK 0.1.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
+Current version: **SDK 0.2.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## `@zikim/sdk`
 
@@ -18,6 +18,14 @@ Current version: **SDK 0.1.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
 | `HubEnvironment` | `'dev' \| 'prod'`.                                   |                                               |
 | `SDK_VERSION`    | The SDK version string, for `manifest.sdkVersion`.   | `SDK_VERSION // "0.1.0"`                      |
 | `AppContext`     | For tests only: provides `useApp()` outside the hub. | See the `zikim-app` skill, testing reference. |
+
+### The signed-in person
+
+| Export                   | What it does                                                                                                 | Example                                                                                                                                  |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `useCurrentUser()`       | `{ id, displayName, avatarUrl, roles, isAppAdmin }`, or `null` when sign-in is off. Never an email or phone. | `const me = useCurrentUser(); me?.isAppAdmin && <AdminTools />`                                                                          |
+| `CurrentUser`            | Type of the value above.                                                                                     |                                                                                                                                          |
+| `UserContext`, `HubUser` | For tests only: provide a fake signed-in person.                                                             | `<UserContext.Provider value={{ id: 'u1', displayName: 'Tester', avatarUrl: null, kind: 'member', isHubAdmin: false, appAdminOf: [] }}>` |
 
 ### Translations
 
@@ -86,5 +94,5 @@ Actions and inputs: `Button`, `TextInput`, `Textarea`, `NumberInput`, `Select`, 
 Feedback and structure: `Alert`, `Loader`, `Skeleton`, `Modal`, `Tabs`, `Table`, `Image`.
 
 Not available yet: icons, Avatar, Chip, Menu, toast notifications, Accordion, date picker, image
-picker. Also not yet in the SDK: the current user, data storage, navigation, uploads, notifications.
+picker. Also not yet in the SDK: data storage, navigation, uploads, notifications.
 See the `zikim-app` skill's `not-yet` reference for what to do meanwhile.

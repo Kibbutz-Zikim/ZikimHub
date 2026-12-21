@@ -13,11 +13,17 @@ import { Hub } from './Hub';
 import { createHubI18n } from './i18n';
 import { buildRegistry } from './apps/registry';
 import { HUB_ENV } from './env';
+import { createHubClient } from './auth/client';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
-      <Hub i18n={createHubI18n()} apps={buildRegistry()} env={HUB_ENV} />
+      <Hub
+        i18n={createHubI18n()}
+        apps={buildRegistry()}
+        env={HUB_ENV}
+        auth={createHubClient(HUB_ENV)}
+      />
     </BrowserRouter>
   </StrictMode>,
 );

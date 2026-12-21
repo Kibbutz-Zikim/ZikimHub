@@ -14,7 +14,7 @@
     "pt": "Aplicativo de teste do hub"
   },
   "icon": "👋",
-  "sdkVersion": "0.1.0",
+  "sdkVersion": "0.2.0",
   "environments": ["dev"],
   "roles": ["member", "child"]
 }

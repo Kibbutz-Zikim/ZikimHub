@@ -48,5 +48,37 @@
     "notFoundMessage": "Puede que se haya eliminado o que el enlace sea incorrecto.",
     "crashedTitle": "Algo salió mal en esta aplicación",
     "crashedMessage": "Las demás aplicaciones siguen funcionando. Puedes volver al inicio e intentarlo más tarde."
+  },
+  "signIn": {
+    "title": "Te damos la bienvenida a Nuestro Zikim",
+    "intro": "Para entrar, te enviaremos un código por correo.",
+    "emailTitle": "Entrar con tu correo",
+    "codeTitle": "Escribe tu código",
+    "email": "Correo electrónico",
+    "emailHint": "El correo que el equipo de la comunidad registró para ti.",
+    "sendCode": "Enviarme un código",
+    "sent": "Si {{email}} está registrado, le hemos enviado un código.",
+    "code": "Código del correo",
+    "codeHint": "Suele llegar en un minuto. Revisa también la carpeta de spam.",
+    "verify": "Entrar",
+    "resend": "Enviar un código nuevo",
+    "otherEmail": "Usar otro correo",
+    "badEmail": "Ese correo no parece correcto. Revísalo, por favor.",
+    "badCode": "Ese código no funcionó. Revísalo o pide uno nuevo.",
+    "tooMany": "Demasiados intentos. Espera unos minutos y vuelve a intentarlo.",
+    "offline": "No hay conexión ahora. Revisa tu internet y vuelve a intentarlo.",
+    "remembered": "Recordaremos este dispositivo, así no tendrás que entrar cada vez.",
+    "help": "¿No tienes acceso? El equipo de la comunidad puede añadirte."
+  },
+  "auth": {
+    "errorTitle": "No pudimos cargar tu cuenta",
+    "errorMessage": "Revisa tu conexión a internet y vuelve a intentarlo.",
+    "retry": "Intentar de nuevo"
+  },
+  "account": {
+    "title": "Mi cuenta",
+    "signedInAs": "Has entrado como {{name}}",
+    "signOut": "Salir",
+    "signOutHint": "Sale solo en este dispositivo."
   }
 }

@@ -1,0 +1,12 @@
+# Supabase
+.branches
+.temp
+
+# dotenvx
+.env.keys
+.env.local
+.env.*.local
+
+# Local CLI defaults (localhost URLs, default auth settings). Kept out of the repo so the
+# GitHub integration never pushes them over settings made in the dashboard.
+config.jsonc

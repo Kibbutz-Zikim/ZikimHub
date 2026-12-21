@@ -4,6 +4,24 @@ Written for the agents and people who build sub-apps (ADR 0012). Each entry says
 to update your app, and gives an example. Before working on an app, read every entry newer than
 its `manifest.json` `sdkVersion`, then set `sdkVersion` to the newest version.
 
+## 0.2.0 (2026-12-21)
+
+- **New: `useCurrentUser()`** returns the signed-in person: `{ id, displayName, avatarUrl, roles,
+isAppAdmin }`, or `null` when sign-in is off (tests, the public showcase). It never contains an
+  email or phone number (ADR 0007). `isAppAdmin` is true for your app's own admins and for hub
+  admins.
+- **New, for tests:** `UserContext` and the `HubUser` type, to render your app as a given person.
+- **Hub:** residents now sign in with a one-time email code; only allowlisted emails get in.
+  Children see only apps whose manifest `roles` include `child`.
+
+How to update: replace any fake "current user" in your `src/data.ts` with `useCurrentUser()` and
+handle `null`. Set `"sdkVersion": "0.2.0"` in your manifest.
+
+```tsx
+const me = useCurrentUser();
+return <Text>{me ? t('hello', { name: me.displayName }) : t('helloGuest')}</Text>;
+```
+
 ## 0.1.0 (2026-12-20)
 
 The first version, for building sub-apps before sign-in and data are available.
