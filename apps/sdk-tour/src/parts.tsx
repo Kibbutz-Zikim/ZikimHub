@@ -2,6 +2,12 @@ import { useState, type ReactNode } from 'react';
 import { useAppT, useSettings, type Locale, LOCALE_NATIVE_NAMES, directionOf } from '@zikim/sdk';
 import { Badge, Box, Button, Group, Paper, Section, Stack, Text, Title } from '@zikim/ui';
 
+/** Let long button labels wrap instead of being cut off (Portuguese at extra-large text). */
+export const WRAP = {
+  root: { height: 'auto', minHeight: '3rem', paddingBlock: '0.5rem' },
+  label: { whiteSpace: 'normal', textAlign: 'center' },
+} as const;
+
 /** A block of code, always left-to-right, with a "Copy" button. */
 export function CodeSample({ code }: { code: string }) {
   const { t } = useAppT();

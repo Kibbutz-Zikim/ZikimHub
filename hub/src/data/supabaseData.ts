@@ -80,12 +80,16 @@ export function createSupabaseDataBackend(client: SupabaseClient, userId: string
       return toRecord(row as unknown as Row, userId);
     },
     async remove(app, collection, id) {
-      const { error } = await table()
+      const { data, error } = await table()
         .delete()
         .eq('app_slug', app)
         .eq('collection', collection)
-        .eq('id', id);
+        .eq('id', id)
+        .select('id');
       fail(error);
+      // Row-level security silently skips rows you may not delete; say so instead.
+      if (!data || data.length === 0)
+        throw new Error('Record not found, or you may not remove it.');
     },
   };
 }

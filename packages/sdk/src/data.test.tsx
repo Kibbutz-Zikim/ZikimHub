@@ -98,3 +98,22 @@ describe('useRecords', () => {
     await waitFor(() => expect(screen.getByText('error')).toBeInTheDocument());
   });
 });
+
+describe('record store details', () => {
+  beforeEach(() => localStorage.clear());
+
+  it('matches "where" like the database does (arrays and nested values)', async () => {
+    const backend = createLocalDataBackend('me');
+    await backend.add('probe', 'c', { tags: ['a', 'b'], size: { w: 2 } }, 'members');
+    expect(await backend.list('probe', 'c', { where: { tags: ['a'] } })).toHaveLength(1);
+    expect(await backend.list('probe', 'c', { where: { size: { w: 2 } } })).toHaveLength(1);
+    expect(await backend.list('probe', 'c', { where: { tags: ['z'] } })).toHaveLength(0);
+  });
+
+  it('fills in your name on your records, and refuses to remove what is not there', async () => {
+    const backend = createLocalDataBackend('me', 'Tester');
+    const record = await backend.add('probe', 'c', { n: 1 }, 'members');
+    expect(record.ownerName).toBe('Tester');
+    await expect(backend.remove('probe', 'c', 'missing')).rejects.toThrow(/not found/);
+  });
+});

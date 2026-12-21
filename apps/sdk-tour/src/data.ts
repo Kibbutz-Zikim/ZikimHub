@@ -1,7 +1,7 @@
 /**
- * The tour's only "data source": a pretend loader for the loading / empty / error demo.
- * Real apps keep their demo data behind one module like this, with async functions, so that
- * switching to the SDK's data client later touches only this file.
+ * A pretend loader for the loading / empty / error demo. For records saved with the SDK,
+ * `useRecords` handles these states for you (see the "Saving data" section and `items.ts`); keep a
+ * pattern like this one for anything else you load asynchronously.
  */
 
 export type Scenario = 'content' | 'empty' | 'error' | 'slow';

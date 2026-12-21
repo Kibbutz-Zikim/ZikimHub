@@ -12,30 +12,29 @@ import {
   SimpleGrid,
   Text,
 } from '@zikim/ui';
+import { WRAP } from './parts';
 import { SECTIONS, type SectionId } from './sections';
 import { AppSection } from './sections/AppSection';
+import { YouSection } from './sections/YouSection';
 import { TranslationsSection } from './sections/TranslationsSection';
 import { FormattingSection } from './sections/FormattingSection';
 import { SettingsSection } from './sections/SettingsSection';
 import { GallerySection } from './sections/GallerySection';
 import { StatesSection } from './sections/StatesSection';
+import { SavingSection } from './sections/SavingSection';
 import { SoonSection } from './sections/SoonSection';
-
-/** Let long button labels wrap instead of being cut off (Portuguese at extra-large text). */
-const WRAP = {
-  root: { height: 'auto', minHeight: '3rem', paddingBlock: '0.5rem' },
-  label: { whiteSpace: 'normal', textAlign: 'center' },
-} as const;
 
 const CATALOG_PATH = 'packages/sdk/CATALOG.md';
 
 const CONTENT: Record<SectionId, ComponentType> = {
   app: AppSection,
+  you: YouSection,
   translations: TranslationsSection,
   formatting: FormattingSection,
   settings: SettingsSection,
   gallery: GallerySection,
   states: StatesSection,
+  saving: SavingSection,
   soon: SoonSection,
 };
 

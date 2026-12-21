@@ -16,32 +16,56 @@ Current version: **SDK 0.3.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
 | `AppManifest`    | Type of `manifest.json`.                             | `manifest as AppManifest`                     |
 | `HubRole`        | `'member' \| 'child'`.                               | `manifest.roles.includes('child')`            |
 | `HubEnvironment` | `'dev' \| 'prod'`.                                   |                                               |
-| `SDK_VERSION`    | The SDK version string, for `manifest.sdkVersion`.   | `SDK_VERSION // "0.1.0"`                      |
+| `SDK_VERSION`    | The SDK version string, for `manifest.sdkVersion`.   | `SDK_VERSION // "0.3.0"`                      |
 | `AppContext`     | For tests only: provides `useApp()` outside the hub. | See the `zikim-app` skill, testing reference. |
 
 ### The signed-in person
 
-| Export                   | What it does                                                                                                 | Example                                                                                                                                  |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `useCurrentUser()`       | `{ id, displayName, avatarUrl, roles, isAppAdmin }`, or `null` when sign-in is off. Never an email or phone. | `const me = useCurrentUser(); me?.isAppAdmin && <AdminTools />`                                                                          |
-| `CurrentUser`            | Type of the value above.                                                                                     |                                                                                                                                          |
-| `UserContext`, `HubUser` | For tests only: provide a fake signed-in person.                                                             | `<UserContext.Provider value={{ id: 'u1', displayName: 'Tester', avatarUrl: null, kind: 'member', isHubAdmin: false, appAdminOf: [] }}>` |
+| Export                   | What it does                                                                                                                                                                               | Example                                                                                                                                  |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `useCurrentUser()`       | `{ id, displayName, avatarUrl, roles, isAppAdmin }`, or `null` when sign-in is off. Never an email or phone.                                                                               | `const me = useCurrentUser(); me?.isAppAdmin && <AdminTools />`                                                                          |
+| `CurrentUser`            | Type of the value above.                                                                                                                                                                   |                                                                                                                                          |
+| `UserContext`, `HubUser` | For tests only: provide a fake signed-in person. `useCurrentUser()` turns it into `roles: [kind]` and `isAppAdmin: isHubAdmin \|\| appAdminOf.includes(<your slug>)` (needs `AppContext`). | `<UserContext.Provider value={{ id: 'u1', displayName: 'Tester', avatarUrl: null, kind: 'member', isHubAdmin: false, appAdminOf: [] }}>` |
 
 ### Saving and sharing data (ADR 0015)
 
 Records are JSON objects (up to about 16 KB) in named collections of your app. No SQL, no setup.
 
-| Export                                    | What it does                                                                                          | Example                                                           |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `useCollection<T>(name)`                  | `list(options)`, `get(id)`, `add(data, { visibility })`, `update(id, data)`, `remove(id)`; all async. | `await useCollection<Shape>('shapes').add({ kind: 'circle' })`    |
-| `useRecords<T>(name, opts)`               | Loads a list for you: `{ status, records, reload }`, status `loading`, `ready` or `error`.            | `const { status, records, reload } = useRecords<Shape>('shapes')` |
-| `ListOptions`                             | `mine`, `where` (data contains, e.g. `{ kind: 'circle' }`), `order` (`newest`/`oldest`), `limit`.     | `useRecords('shapes', { mine: true, order: 'oldest' })`           |
-| `AppRecord<T>`                            | `id`, `data`, `ownerId`, `ownerName`, `isMine`, `visibility`, `createdAt`, `updatedAt`.               | `record.isMine && <Button>…</Button>`                             |
-| `Visibility`                              | `members` (everyone signed in reads it) or `private` (only the owner and your app's admins).          | `add(data, { visibility: 'private' })`                            |
-| `DataContext`, `createLocalDataBackend()` | For tests only: an in-browser store.                                                                  | `<DataContext.Provider value={createLocalDataBackend('u1')}>`     |
+```tsx
+type Shape = { kind: string; colour: string }; // a `type`, not an `interface` (see below)
 
-Only the owner or an app admin can change or remove a record. Never store secrets or contact
-details in records: any app the person uses could read what they can read.
+const shapes = useCollection<Shape>('shapes'); // call hooks at the top of your component
+const { status, records, reload } = useRecords<Shape>('shapes', { order: 'newest' });
+
+async function addCircle() {
+  await shapes.add({ kind: 'circle', colour: 'blue' }); // shared with all members
+  reload(); // useRecords doesn't refresh by itself
+}
+```
+
+| Export                                    | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `useCollection<T>(name)`                  | `list(options)`, `get(id)`, `add(data, { visibility })`, `update(id, data)`, `remove(id)`; all async. `update` and `remove` throw if the record isn't there or isn't yours to change (unless you're an app admin).                                                                                                                                                                                                                                           |
+| `useRecords<T>(name, options)`            | Loads a list: `{ status, records, reload }`, with `status` `loading`, `ready` or `error`. Call `reload()` after `add`, `update` or `remove`, and from your error message's "Try again"; other people's changes also appear on reload. While reloading, `records` keeps the previous list, so show a skeleton only when it's empty (and only after ~300 ms, which `useRecords` doesn't do for you). `options` is compared by value: an inline object is fine. |
+| `ListOptions`                             | `mine: true` (only yours), `where` (data contains these values, e.g. `{ colour: 'blue' }`; arrays match if they contain the listed items), `order` (`'newest'` default, or `'oldest'`), `limit` (default 100, max 500; more than that is cut off).                                                                                                                                                                                                           |
+| `AppRecord<T>`                            | `id`, `data`, `ownerId`, `ownerName`, `isMine`, `visibility`, `createdAt`, `updatedAt`. Dates are ISO strings: `new Date(record.createdAt)`. `ownerName` is null for a former member (deleted account).                                                                                                                                                                                                                                                      |
+| `Visibility`                              | `'members'` (everyone signed in reads it, the default) or `'private'` (only the owner and your app's admins).                                                                                                                                                                                                                                                                                                                                                |
+| `DataContext`, `createLocalDataBackend()` | For tests: `createLocalDataBackend(id, displayName)` keeps records in memory/localStorage. Use the same `id` as your fake `UserContext` user, so `isMine` is right, and clear `localStorage` in `beforeEach`.                                                                                                                                                                                                                                                |
+
+Rules and good habits:
+
+- **Record types must be `type` aliases**, e.g. `type Shape = { kind: string }`. An `interface` fails
+  TypeScript's check against `Record<string, unknown>` (error TS2344).
+- **Collection names:** lower-case letters, digits, `-` or `_`, starting with a letter (up to 41
+  characters), e.g. `'shapes'`, `'my-items'`. Anything else throws while rendering.
+- **Show "Change" and "Remove" only when you may:** `record.isMine || me?.isAppAdmin`
+  (`me = useCurrentUser()`).
+- **Without sign-in** (tests, the public showcase) records stay in this browser, and `ownerName` is
+  your own name on your records.
+- **Never store secrets or contact details** in records: any app the person uses could read what
+  they can read.
+- To see your error states, test with a backend whose calls fail (see the SDK tour's tests), or turn
+  the browser offline.
 
 ### Translations
 

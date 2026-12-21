@@ -12,6 +12,11 @@
       "tile": "Manifest, path and SDK version",
       "description": "What the hub knows about your app, from manifest.json."
     },
+    "you": {
+      "title": "You",
+      "tile": "Who is signed in: name, roles, admin",
+      "description": "The signed-in person, from useCurrentUser(). Never an email or phone."
+    },
     "translations": {
       "title": "Texts and plurals",
       "tile": "Four languages, plurals, text people type",
@@ -36,6 +41,11 @@
       "title": "Loading, empty, error",
       "tile": "Patterns for waiting and for problems",
       "description": "Every screen with data needs all of these, not only the happy path."
+    },
+    "saving": {
+      "title": "Saving data",
+      "tile": "Add, list and remove shared records",
+      "description": "Save records and share them with useCollection() and useRecords(). No SQL."
     },
     "soon": {
       "title": "Coming soon",
@@ -90,6 +100,38 @@
     "manifest": {
       "title": "manifest.json",
       "description": "This app's own manifest, as the hub reads it."
+    }
+  },
+  "you": {
+    "me": {
+      "title": "Who is signed in",
+      "description": "Who is using your app right now, from useCurrentUser(). The name comes from the hub; there is never an email or phone.",
+      "signedIn": "Display name (displayName)",
+      "roles": "Roles (roles)",
+      "admin": "Manages this app (isAppAdmin)",
+      "adminYes": "Yes: can manage this app",
+      "adminNo": "No",
+      "avatar": "Picture (avatarUrl)",
+      "hasAvatar": "There is a picture, shown above.",
+      "noAvatar": "No picture, so the first letter of the name is shown.",
+      "avatarAlt": "Picture of {{name}}",
+      "id": "ID (id), to link records to a person",
+      "value": "What it returns now",
+      "nobodyTitle": "Nobody is signed in",
+      "nobodyText": "Sign-in is off here, so useCurrentUser() returns null. Tests and the public showcase work like this."
+    },
+    "guest": {
+      "title": "When nobody is signed in",
+      "description": "When useCurrentUser() returns null, show a neutral guest view. Never let the screen break.",
+      "signedInLabel": "Someone is signed in",
+      "exampleLabel": "Someone is signed in (example)",
+      "guestLabel": "Nobody is signed in",
+      "sampleName": "Alex Sample",
+      "hello": "Hello, {{name}}",
+      "helloGuest": "Hello, welcome",
+      "memberText": "Your things will show up here.",
+      "adminText": "Your things show up here, and the admin tools too.",
+      "guestText": "Look around and try things. No sign-in needed."
     }
   },
   "translations": {
@@ -350,21 +392,112 @@
       "doneText": "Done at {{time}}."
     }
   },
+  "saving": {
+    "where": {
+      "sharedTitle": "Saved for everyone signed in",
+      "shared": "You're signed in, so what you add here is saved in the hub.",
+      "localTitle": "Saved in this browser only",
+      "local": "Sign-in is off here, so records stay in this browser, and your app works the same.",
+      "noSecrets": "Never save secrets or contact details in records."
+    },
+    "add": {
+      "title": "Add a shape",
+      "description": "useCollection().add() saves a record. It's yours, and you choose who sees it.",
+      "shape": "Shape",
+      "colour": "Colour",
+      "who": "Who can see it",
+      "button": "Add to the jar"
+    },
+    "shapes": {
+      "circle": "Circle",
+      "square": "Square",
+      "heart": "Heart"
+    },
+    "shapeWords": {
+      "circle": "circle",
+      "square": "square",
+      "heart": "heart"
+    },
+    "colours": {
+      "blue": "Blue",
+      "green": "Green",
+      "yellow": "Yellow",
+      "red": "Red",
+      "purple": "Purple"
+    },
+    "colourWords": {
+      "blue": "blue",
+      "green": "green",
+      "yellow": "yellow",
+      "red": "red",
+      "purple": "purple"
+    },
+    "visibility": {
+      "members": "Everyone",
+      "membersHint": "Every signed-in member (members)",
+      "private": "Only me",
+      "privateHint": "You and this app's admins (private)"
+    },
+    "jar": {
+      "title": "The jar",
+      "description": "useRecords() loads the list and says if it's loading, ready or failed.",
+      "onlyMine": "Only mine",
+      "onlyMineHint": "Uses mine: true",
+      "colour": "Colour",
+      "colourHint": "Uses where: { colour }",
+      "anyColour": "Any colour",
+      "loading": "Loading the jar",
+      "count_one": "{{count}} shape",
+      "count_other": "{{count}} shapes",
+      "itemName": "{{colour}} {{shapeWord}}",
+      "mine": "Mine",
+      "private": "Private",
+      "by": "Added by",
+      "you": "you, in this browser",
+      "formerMember": "a former member",
+      "justNow": "Just now",
+      "todayAt": "Today at {{time}}",
+      "remove": "Remove",
+      "removeItem": "Remove: {{item}}",
+      "error": {
+        "title": "We couldn't open the jar",
+        "message": "Nothing was lost. Check your connection and try again.",
+        "retry": "Try again"
+      },
+      "empty": {
+        "title": "The jar is empty",
+        "message": "Add a shape above. It shows up here."
+      },
+      "noMatch": {
+        "title": "No shapes match",
+        "message": "Nothing fits these filters.",
+        "action": "Show all shapes"
+      }
+    },
+    "offline": {
+      "label": "Pretend the connection is down",
+      "hint": "To see the error states. Only this tour does this."
+    },
+    "notice": {
+      "added": "Added: {{item}}",
+      "addedFor": {
+        "members": "Everyone signed in can see it.",
+        "private": "Only you and this app's admins can see it."
+      },
+      "removed": "Removed: {{item}}",
+      "removedText": "Changed your mind?",
+      "undo": "Put it back",
+      "addFailedTitle": "We couldn't add it",
+      "addFailed": "Nothing was saved. Check your connection and try again.",
+      "removeFailedTitle": "We couldn't remove it",
+      "removeFailed": "It's still in the jar. Check your connection and try again."
+    }
+  },
   "soon": {
     "badge": "Not in the SDK yet",
     "coming": "Coming",
     "meanwhile": "Meanwhile",
     "items": {
-      "user": {
-        "title": "Who is signed in",
-        "coming": "ID, display name, avatar and roles. Never email or phone.",
-        "meanwhile": "A fake user in src/data.ts with exactly those fields."
-      },
-      "data": {
-        "title": "Saving and sharing data",
-        "coming": "A data client for your app's own tables, with privacy rules.",
-        "meanwhile": "Memory or localStorage behind async functions in src/data.ts."
-      },
       "navigation": {
         "title": "Screens with their own address",
         "coming": "Deep links and the back button inside your app.",
@@ -387,8 +520,8 @@
       }
     },
     "standins": {
-      "title": "Stand-ins with the right shape",
-      "description": "Shape your stand-ins like the coming APIs, so switching later is small.",
+      "title": "Missing something? Propose it",
+      "description": "Build the smallest version in your app, behind a clean interface, so the hub can move it into the SDK later.",
       "tip": "If two or more apps would need something, build it in src/shared-candidate/ and propose it for the SDK."
     }
   }

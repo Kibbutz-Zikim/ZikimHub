@@ -12,6 +12,11 @@
       "tile": "Manifesto, caminho e versão do SDK",
       "description": "O que o hub sabe sobre o seu aplicativo, a partir do manifest.json."
     },
+    "you": {
+      "title": "Você",
+      "tile": "Quem entrou: nome, papéis, administração",
+      "description": "A pessoa que entrou, com useCurrentUser(). Nunca um e-mail ou telefone."
+    },
     "translations": {
       "title": "Textos e plurais",
       "tile": "Quatro idiomas, plurais, texto que as pessoas digitam",
@@ -36,6 +41,11 @@
       "title": "Carregando, vazio, erro",
       "tile": "Padrões para esperar e para problemas",
       "description": "Toda tela com dados precisa de todos estes, não só do caminho feliz."
+    },
+    "saving": {
+      "title": "Salvar dados",
+      "tile": "Adicionar, listar e remover registros compartilhados",
+      "description": "Salve registros e compartilhe com useCollection() e useRecords(). Sem SQL."
     },
     "soon": {
       "title": "Em breve",
@@ -90,6 +100,38 @@
     "manifest": {
       "title": "manifest.json",
       "description": "O manifesto deste aplicativo, como o hub o lê."
+    }
+  },
+  "you": {
+    "me": {
+      "title": "Quem entrou",
+      "description": "Quem está usando seu aplicativo agora, com useCurrentUser(). O nome vem do hub; nunca há e-mail ou telefone.",
+      "signedIn": "Nome exibido (displayName)",
+      "roles": "Papéis (roles)",
+      "admin": "Administra este aplicativo (isAppAdmin)",
+      "adminYes": "Sim: pode administrar este aplicativo",
+      "adminNo": "Não",
+      "avatar": "Foto (avatarUrl)",
+      "hasAvatar": "Há uma foto, acima.",
+      "noAvatar": "Sem foto, então aparece a primeira letra do nome.",
+      "avatarAlt": "Foto de {{name}}",
+      "id": "ID (id), para ligar registros a uma pessoa",
+      "value": "O que ele devolve agora",
+      "nobodyTitle": "Ninguém entrou",
+      "nobodyText": "Aqui a entrada está desligada, então useCurrentUser() devolve null. Os testes e a vitrine pública funcionam assim."
+    },
+    "guest": {
+      "title": "Quando ninguém entrou",
+      "description": "Quando useCurrentUser() devolve null, mostre uma tela neutra para visitantes. A tela nunca deve quebrar.",
+      "signedInLabel": "Alguém entrou",
+      "exampleLabel": "Alguém entrou (exemplo)",
+      "guestLabel": "Ninguém entrou",
+      "sampleName": "Alex Exemplo",
+      "hello": "Olá, {{name}}",
+      "helloGuest": "Olá, boas-vindas",
+      "memberText": "Suas coisas vão aparecer aqui.",
+      "adminText": "Suas coisas aparecem aqui, e também as ferramentas de administração.",
+      "guestText": "Olhe e experimente. Não precisa entrar."
     }
   },
   "translations": {
@@ -351,21 +393,112 @@
       "doneText": "Pronto às {{time}}."
     }
   },
+  "saving": {
+    "where": {
+      "sharedTitle": "Salvo para todos que entram",
+      "shared": "Você entrou, então o que adicionar aqui fica salvo no hub.",
+      "localTitle": "Salvo só neste navegador",
+      "local": "Aqui a entrada está desligada, então os registros ficam neste navegador, e seu aplicativo funciona igual.",
+      "noSecrets": "Nunca salve segredos ou dados de contato nos registros."
+    },
+    "add": {
+      "title": "Adicionar uma forma",
+      "description": "useCollection().add() salva um registro. Ele é seu, e você escolhe quem vê.",
+      "shape": "Forma",
+      "colour": "Cor",
+      "who": "Quem pode ver",
+      "button": "Adicionar ao pote"
+    },
+    "shapes": {
+      "circle": "Círculo",
+      "square": "Quadrado",
+      "heart": "Coração"
+    },
+    "shapeWords": {
+      "circle": "círculo",
+      "square": "quadrado",
+      "heart": "coração"
+    },
+    "colours": {
+      "blue": "Azul",
+      "green": "Verde",
+      "yellow": "Amarelo",
+      "red": "Vermelho",
+      "purple": "Roxo"
+    },
+    "colourWords": {
+      "blue": "azul",
+      "green": "verde",
+      "yellow": "amarelo",
+      "red": "vermelho",
+      "purple": "roxo"
+    },
+    "visibility": {
+      "members": "Todos",
+      "membersHint": "Cada membro que entrou (members)",
+      "private": "Só eu",
+      "privateHint": "Você e quem administra o aplicativo (private)"
+    },
+    "jar": {
+      "title": "O pote",
+      "description": "useRecords() carrega a lista e diz se está carregando, pronta ou se falhou.",
+      "onlyMine": "Só os meus",
+      "onlyMineHint": "Usa mine: true",
+      "colour": "Cor",
+      "colourHint": "Usa where: { colour }",
+      "anyColour": "Qualquer cor",
+      "loading": "Carregando o pote",
+      "count_one": "{{count}} forma",
+      "count_other": "{{count}} formas",
+      "itemName": "{{shape}} {{colourWord}}",
+      "mine": "Meu",
+      "private": "Privado",
+      "by": "Adicionado por",
+      "you": "você, neste navegador",
+      "formerMember": "uma conta apagada",
+      "justNow": "Agora mesmo",
+      "todayAt": "Hoje às {{time}}",
+      "remove": "Remover",
+      "removeItem": "Remover: {{item}}",
+      "error": {
+        "title": "Não conseguimos abrir o pote",
+        "message": "Nada foi perdido. Verifique sua conexão e tente de novo.",
+        "retry": "Tentar de novo"
+      },
+      "empty": {
+        "title": "O pote está vazio",
+        "message": "Adicione uma forma acima. Ela aparece aqui."
+      },
+      "noMatch": {
+        "title": "Nenhuma forma combina",
+        "message": "Nada combina com esses filtros.",
+        "action": "Mostrar todas"
+      }
+    },
+    "offline": {
+      "label": "Fingir que a conexão caiu",
+      "hint": "Para ver os estados de erro. Só este tour faz isso."
+    },
+    "notice": {
+      "added": "Adicionado: {{item}}",
+      "addedFor": {
+        "members": "Todos que entram podem ver.",
+        "private": "Só você e quem administra o aplicativo podem ver."
+      },
+      "removed": "Removido: {{item}}",
+      "removedText": "Mudou de ideia?",
+      "undo": "Devolver",
+      "addFailedTitle": "Não conseguimos adicionar",
+      "addFailed": "Nada foi salvo. Verifique sua conexão e tente de novo.",
+      "removeFailedTitle": "Não conseguimos remover",
+      "removeFailed": "Continua no pote. Verifique sua conexão e tente de novo."
+    }
+  },
   "soon": {
     "badge": "Ainda não está no SDK",
     "coming": "O que vem",
     "meanwhile": "Enquanto isso",
     "items": {
-      "user": {
-        "title": "Quem está conectado",
-        "coming": "ID, nome de exibição, avatar e papéis. Nunca e-mail ou telefone.",
-        "meanwhile": "Um usuário falso em src/data.ts com exatamente esses campos."
-      },
-      "data": {
-        "title": "Salvar e compartilhar dados",
-        "coming": "Acesso às tabelas do seu aplicativo, com regras de privacidade.",
-        "meanwhile": "Memória ou localStorage atrás de funções async em src/data.ts."
-      },
       "navigation": {
         "title": "Telas com endereço próprio",
         "coming": "Links diretos e o botão voltar dentro do seu aplicativo.",
@@ -388,8 +521,8 @@
       }
     },
     "standins": {
-      "title": "Substitutos no formato certo",
-      "description": "Dê aos seus substitutos o formato das APIs que vêm, para a troca ser pequena.",
+      "title": "Falta algo? Proponha",
+      "description": "Crie a menor versão no seu aplicativo, com uma interface limpa, para o hub poder levar ao SDK depois.",
       "tip": "Se dois ou mais aplicativos precisariam de algo, crie em src/shared-candidate/ e proponha para o SDK."
     }
   }

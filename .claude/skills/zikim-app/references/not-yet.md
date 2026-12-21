@@ -1,7 +1,7 @@
 # What the SDK doesn't have yet, and how to plan around it
 
-SDK 0.1.0 covers the app frame, language, settings, translations and formatting. Sign-in, data and
-a few services come next. Build so that adopting them later changes as little of your code as
+The SDK covers the app frame, language, settings, translations, formatting, the signed-in person
+and saving data. A few services come next. Build so that adopting them later changes as little as
 possible, and read `packages/sdk/CHANGELOG.md` whenever you update the repo: each new version
 explains how to move from the stand-ins below.
 
@@ -22,7 +22,8 @@ in records.
 
 ### Loading data without lint errors
 
-For records, `useRecords` already does all of this for you. For anything else you load
+For records, `useRecords` handles the loading/error state, late results and retry; you still
+add the 300 ms delay before showing a skeleton. For anything else you load
 asynchronously, use this pattern.
 
 The usual "set loading inside `useEffect`" pattern fails lint (`react-hooks/set-state-in-effect`).

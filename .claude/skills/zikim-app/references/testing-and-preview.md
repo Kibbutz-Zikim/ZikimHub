@@ -52,17 +52,34 @@ import { act, render, screen } from '@testing-library/react';
 import { beforeEach, expect, it } from 'vitest';
 import {
   AppContext,
+  DataContext,
+  UserContext,
   createI18n,
+  createLocalDataBackend,
   loadNamespace,
   resetSettingsCache,
   updateSettings,
   type AppManifest,
+  type HubUser,
 } from '@zikim/sdk';
 import { ZikimProvider, uiResources } from '@zikim/ui';
 import manifest from '../manifest.json';
 import MyApp from '../src/index';
 
-async function renderApp(locale: 'he' | 'en' = 'en') {
+// jsdom lacks scrollIntoView, which kit menus (Select) call when opened.
+Element.prototype.scrollIntoView ??= () => {};
+
+/** A fake signed-in person. Pass `null` as `user` to test the signed-out (guest) view. */
+const tester: HubUser = {
+  id: 'u1',
+  displayName: 'Tester',
+  avatarUrl: null,
+  kind: 'member',
+  isHubAdmin: false,
+  appAdminOf: [],
+};
+
+async function renderApp(locale: 'he' | 'en' = 'en', user: HubUser | null = tester) {
   updateSettings({ locale });
   const i18n = createI18n({ he: { ui: uiResources.he }, en: { ui: uiResources.en } });
   await loadNamespace(
@@ -70,20 +87,29 @@ async function renderApp(locale: 'he' | 'en' = 'en') {
     `app.${manifest.slug}`,
     async (l) => (await import(`../locales/${l}.json`)).default,
   );
+  // Records in memory, owned by the same id as the fake user so `isMine` is right.
+  const data = createLocalDataBackend(user?.id, user?.displayName ?? null);
   await act(async () => {
     render(
       <ZikimProvider env="test">
         <AppContext.Provider
           value={{ manifest: manifest as AppManifest, basePath: `/apps/${manifest.slug}` }}
         >
-          <MyApp />
+          <UserContext.Provider value={user}>
+            <DataContext.Provider value={data}>
+              <MyApp />
+            </DataContext.Provider>
+          </UserContext.Provider>
         </AppContext.Provider>
       </ZikimProvider>,
     );
   });
 }
 
-beforeEach(() => resetSettingsCache());
+beforeEach(() => {
+  localStorage.clear(); // records and settings from earlier tests
+  resetSettingsCache();
+});
 
 it('shows the title in Hebrew', async () => {
   await renderApp('he');
@@ -91,5 +117,8 @@ it('shows the title in Hebrew', async () => {
 });
 ```
 
+To test an error state, pass a backend whose calls fail:
+`{ ...createLocalDataBackend('u1'), list: () => Promise.reject(new Error('offline')) }`.
+
 Find elements by role and visible name (`getByRole('button', { name: 'לשמור' })`), the way a
-resident or screen reader would, not by CSS class. A full example is `apps/sdk-tour/tests/app.test.tsx`.
+resident or screen reader would, not by CSS class. Full examples: `apps/sdk-tour/tests/` (`renderTour.tsx`, `saving.test.tsx`).

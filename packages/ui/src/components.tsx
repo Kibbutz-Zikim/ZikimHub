@@ -181,7 +181,9 @@ export function Section({ title, description, icon, children, titleId }: Section
               {icon}
             </IconBubble>
           )}
-          <Stack gap={2}>
+          {/* minWidth 0 lets the text shrink beside the icon; a single long word (a code name in
+              Portuguese at extra-large text) then breaks instead of being cut off. */}
+          <Stack gap={2} miw={0} style={{ overflowWrap: 'break-word' }}>
             <Title order={2} id={titleId}>
               {title}
             </Title>

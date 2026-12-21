@@ -119,12 +119,12 @@ If a capability would help two or more apps (a date picker, image upload, a QR s
 
 ## Reference files
 
-| File                                | Read when                                                            |
-| ----------------------------------- | -------------------------------------------------------------------- |
-| `references/app-contract.md`        | Creating an app, editing the manifest, or a build error about apps   |
-| `references/translations.md`        | Writing any text, plurals, or a translation-check error              |
-| `references/testing-and-preview.md` | Running the app, writing tests, checking screens, running the checks |
-| `references/not-yet.md`             | You need users, data, navigation, images or anything not in 0.1.0    |
-| `packages/sdk/CATALOG.md`           | Before building anything generic                                     |
-| `packages/sdk/CHANGELOG.md`         | Starting work on an app, or after updating the repo                  |
-| `.claude/skills/zikim-ui-ux/`       | Any visual, layout, state or wording decision                        |
+| File                                | Read when                                                               |
+| ----------------------------------- | ----------------------------------------------------------------------- |
+| `references/app-contract.md`        | Creating an app, editing the manifest, or a build error about apps      |
+| `references/translations.md`        | Writing any text, plurals, or a translation-check error                 |
+| `references/testing-and-preview.md` | Running the app, writing tests, checking screens, running the checks    |
+| `references/not-yet.md`             | You need users, data, navigation, images or anything not in the SDK yet |
+| `packages/sdk/CATALOG.md`           | Before building anything generic                                        |
+| `packages/sdk/CHANGELOG.md`         | Starting work on an app, or after updating the repo                     |
+| `.claude/skills/zikim-ui-ux/`       | Any visual, layout, state or wording decision                           |

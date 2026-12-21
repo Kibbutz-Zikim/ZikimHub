@@ -3,32 +3,24 @@ import { Badge, Group, IconBubble, SimpleGrid, Stack, Text } from '@zikim/ui';
 import { Demo, Fact } from '../parts';
 
 const ITEMS = [
-  { id: 'user', icon: '🙂' },
-  { id: 'data', icon: '🗄️' },
   { id: 'navigation', icon: '🧭' },
   { id: 'media', icon: '🖼️' },
   { id: 'notifications', icon: '🔔' },
   { id: 'components', icon: '🧱' },
 ] as const;
 
-const STANDIN_CODE = `// src/data.ts: stand-ins with the shape of the coming APIs
-export interface CurrentUser {
-  id: string;
-  displayName: string;
-  avatar: string | null;
-  // never email or phone
-  roles: ('member' | 'child')[];
-}
+const STANDIN_CODE = `// src/shared-candidate/formatterFor.ts: a small piece other apps could use too,
+// behind a clean interface, so the hub can move it into the SDK later.
+import type { Locale } from '@zikim/sdk';
 
-export async function getCurrentUser(): Promise<CurrentUser> {
-  return { id: 'demo-1', displayName: 'Demo resident', avatar: null, roles: ['member'] };
+export function formatterFor(locale: Locale) {
+  return {
+    number: (value: number, options?: Intl.NumberFormatOptions) =>
+      new Intl.NumberFormat(locale, options).format(value),
+    // … the same methods as useFormat(), for a language you choose
+  };
 }
-
-// localStorage keys start with zikim.app.<slug>.
-const KEY = 'zikim.app.<slug>.items';
-export async function listItems(): Promise<Item[]> {
-  return JSON.parse(localStorage.getItem(KEY) ?? '[]');
-}`;
+// Then open an issue with the "SDK proposal" form.`;
 
 export function SoonSection() {
   const { t } = useAppT();

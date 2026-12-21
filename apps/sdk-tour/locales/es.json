@@ -12,6 +12,11 @@
       "tile": "Manifiesto, ruta y versión del SDK",
       "description": "Lo que el hub sabe de tu aplicación, desde manifest.json."
     },
+    "you": {
+      "title": "Tú",
+      "tile": "Quién entró: nombre, roles, administración",
+      "description": "La persona que entró, con useCurrentUser(). Nunca un correo ni un teléfono."
+    },
     "translations": {
       "title": "Textos y plurales",
       "tile": "Cuatro idiomas, plurales, texto que escribe la gente",
@@ -36,6 +41,11 @@
       "title": "Carga, vacío, error",
       "tile": "Patrones para esperar y para los problemas",
       "description": "Cada pantalla con datos necesita todos estos, no solo el caso feliz."
+    },
+    "saving": {
+      "title": "Guardar datos",
+      "tile": "Añadir, listar y quitar registros compartidos",
+      "description": "Guarda registros y compártelos con useCollection() y useRecords(). Sin SQL."
     },
     "soon": {
       "title": "Próximamente",
@@ -90,6 +100,38 @@
     "manifest": {
       "title": "manifest.json",
       "description": "El manifiesto de esta aplicación, tal como lo lee el hub."
+    }
+  },
+  "you": {
+    "me": {
+      "title": "Quién entró",
+      "description": "Quién usa tu aplicación ahora, con useCurrentUser(). El nombre viene del hub; nunca hay correo ni teléfono.",
+      "signedIn": "Nombre visible (displayName)",
+      "roles": "Roles (roles)",
+      "admin": "Administra esta aplicación (isAppAdmin)",
+      "adminYes": "Sí: puede administrar esta aplicación",
+      "adminNo": "No",
+      "avatar": "Foto (avatarUrl)",
+      "hasAvatar": "Hay una foto, arriba.",
+      "noAvatar": "No hay foto, así que se muestra la primera letra del nombre.",
+      "avatarAlt": "Foto de {{name}}",
+      "id": "ID (id), para unir registros con una persona",
+      "value": "Lo que devuelve ahora",
+      "nobodyTitle": "Nadie ha entrado",
+      "nobodyText": "Aquí el inicio de sesión está apagado, así que useCurrentUser() devuelve null. Las pruebas y la muestra pública funcionan así."
+    },
+    "guest": {
+      "title": "Cuando nadie ha entrado",
+      "description": "Cuando useCurrentUser() devuelve null, muestra una vista neutral para invitados. La pantalla nunca debe romperse.",
+      "signedInLabel": "Alguien ha entrado",
+      "exampleLabel": "Alguien ha entrado (ejemplo)",
+      "guestLabel": "Nadie ha entrado",
+      "sampleName": "Alex Ejemplo",
+      "hello": "Hola, {{name}}",
+      "helloGuest": "Hola, bienvenido",
+      "memberText": "Aquí aparecerán tus cosas.",
+      "adminText": "Aquí aparecen tus cosas y también las herramientas de administración.",
+      "guestText": "Mira y prueba. No hace falta entrar."
     }
   },
   "translations": {
@@ -351,21 +393,112 @@
       "doneText": "Listo a las {{time}}."
     }
   },
+  "saving": {
+    "where": {
+      "sharedTitle": "Se guarda para todos los que entran",
+      "shared": "Entraste, así que lo que añadas aquí se guarda en el hub.",
+      "localTitle": "Se guarda solo en este navegador",
+      "local": "Aquí el inicio de sesión está apagado, así que los registros quedan en este navegador y tu aplicación funciona igual.",
+      "noSecrets": "Nunca guardes secretos ni datos de contacto en los registros."
+    },
+    "add": {
+      "title": "Añadir una forma",
+      "description": "useCollection().add() guarda un registro. Es tuyo, y tú eliges quién lo ve.",
+      "shape": "Forma",
+      "colour": "Color",
+      "who": "Quién puede verla",
+      "button": "Añadir al frasco"
+    },
+    "shapes": {
+      "circle": "Círculo",
+      "square": "Cuadrado",
+      "heart": "Corazón"
+    },
+    "shapeWords": {
+      "circle": "círculo",
+      "square": "cuadrado",
+      "heart": "corazón"
+    },
+    "colours": {
+      "blue": "Azul",
+      "green": "Verde",
+      "yellow": "Amarillo",
+      "red": "Rojo",
+      "purple": "Morado"
+    },
+    "colourWords": {
+      "blue": "azul",
+      "green": "verde",
+      "yellow": "amarillo",
+      "red": "rojo",
+      "purple": "morado"
+    },
+    "visibility": {
+      "members": "Todos",
+      "membersHint": "Cada miembro que entró (members)",
+      "private": "Solo yo",
+      "privateHint": "Tú y quienes administran la aplicación (private)"
+    },
+    "jar": {
+      "title": "El frasco",
+      "description": "useRecords() carga la lista y dice si está cargando, lista o si falló.",
+      "onlyMine": "Solo lo mío",
+      "onlyMineHint": "Usa mine: true",
+      "colour": "Color",
+      "colourHint": "Usa where: { colour }",
+      "anyColour": "Cualquier color",
+      "loading": "Cargando el frasco",
+      "count_one": "{{count}} forma",
+      "count_other": "{{count}} formas",
+      "itemName": "{{shape}} {{colourWord}}",
+      "mine": "Mío",
+      "private": "Privado",
+      "by": "Añadido por",
+      "you": "ti, en este navegador",
+      "formerMember": "una cuenta borrada",
+      "justNow": "Ahora mismo",
+      "todayAt": "Hoy a las {{time}}",
+      "remove": "Quitar",
+      "removeItem": "Quitar: {{item}}",
+      "error": {
+        "title": "No pudimos abrir el frasco",
+        "message": "No se perdió nada. Revisa tu conexión e inténtalo de nuevo.",
+        "retry": "Intentar de nuevo"
+      },
+      "empty": {
+        "title": "El frasco está vacío",
+        "message": "Añade una forma arriba. Aparecerá aquí."
+      },
+      "noMatch": {
+        "title": "Ninguna forma coincide",
+        "message": "Nada coincide con estos filtros.",
+        "action": "Mostrar todas"
+      }
+    },
+    "offline": {
+      "label": "Simular que no hay conexión",
+      "hint": "Para ver los estados de error. Solo este recorrido lo hace."
+    },
+    "notice": {
+      "added": "Añadido: {{item}}",
+      "addedFor": {
+        "members": "Todos los que entran pueden verlo.",
+        "private": "Solo tú y quienes administran la aplicación pueden verlo."
+      },
+      "removed": "Quitado: {{item}}",
+      "removedText": "¿Cambiaste de idea?",
+      "undo": "Devolverlo",
+      "addFailedTitle": "No pudimos añadirlo",
+      "addFailed": "No se guardó nada. Revisa tu conexión e inténtalo de nuevo.",
+      "removeFailedTitle": "No pudimos quitarlo",
+      "removeFailed": "Sigue en el frasco. Revisa tu conexión e inténtalo de nuevo."
+    }
+  },
   "soon": {
     "badge": "Aún no está en el SDK",
     "coming": "Lo que viene",
     "meanwhile": "Mientras tanto",
     "items": {
-      "user": {
-        "title": "Quién inició sesión",
-        "coming": "ID, nombre visible, avatar y roles. Nunca correo ni teléfono.",
-        "meanwhile": "Un usuario falso en src/data.ts con esos campos exactos."
-      },
-      "data": {
-        "title": "Guardar y compartir datos",
-        "coming": "Acceso a las tablas de tu aplicación, con reglas de privacidad.",
-        "meanwhile": "Memoria o localStorage detrás de funciones async en src/data.ts."
-      },
       "navigation": {
         "title": "Pantallas con su propia dirección",
         "coming": "Enlaces directos y el botón atrás dentro de tu aplicación.",
@@ -388,8 +521,8 @@
       }
     },
     "standins": {
-      "title": "Sustitutos con la forma correcta",
-      "description": "Da a tus sustitutos la forma de las APIs que vienen, así el cambio será pequeño.",
+      "title": "¿Falta algo? Propónlo",
+      "description": "Crea la versión más pequeña en tu aplicación, con una interfaz limpia, para que el hub pueda pasarla al SDK más adelante.",
       "tip": "Si dos o más aplicaciones necesitarían algo, créalo en src/shared-candidate/ y propónlo para el SDK."
     }
   }

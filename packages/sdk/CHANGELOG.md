@@ -19,6 +19,9 @@ its `manifest.json` `sdkVersion`, then set `sdkVersion` to the newest version.
     the same.
 - **For tests:** `DataContext` and `createLocalDataBackend()`.
 
+- Declare record data with `type X = { … }`, not `interface` (it must fit `Record<string, unknown>`).
+  Details and habits: `CATALOG.md`, "Saving and sharing data".
+
 How to update: move the data in your `src/data.ts` stand-in to `useCollection`, and replace
 hand-written loading effects with `useRecords`. Set `"sdkVersion": "0.3.0"`.
 
@@ -33,7 +36,7 @@ async function addApple() {
 
 ## 0.2.0 (2026-12-21)
 
-- **New: `useCurrentUser()`** returns the signed-in person: `{ id, displayName, avatarUrl, roles,
+- **New: `useCurrentUser()`** returns the signed-in person, `{ id, displayName, avatarUrl, roles,
 isAppAdmin }`, or `null` when sign-in is off (tests, the public showcase). It never contains an
   email or phone number (ADR 0007). `isAppAdmin` is true for your app's own admins and for hub
   admins.

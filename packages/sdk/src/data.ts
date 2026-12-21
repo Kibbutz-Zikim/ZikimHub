@@ -85,7 +85,10 @@ function checkData(data: RecordData): void {
  * A data backend that keeps records in this browser (or in memory when storage isn't available).
  * The hub uses it when sign-in is off; tests can use it with `DataContext`.
  */
-export function createLocalDataBackend(currentUserId = 'local-user'): DataBackend {
+export function createLocalDataBackend(
+  currentUserId = 'local-user',
+  currentUserName: string | null = null,
+): DataBackend {
   const memory = new Map<string, AppRecord[]>();
   const key = (app: string) => `zikim.app.${app}.records`;
   const load = (app: string): AppRecord[] => {
@@ -108,8 +111,19 @@ export function createLocalDataBackend(currentUserId = 'local-user'): DataBacken
   const view = (r: AppRecord): AppRecord => ({ ...r, isMine: r.ownerId === currentUserId });
   const inCollection = (r: AppRecord & { collection?: string }, collection: string) =>
     r.collection === collection;
-  const matches = (data: RecordData, where: RecordData) =>
-    Object.entries(where).every(([k, v]) => JSON.stringify(data[k]) === JSON.stringify(v));
+  // The same "contains" rule as the database (jsonb @>): objects match key by key, arrays match
+  // when every wanted element is found, other values must be equal.
+  const contains = (have: unknown, want: unknown): boolean => {
+    if (Array.isArray(want)) {
+      return Array.isArray(have) && want.every((w) => have.some((h) => contains(h, w)));
+    }
+    if (want !== null && typeof want === 'object') {
+      if (have === null || typeof have !== 'object' || Array.isArray(have)) return false;
+      return Object.entries(want).every(([k, v]) => contains((have as RecordData)[k], v));
+    }
+    return have === want;
+  };
+  const matches = (data: RecordData, where: RecordData) => contains(data, where);
 
   return {
     async list(app, collection, options) {
@@ -131,7 +145,7 @@ export function createLocalDataBackend(currentUserId = 'local-user'): DataBacken
         collection,
         data,
         ownerId: currentUserId,
-        ownerName: null,
+        ownerName: currentUserName,
         isMine: true,
         visibility,
         createdAt: now,
@@ -152,10 +166,10 @@ export function createLocalDataBackend(currentUserId = 'local-user'): DataBacken
       return view(next);
     },
     async remove(app, collection, id) {
-      save(
-        app,
-        load(app).filter((r) => !(r.id === id && inCollection(r, collection))),
-      );
+      const rows = load(app);
+      const kept = rows.filter((r) => !(r.id === id && inCollection(r, collection)));
+      if (kept.length === rows.length) throw new Error('Record not found.');
+      save(app, kept);
     },
   };
 }
@@ -181,9 +195,10 @@ export function useCollection<T extends RecordData = RecordData>(name: string): 
   }
   const slug = app.manifest.slug;
   const userKey = user?.id ?? 'local-user';
+  const userName = user?.displayName ?? null;
   let backend = provided;
   if (!backend) {
-    backend = fallbacks.get(userKey) ?? createLocalDataBackend(userKey);
+    backend = fallbacks.get(userKey) ?? createLocalDataBackend(userKey, userName);
     fallbacks.set(userKey, backend);
   }
   const b = backend;
