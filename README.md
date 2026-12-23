@@ -6,6 +6,8 @@ The community hub for Kibbutz Zikim: one installable app (Android, iOS, PC) that
 
 ## Building a sub-app (hackathon participants)
 
+**Start here:** [מדריך מהיר בעברית](docs/quick-start.he.md) · [Quick start in English](docs/quick-start.en.md)
+
 Each project is a folder under `apps/<slug>/` that plugs into the hub. With Claude Code, the
 `zikim-app` skill in `.claude/skills/` guides your agent; it triggers on its own when you work on an
 app. With another tool, point it at [.claude/skills/zikim-app/SKILL.md](.claude/skills/zikim-app/SKILL.md)
