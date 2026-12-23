@@ -21,6 +21,8 @@ export type AuthStatus = 'disabled' | 'loading' | 'signedOut' | 'signedIn' | 'er
 interface AuthState {
   status: AuthStatus;
   user: HubUser | null;
+  /** May turn on developer mode in Settings (ADR 0016). Not a permission. */
+  isDeveloper: boolean;
   client: SupabaseClient | null;
   signOut: (everywhere?: boolean) => Promise<void>;
   retry: () => void;
@@ -31,6 +33,7 @@ interface AuthState {
 const AuthContext = createContext<AuthState>({
   status: 'disabled',
   user: null,
+  isDeveloper: false,
   client: null,
   signOut: async () => {},
   retry: () => {},
@@ -41,14 +44,20 @@ export function useAuth(): AuthState {
   return useContext(AuthContext);
 }
 
-/** Reads what the SDK may know about the signed-in person from the hub schema. */
-async function loadHubUser(client: SupabaseClient, session: Session): Promise<HubUser> {
+/** What the hub loads at sign-in: the part the SDK may know, and what only the hub needs. */
+interface LoadedUser {
+  user: HubUser;
+  isDeveloper: boolean;
+}
+
+/** Reads the signed-in person's profile and roles from the hub schema. */
+async function loadHubUser(client: SupabaseClient, session: Session): Promise<LoadedUser> {
   const hub = client.schema('hub');
   const id = session.user.id;
   const [profile, admin, appAdmins] = await Promise.all([
     hub
       .from('profiles')
-      .select('display_name, avatar_emoji, avatar_path, kind')
+      .select('display_name, avatar_emoji, avatar_path, kind, is_developer')
       .eq('id', id)
       .single(),
     hub.from('hub_admins').select('level').eq('user_id', id).maybeSingle(),
@@ -65,13 +74,16 @@ async function loadHubUser(client: SupabaseClient, session: Session): Promise<Hu
     avatarUrl = signed.data?.signedUrl ?? null;
   }
   return {
-    id,
-    displayName: profile.data.display_name as string,
-    avatarUrl,
-    avatarEmoji: (profile.data.avatar_emoji as string | null) ?? null,
-    kind: profile.data.kind as HubRole,
-    isHubAdmin: admin.data !== null,
-    appAdminOf: appAdmins.data.map((row) => row.app_slug as string),
+    user: {
+      id,
+      displayName: profile.data.display_name as string,
+      avatarUrl,
+      avatarEmoji: (profile.data.avatar_emoji as string | null) ?? null,
+      kind: profile.data.kind as HubRole,
+      isHubAdmin: admin.data !== null,
+      appAdminOf: appAdmins.data.map((row) => row.app_slug as string),
+    },
+    isDeveloper: profile.data.is_developer === true,
   };
 }
 
@@ -83,7 +95,7 @@ export function AuthProvider({
   children: ReactNode;
 }) {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
-  const [user, setUser] = useState<HubUser | null>(null);
+  const [loaded, setLoaded] = useState<LoadedUser | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
@@ -94,7 +106,7 @@ export function AuthProvider({
     const { data } = client.auth.onAuthStateChange((_event, next) => {
       if (!alive) return;
       setSession(next);
-      if (!next) setUser(null);
+      if (!next) setLoaded(null);
     });
     return () => {
       alive = false;
@@ -108,7 +120,7 @@ export function AuthProvider({
     if (!client || !session || !userId) return;
     let alive = true;
     loadHubUser(client, session).then(
-      (loaded) => alive && setUser(loaded),
+      (next) => alive && setLoaded(next),
       () => alive && setFailed(true),
     );
     return () => {
@@ -129,11 +141,13 @@ export function AuthProvider({
     async (everywhere = false) => {
       if (!client) return;
       await client.auth.signOut({ scope: everywhere ? 'global' : 'local' });
-      setUser(null);
+      setLoaded(null);
     },
     [client],
   );
 
+  const user = loaded?.user ?? null;
+  const isDeveloper = loaded?.isDeveloper ?? false;
   let status: AuthStatus;
   if (!client) status = 'disabled';
   else if (session === undefined) status = 'loading';
@@ -151,7 +165,7 @@ export function AuthProvider({
   );
 
   return (
-    <AuthContext.Provider value={{ status, user, client, signOut, retry, refresh }}>
+    <AuthContext.Provider value={{ status, user, isDeveloper, client, signOut, retry, refresh }}>
       <UserContext.Provider value={status === 'signedIn' ? user : null}>
         <DataContext.Provider value={data}>{children}</DataContext.Provider>
       </UserContext.Provider>

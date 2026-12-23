@@ -1,8 +1,11 @@
 # People and access: who can sign in
 
-Until the admin screens exist (roadmap, P1), hub owners manage people in the Supabase dashboard
-→ **SQL Editor** of the right project. Never put real emails in the repo, issues or chat logs:
-type them only into the SQL Editor.
+Hub admins manage people in the hub itself: the **People** app on the home screen (ADR 0016) adds,
+renames and removes people, marks developers, and lets owners grant hub admin. Never put real emails
+in the repo, issues or chat logs.
+
+The SQL below is for what the app can't do (the first owner) and for emergencies. Run it in the
+Supabase dashboard → **SQL Editor** of the right project.
 
 ## One-time project setup
 
@@ -41,15 +44,13 @@ be able to pose as someone else); only hub owners can, as below.
 
 ## Change someone's name
 
-Update both places, so a future re-registration gets the same name:
+Use the People app, or:
 
 ```sql
 update hub.allowed_identities set display_name = 'New name' where email = 'person@example.com';
-update hub.profiles set display_name = 'New name'
-where id = (select id from auth.users where email = 'person@example.com');
 ```
 
-They see the new name the next time the hub loads.
+Their profile follows by itself. They see the new name the next time the hub loads.
 
 ## Make someone a hub owner or admin
 
@@ -62,8 +63,7 @@ from auth.users
 where email = 'person@example.com';
 ```
 
-Owners can then grant and revoke `admin` (not `owner`) through the app once the admin screens
-exist.
+Owners grant and revoke `admin` (not `owner`) in the People app.
 
 ## Make someone the admin of one sub-app
 
@@ -74,10 +74,22 @@ select 'sdk-tour', id from auth.users where email = 'person@example.com';
 
 ## Remove someone
 
+Use the People app, which also deletes their photo, or:
+
 ```sql
-delete from auth.users where email = 'person@example.com';  -- signs them out everywhere, removes their profile
-delete from hub.allowed_identities where email = 'person@example.com';  -- stops them signing in again
+delete from hub.allowed_identities where email = 'person@example.com';  -- also deletes their account
 ```
+
+## Sign in without an email (dev project only)
+
+While the email sender isn't set up, someone with Supabase CLI access can create a one-time code:
+
+```
+node scripts/dev-sign-in-code.mjs person@example.com
+```
+
+The person must already be on the list. In the hub they enter their email, press **"I already have a
+code"** and type it. It works once, within an hour. Treat it like a password.
 
 ## Test accounts (dev project only)
 
@@ -85,10 +97,13 @@ delete from hub.allowed_identities where email = 'person@example.com';  -- stops
 node scripts/seed-dev-test-users.mjs
 ```
 
-Creates or refreshes `tester1@example.test` (a hub admin), `tester2`, `tester3` and
+Creates or refreshes `tester1@example.test`, `tester2`, `tester3` (developers) and
 `testchild@example.test` (a child profile), all with one shared password kept in the git-ignored
 `supabase/.dev-test-password` (created on the first run). The script refuses to run unless the
 linked project is the dev project. Hand the password to participants in person.
+
+They are never hub admins: the password is shared, and hub admins can read every email. To let a
+participant try their app's admin features, make a test account the admin of that one app (above).
 
 ## Check the access rules still hold
 

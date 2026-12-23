@@ -56,7 +56,7 @@ try {
     process.exit(1);
   }
   console.log(
-    'Test accounts ready: tester1..3@example.test (tester1 is a hub admin), testchild@example.test.',
+    'Test accounts ready: tester1..3@example.test (developers, not hub admins), testchild@example.test.',
   );
   console.log('Password: in supabase/.dev-test-password');
 } finally {

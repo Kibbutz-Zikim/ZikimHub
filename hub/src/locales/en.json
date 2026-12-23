@@ -42,7 +42,10 @@
     "contrasts": {
       "normal": "Normal",
       "high": "High"
-    }
+    },
+    "developer": "For developers",
+    "developerHint": "Shows the SDK tour and test apps on the home screen of this device.",
+    "devMode": "Developer mode"
   },
   "app": {
     "notFoundTitle": "We couldn't find this app",
@@ -77,7 +80,9 @@
       "password": "Password",
       "failed": "That email or password isn't right.",
       "show": "Show the password"
-    }
+    },
+    "haveCode": "I already have a code",
+    "codePlain": "Your code"
   },
   "auth": {
     "errorTitle": "We couldn't load your account",
@@ -136,5 +141,42 @@
     "qrAlt": "QR code that opens Our Zikim with an install button",
     "copyLink": "Copy the link",
     "copied": "Link copied"
+  },
+  "people": {
+    "title": "People",
+    "intro": "Only the people on this list can sign in.",
+    "add": "Add a person",
+    "addHint": "They can sign in with this email right away.",
+    "addConfirm": "Add",
+    "name": "Name",
+    "nameHint": "How everyone will see them. They can't change it themselves.",
+    "nameMissing": "Please enter a name.",
+    "emailHint": "Their sign-in code will be sent here.",
+    "exists": "This email is already on the list.",
+    "added": "{{name}} was added.",
+    "saved": "{{name}} was updated.",
+    "removed": "{{name}} was removed.",
+    "listTitle": "Who can sign in",
+    "privacy": "Only hub admins can see these emails.",
+    "search": "Search by name or email",
+    "noMatch": "No one matches that search.",
+    "loadFailed": "We couldn't load the list",
+    "you": "You",
+    "owner": "Owner",
+    "admin": "Hub admin",
+    "adminHint": "Can add and remove people, and see their emails.",
+    "adminLater": "They can become a hub admin after signing in for the first time.",
+    "developer": "Developer",
+    "developerHint": "Can turn on developer mode in Settings. Gives no access to other people’s data.",
+    "notYet": "Hasn't signed in yet",
+    "edit": "Edit",
+    "editName": "Edit {{name}}",
+    "save": "Save",
+    "remove": "Remove from the hub",
+    "removeTitle": "Remove {{name}}?",
+    "removeText": "They'll be signed out on every device and won't be able to sign in. Their profile is deleted for good. Things they shared in the apps stay, without their name.",
+    "removeTextNotYet": "They won't be able to sign in. You can add them again later.",
+    "removeConfirm": "Yes, remove",
+    "refused": "You don't have permission for this change."
   }
 }

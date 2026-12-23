@@ -21,6 +21,11 @@ export interface AppManifest {
   environments: HubEnvironment[];
   /** Which roles see the app. Omit `child` to hide it from children. */
   roles: HubRole[];
+  /**
+   * Show the app only to people marked as developers who turned on developer mode in Settings.
+   * For references and test apps; leave it out for apps meant for residents.
+   */
+  developerOnly?: boolean;
   /** Only for `kind: "external"`. */
   url?: string;
 }

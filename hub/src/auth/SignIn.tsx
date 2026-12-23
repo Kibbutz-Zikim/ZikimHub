@@ -34,6 +34,8 @@ export function SignIn() {
   const [step, setStep] = useState<Step>('email');
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
+  /** False when they came to the code step with a code they already had. */
+  const [asked, setAsked] = useState(false);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<Problem>(null);
 
@@ -59,6 +61,19 @@ export function SignIn() {
       return;
     }
     setCode('');
+    setAsked(true);
+    setStep('code');
+  }
+
+  /** For a code that arrived earlier (the page was reloaded) or came from the community team. */
+  function enterExistingCode() {
+    if (!EMAIL.test(email.trim())) {
+      setProblem('badEmail');
+      return;
+    }
+    setProblem(null);
+    setCode('');
+    setAsked(false);
     setStep('code');
   }
 
@@ -105,17 +120,22 @@ export function SignIn() {
               <Button type="submit" loading={busy} fullWidth>
                 {t('signIn.sendCode')}
               </Button>
+              <Button variant="subtle" onClick={enterExistingCode} disabled={busy}>
+                {t('signIn.haveCode')}
+              </Button>
             </Stack>
           </form>
         ) : (
           <form onSubmit={verify} noValidate>
             <Stack gap="md">
-              <Alert color="zikim" variant="light" role="status">
-                <Text>{t('signIn.sent', { email: `\u2068${email.trim()}\u2069` })}</Text>
-              </Alert>
+              {asked && (
+                <Alert color="zikim" variant="light" role="status">
+                  <Text>{t('signIn.sent', { email: `\u2068${email.trim()}\u2069` })}</Text>
+                </Alert>
+              )}
               <TextInput
-                label={t('signIn.code')}
-                description={t('signIn.codeHint')}
+                label={asked ? t('signIn.code') : t('signIn.codePlain')}
+                description={asked ? t('signIn.codeHint') : undefined}
                 inputMode="numeric"
                 autoComplete="one-time-code"
                 dir="ltr"

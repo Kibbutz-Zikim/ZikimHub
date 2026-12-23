@@ -4,6 +4,16 @@ Written for the agents and people who build sub-apps (ADR 0012). Each entry says
 to update your app, and gives an example. Before working on an app, read every entry newer than
 its `manifest.json` `sdkVersion`, then set `sdkVersion` to the newest version.
 
+## 0.6.0 (2026-12-23)
+
+- **New manifest field: `developerOnly`** (optional). `true` hides the app from everyone except
+  people marked as developers who turned on **developer mode** in Settings. The SDK tour and the
+  hub's test app use it.
+- **Reserved slug:** `people` belongs to the hub's own screen for managing who can sign in.
+
+How to update: nothing to do. **Leave `developerOnly` out of your own app**, or residents and the
+other participants won't see its tile. To open the SDK tour: Settings → Developer mode.
+
 ## 0.5.0 (2026-12-21)
 
 - **New in the kit: `UserText`** for anything a resident wrote (posts, comments, descriptions). It

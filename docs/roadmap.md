@@ -38,7 +38,7 @@ The goal for the hackathon is not a finished hub. It's a hub that participants' 
 ## After the hackathon, before real residents (P1, the gate to production)
 
 - [ ] Nightly encrypted backups, plus the **first restore drill** passing (ADR 0011).
-- [ ] Admin UI: allowlist, roles, app admins, revoke sessions, turn apps on or off.
+- [ ] Admin UI: ~~allowlist, hub admins~~ (done 12-23, the People app); app admins, revoke sessions, turn apps on or off.
 - [ ] Guardian and child profiles, QR device pairing, child-to-adult conversion (ADR 0006).
 - [ ] Privacy notice in 4 languages; account deletion.
 - [ ] Hebrew review of hub strings.
@@ -70,3 +70,12 @@ The goal for the hackathon is not a finished hub. It's a hub that participants' 
 4. **Fake users on demand for the hackathon.** A dev-only tool (admin page or script) where a
    participant creates test users for their app: adult, child, app admin, different languages and
    text sizes, without touching real email. Extends today's fixed `tester1..3` accounts.
+5. **Notification controls in Settings** (added 2026-12-23). One "Notifications" menu, collapsible,
+   where each person chooses what they get: a switch for the hub as a whole, and one per app. Turning
+   the hub switch off silences every app. Goes together with web push (P2 above); apps send only
+   through the SDK, so the hub can enforce these choices.
+6. ✅ **User registration by hub admins, in the app** (added and built 2026-12-23, ADR 0016). A hub-admin screen to add,
+   approve and remove the people who may sign in. Deliberately manual for now, with no open
+   self-registration, so the community keeps close control over who is in. This is the allowlist part
+   of the P1 "Admin UI" item. The screen shows emails, so only hub admins may open it, and it must
+   never be reachable with a shared test account once real addresses are on the list.

@@ -15,14 +15,14 @@ begin
   for person in
     select * from (values
       ('tester1@example.test', 'Tester 1', 'member', true),
-      ('tester2@example.test', 'Tester 2', 'member', false),
-      ('tester3@example.test', 'Tester 3', 'member', false),
+      ('tester2@example.test', 'Tester 2', 'member', true),
+      ('tester3@example.test', 'Tester 3', 'member', true),
       ('testchild@example.test', 'Test Child', 'child', false)
-    ) as t(email, display_name, kind, hub_admin)
+    ) as t(email, display_name, kind, developer)
   loop
-    insert into hub.allowed_identities (email, display_name)
-    values (person.email, person.display_name)
-    on conflict (email) do nothing;
+    insert into hub.allowed_identities (email, display_name, is_developer)
+    values (person.email, person.display_name, person.developer)
+    on conflict (email) do update set is_developer = excluded.is_developer;
 
     select id into uid from auth.users where email = person.email;
     if uid is null then
@@ -52,10 +52,8 @@ begin
     end if;
 
     update hub.profiles set kind = person.kind where id = uid;
-    if person.hub_admin then
-      insert into hub.hub_admins (user_id, level) values (uid, 'admin')
-      on conflict (user_id) do nothing;
-    end if;
+    -- Never a hub admin: the password is shared, and hub admins can read real emails (ADR 0016).
+    delete from hub.hub_admins where user_id = uid;
   end loop;
 end;
 $$;

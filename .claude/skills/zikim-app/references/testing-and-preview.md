@@ -34,6 +34,16 @@ The full checklist is `references/review-checklist.md` in the `zikim-ui-ux` skil
 If you take screenshots by script, settings are in `localStorage` under `zikim.settings.v1`, e.g.
 `{"locale":"pt","textSize":"xlarge","contrast":"high"}`. Set it, then reload.
 
+## Signing in while you develop
+
+`pnpm dev` opens on a sign-in screen. Press **"Sign in with a test account (development)"** and use
+`tester1@example.test`, `tester2@example.test` or `tester3@example.test` (adults), or
+`testchild@example.test` (a child). They share one password: ask the hackathon team for it in
+person, and never write it in code, a commit or an issue. Use two of them in two browser profiles to
+see how your app behaves between people.
+
+To see the SDK tour on the home screen, turn on **Settings → Developer mode**.
+
 ## The checks (what CI runs on your pull request)
 
 ```

@@ -128,6 +128,50 @@ begin
   assert failed, 'an owner can promote someone to owner through the API';
   insert into hub.app_admins (app_slug, user_id, granted_by) values ('sdk-tour', b, a);
 
+  -- 3b. People admin (ADR 0016), as the owner A; B is now a hub admin.
+  update hub.allowed_identities set display_name = 'Tester B2', is_developer = true
+    where email = 'rls-b@example.test';
+  select count(*) into n from hub.profiles
+    where id = b and display_name = 'Tester B2' and is_developer;
+  assert n = 1, 'editing a person does not reach their profile';
+  begin
+    update hub.allowed_identities set email = 'rls-z@example.test' where email = 'rls-b@example.test';
+    failed := false;
+  exception when insufficient_privilege then failed := true;
+  end;
+  assert failed, 'an admin can change the email an account is linked to';
+  begin
+    delete from hub.allowed_identities where email = 'rls-a@example.test';
+    failed := false;
+  exception when insufficient_privilege then failed := true;
+  end;
+  assert failed, 'an owner can remove themselves';
+
+  -- As B (an admin, not an owner).
+  perform set_config('request.jwt.claims', json_build_object('sub', b, 'role', 'authenticated')::text, true);
+  begin
+    delete from hub.allowed_identities where email = 'rls-a@example.test';
+    failed := false;
+  exception when insufficient_privilege then failed := true;
+  end;
+  assert failed, 'an admin can remove an owner';
+  insert into hub.allowed_identities (email, display_name, is_developer)
+    values ('rls-c@example.test', 'Tester C', true);
+  select count(*) into n from hub.allowed_identities where email = 'rls-c@example.test' and added_by = b;
+  assert n = 1, 'added_by does not record who added the person';
+  begin
+    insert into hub.hub_admins (user_id, level) values (a, 'admin');
+    failed := false;
+  exception when insufficient_privilege or unique_violation then failed := true;
+  end;
+  assert failed, 'an admin can grant hub admin';
+
+  -- Back to the owner: removing B deletes B's account.
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
+  delete from hub.allowed_identities where email = 'rls-b@example.test';
+  select count(*) into n from hub.profiles where id = b;
+  assert n = 0, 'removing a person leaves their account behind';
+
   -- 4. As visitor who isn't signed in.
   execute 'reset role';
   execute 'set local role anon';
@@ -140,6 +184,7 @@ begin
 
   -- Cleanup.
   execute 'reset role';
+  perform set_config('request.jwt.claims', '', true);
   delete from hub.app_records where app_slug = 'rls-test';
   delete from hub.app_admins where app_slug = 'rls-test';
   delete from auth.users where id in (a, b);

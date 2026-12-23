@@ -1,8 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
-import { IconContrast, IconLanguage, IconTextSize } from '@tabler/icons-react';
-import { Box, OptionCard, Page, PageHeader, Section, SimpleGrid, Text } from '@zikim/ui';
+import { IconCode, IconContrast, IconLanguage, IconTextSize } from '@tabler/icons-react';
+import { Box, OptionCard, Page, PageHeader, Section, SimpleGrid, Switch, Text } from '@zikim/ui';
 import { InstallSection } from '../install/InstallSection';
+import { useAuth } from '../auth/AuthProvider';
+import { setDevMode, useDevMode } from '../devMode';
 import {
   CONTRASTS,
   LOCALE_NATIVE_NAMES,
@@ -24,6 +26,8 @@ export function Settings() {
   const { t } = useTranslation('hub');
   const navigate = useNavigate();
   const settings = useSettings();
+  const { isDeveloper } = useAuth();
+  const devMode = useDevMode();
   // Bigger text needs wider options: fewer per row, so labels never break mid-word.
   const pairCols = settings.textSize === 'xlarge' ? 1 : 2;
   const sizeCols = settings.textSize === 'normal' ? 3 : 1;
@@ -123,6 +127,20 @@ export function Settings() {
         </SimpleGrid>
       </Section>
       <InstallSection />
+
+      {isDeveloper && (
+        <Section
+          title={t('settings.developer')}
+          description={t('settings.developerHint')}
+          icon={<IconCode size={26} />}
+        >
+          <Switch
+            label={t('settings.devMode')}
+            checked={devMode}
+            onChange={(e) => setDevMode(e.currentTarget.checked)}
+          />
+        </Section>
+      )}
     </Page>
   );
 }

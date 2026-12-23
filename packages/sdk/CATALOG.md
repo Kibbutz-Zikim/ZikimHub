@@ -4,7 +4,7 @@ Everything a sub-app can use, with an example. **Check here before building anyt
 (ADR 0012). If something you need is missing, see "Needing something the SDK doesn't have" in the
 `zikim-app` skill.
 
-Current version: **SDK 0.5.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
+Current version: **SDK 0.6.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## `@zikim/sdk`
 
@@ -16,7 +16,7 @@ Current version: **SDK 0.5.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
 | `AppManifest`    | Type of `manifest.json`.                             | `manifest as AppManifest`                     |
 | `HubRole`        | `'member' \| 'child'`.                               | `manifest.roles.includes('child')`            |
 | `HubEnvironment` | `'dev' \| 'prod'`.                                   |                                               |
-| `SDK_VERSION`    | The SDK version string, for `manifest.sdkVersion`.   | `SDK_VERSION // "0.5.0"`                      |
+| `SDK_VERSION`    | The SDK version string, for `manifest.sdkVersion`.   | `SDK_VERSION // "0.6.0"`                      |
 | `AppContext`     | For tests only: provides `useApp()` outside the hub. | See the `zikim-app` skill, testing reference. |
 
 ### The signed-in person

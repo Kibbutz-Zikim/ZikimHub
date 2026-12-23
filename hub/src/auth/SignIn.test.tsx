@@ -60,6 +60,22 @@ describe('sign-in', () => {
     expect(screen.getByRole('textbox', { name: /Code from the email/ })).toBeVisible();
   });
 
+  it('lets someone type a code they already have, without asking for another', async () => {
+    const user = userEvent.setup();
+    const { client, signInWithOtp } = fakeClient();
+    await renderHub(client);
+    await user.type(screen.getByRole('textbox', { name: /Email/ }), 'someone@example.test');
+    await user.click(screen.getByRole('button', { name: 'I already have a code' }));
+    await user.type(screen.getByRole('textbox', { name: /Your code/ }), '12345678');
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
+    expect(signInWithOtp).not.toHaveBeenCalled();
+    expect(client.auth.verifyOtp).toHaveBeenCalledWith({
+      email: 'someone@example.test',
+      token: '12345678',
+      type: 'email',
+    });
+  });
+
   it('rejects an email that is clearly mistyped without calling the server', async () => {
     const user = userEvent.setup();
     const { client, signInWithOtp } = fakeClient();

@@ -42,7 +42,10 @@
     "contrasts": {
       "normal": "Normal",
       "high": "Alto"
-    }
+    },
+    "developer": "Para desarrolladores",
+    "developerHint": "Muestra el recorrido del SDK y las apps de prueba en el inicio de este dispositivo.",
+    "devMode": "Modo desarrollador"
   },
   "app": {
     "notFoundTitle": "No encontramos esta aplicación",
@@ -77,7 +80,9 @@
       "password": "Contraseña",
       "failed": "El correo o la contraseña no son correctos.",
       "show": "Mostrar la contraseña"
-    }
+    },
+    "haveCode": "Ya tengo un código",
+    "codePlain": "Tu código"
   },
   "auth": {
     "errorTitle": "No pudimos cargar tu cuenta",
@@ -136,5 +141,42 @@
     "qrAlt": "Código QR que abre Nuestro Zikim con un botón para instalar",
     "copyLink": "Copiar el enlace",
     "copied": "Enlace copiado"
+  },
+  "people": {
+    "title": "Personas",
+    "intro": "Solo pueden entrar las personas de esta lista.",
+    "add": "Añadir a una persona",
+    "addHint": "Podrá entrar con este correo enseguida.",
+    "addConfirm": "Añadir",
+    "name": "Nombre",
+    "nameHint": "Así la verán todos. No podrá cambiarlo por su cuenta.",
+    "nameMissing": "Escribe un nombre, por favor.",
+    "emailHint": "Aquí llegará su código para entrar.",
+    "exists": "Este correo ya está en la lista.",
+    "added": "{{name}} ya está en la lista.",
+    "saved": "Se actualizaron los datos de {{name}}.",
+    "removed": "{{name}} ya no tiene acceso.",
+    "listTitle": "Quién puede entrar",
+    "privacy": "Solo los admins del hub ven estos correos.",
+    "search": "Buscar por nombre o correo",
+    "noMatch": "Nadie coincide con la búsqueda.",
+    "loadFailed": "No pudimos cargar la lista",
+    "you": "Tú",
+    "owner": "Titular",
+    "admin": "Admin del hub",
+    "adminHint": "Puede añadir y quitar personas, y ver sus correos.",
+    "adminLater": "Podrá ser admin del hub después de entrar por primera vez.",
+    "developer": "Dev",
+    "developerHint": "Puede activar el modo desarrollador en Ajustes. No da acceso a datos de otras personas.",
+    "notYet": "Aún no ha entrado",
+    "edit": "Editar",
+    "editName": "Editar a {{name}}",
+    "save": "Guardar",
+    "remove": "Quitar del hub",
+    "removeTitle": "¿Quitar a {{name}}?",
+    "removeText": "Se cerrará su sesión en todos los dispositivos y no podrá entrar. Su perfil se borra para siempre. Lo que compartió en las apps se queda, sin su nombre.",
+    "removeTextNotYet": "No podrá entrar. Puedes volver a añadir su correo más adelante.",
+    "removeConfirm": "Sí, quitar",
+    "refused": "No tienes permiso para este cambio."
   }
 }

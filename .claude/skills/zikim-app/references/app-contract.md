@@ -50,17 +50,18 @@ Apps don't have database tables or migrations: they save data with the SDK's rec
 }
 ```
 
-| Field          | Rule (checked at build time)                                                                               |
-| -------------- | ---------------------------------------------------------------------------------------------------------- |
-| `slug`         | 2–31 characters: lower-case letters, digits, dashes; starts with a letter. **Must equal the folder name.** |
-| `kind`         | `"internal"` (built here with the SDK) or `"external"` (just a tile that links to an `https://` `url`).    |
-| `name`         | Non-empty in `he`, `en`, `es` and `pt`. Short: it's the tile label (aim for 2–3 words).                    |
-| `description`  | Non-empty in all four languages. One short line shown under the name on the tile.                          |
-| `icon`         | One emoji.                                                                                                 |
-| `sdkVersion`   | The `SDK_VERSION` you built against, e.g. `"0.3.0"`.                                                       |
-| `environments` | Non-empty: `["dev"]` while building or for demos; `["dev", "prod"]` once it's ready for residents.         |
-| `roles`        | Non-empty: `"member"` for adults; add `"child"` only if the app is suitable for children.                  |
-| `url`          | Only for `kind: "external"`; must start with `https://`.                                                   |
+| Field           | Rule (checked at build time)                                                                                                     |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `slug`          | 2–31 characters: lower-case letters, digits, dashes; starts with a letter. **Must equal the folder name.** `people` is reserved. |
+| `kind`          | `"internal"` (built here with the SDK) or `"external"` (just a tile that links to an `https://` `url`).                          |
+| `name`          | Non-empty in `he`, `en`, `es` and `pt`. Short: it's the tile label (aim for 2–3 words).                                          |
+| `description`   | Non-empty in all four languages. One short line shown under the name on the tile.                                                |
+| `icon`          | One emoji.                                                                                                                       |
+| `sdkVersion`    | The `SDK_VERSION` you built against, e.g. `"0.3.0"`.                                                                             |
+| `environments`  | Non-empty: `["dev"]` while building or for demos; `["dev", "prod"]` once it's ready for residents.                               |
+| `roles`         | Non-empty: `"member"` for adults; add `"child"` only if the app is suitable for children.                                        |
+| `developerOnly` | Optional. `true` shows the app only in developer mode. **Leave it out**, or others won't see your tile.                          |
+| `url`           | Only for `kind: "external"`; must start with `https://`.                                                                         |
 
 Restart `pnpm dev` after creating a folder or changing `environments`.
 

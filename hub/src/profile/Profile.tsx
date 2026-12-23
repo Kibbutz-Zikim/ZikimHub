@@ -51,7 +51,7 @@ export function Profile({ apps }: { apps: RegisteredApp[] }) {
   const { t } = useTranslation('hub');
   const navigate = useNavigate();
   const { locale, textSize } = useSettings();
-  const { user, client, refresh, signOut } = useAuth();
+  const { user, isDeveloper, client, refresh, signOut } = useAuth();
   const fileInput = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState<'picture' | null>(null);
   const [notice, setNotice] = useState<Notice>(null);
@@ -247,6 +247,11 @@ export function Profile({ apps }: { apps: RegisteredApp[] }) {
           {me.isHubAdmin && (
             <Badge size="lg" tt="none" color="sunset" variant="light">
               {t('profile.roleHubAdmin')}
+            </Badge>
+          )}
+          {isDeveloper && (
+            <Badge size="lg" tt="none" color="green" variant="light">
+              {t('people.developer')}
             </Badge>
           )}
           {me.appAdminOf.map((slug) => (

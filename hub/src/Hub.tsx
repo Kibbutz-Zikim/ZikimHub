@@ -1,4 +1,4 @@
-import { useEffect, useMemo, type ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { I18nextProvider, useTranslation } from 'react-i18next';
 import { Route, Routes, useLocation } from 'react-router';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -8,6 +8,8 @@ import { Center, Loader, Page, StateMessage, ZikimProvider } from '@zikim/ui';
 import { AuthProvider, useAuth } from './auth/AuthProvider';
 import { SignIn } from './auth/SignIn';
 import type { RegisteredApp } from './apps/registeredApp';
+import { visibleApps } from './apps/visibleApps';
+import { useDevMode } from './devMode';
 import { Layout } from './pages/Layout';
 import { Launcher } from './pages/Launcher';
 import { Settings } from './pages/Settings';
@@ -65,13 +67,10 @@ function SignInGate({ children }: { children: ReactNode }) {
   return <SignIn />;
 }
 
-/** Apps the signed-in person may open: children see only apps that list the `child` role. */
 function HubRoutes({ apps }: { apps: RegisteredApp[] }) {
-  const { user } = useAuth();
-  const visible = useMemo(
-    () => (user ? apps.filter((a) => a.manifest.roles.includes(user.kind)) : apps),
-    [apps, user],
-  );
+  const { user, isDeveloper } = useAuth();
+  const devMode = useDevMode();
+  const visible = visibleApps(apps, user, isDeveloper && devMode);
   return (
     <Routes>
       <Route path="/" element={<Launcher apps={visible} />} />

@@ -42,7 +42,10 @@
     "contrasts": {
       "normal": "Normal",
       "high": "Alto"
-    }
+    },
+    "developer": "Para desenvolvedores",
+    "developerHint": "Mostra o tour do SDK e os apps de teste na tela inicial deste aparelho.",
+    "devMode": "Modo desenvolvedor"
   },
   "app": {
     "notFoundTitle": "Não encontramos este aplicativo",
@@ -77,7 +80,9 @@
       "password": "Senha",
       "failed": "O e-mail ou a senha não estão certos.",
       "show": "Mostrar a senha"
-    }
+    },
+    "haveCode": "Já tenho um código",
+    "codePlain": "O seu código"
   },
   "auth": {
     "errorTitle": "Não conseguimos carregar a sua conta",
@@ -136,5 +141,42 @@
     "qrAlt": "Código QR que abre o Nosso Zikim com um botão para instalar",
     "copyLink": "Copiar o link",
     "copied": "Link copiado"
+  },
+  "people": {
+    "title": "Pessoas",
+    "intro": "Só as pessoas desta lista podem entrar.",
+    "add": "Adicionar uma pessoa",
+    "addHint": "Ela já vai poder entrar com este e-mail.",
+    "addConfirm": "Adicionar",
+    "name": "Nome",
+    "nameHint": "É assim que todos vão ver a pessoa. Ela não pode mudar o nome sozinha.",
+    "nameMissing": "Digite um nome, por favor.",
+    "emailHint": "O código de entrada vai chegar aqui.",
+    "exists": "Este e-mail já está na lista.",
+    "added": "{{name}} já está na lista.",
+    "saved": "Os dados de {{name}} foram atualizados.",
+    "removed": "{{name}} não tem mais acesso.",
+    "listTitle": "Quem pode entrar",
+    "privacy": "Só os admins do hub veem estes e-mails.",
+    "search": "Buscar por nome ou e-mail",
+    "noMatch": "Ninguém corresponde à busca.",
+    "loadFailed": "Não conseguimos carregar a lista",
+    "you": "Você",
+    "owner": "Titular",
+    "admin": "Admin do hub",
+    "adminHint": "Pode adicionar e remover pessoas, e ver os e-mails delas.",
+    "adminLater": "Vai poder ser admin do hub depois de entrar pela primeira vez.",
+    "developer": "Dev",
+    "developerHint": "Pode ativar o modo desenvolvedor nos Ajustes. Não dá acesso aos dados de outras pessoas.",
+    "notYet": "Ainda não entrou",
+    "edit": "Editar",
+    "editName": "Editar {{name}}",
+    "save": "Salvar",
+    "remove": "Remover do hub",
+    "removeTitle": "Remover {{name}}?",
+    "removeText": "A pessoa vai sair em todos os aparelhos e não vai mais poder entrar. O perfil é apagado para sempre. O que ela compartilhou nos apps fica, sem o nome.",
+    "removeTextNotYet": "A pessoa não vai poder entrar. Você pode adicionar o e-mail de novo depois.",
+    "removeConfirm": "Sim, remover",
+    "refused": "Você não tem permissão para esta mudança."
   }
 }
