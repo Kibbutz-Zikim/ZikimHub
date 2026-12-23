@@ -12,9 +12,10 @@ app. With another tool, point it at [.claude/skills/zikim-app/SKILL.md](.claude/
 and its `references/` folder: they are plain Markdown.
 
 ```
-pnpm install        # once
-pnpm dev            # the hub at http://localhost:5173
-pnpm run check      # everything CI checks on your pull request
+pnpm install             # once (needs Node 24 and pnpm 10)
+pnpm new-app my-app      # creates a working app in apps/my-app/
+pnpm dev                 # the hub at http://localhost:5173
+pnpm run check           # everything CI checks on your pull request
 ```
 
 What the SDK and UI kit offer: [packages/sdk/CATALOG.md](packages/sdk/CATALOG.md). What changed:

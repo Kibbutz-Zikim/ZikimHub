@@ -22,7 +22,7 @@ export default tseslint.config(
   },
   // ADR 0008: no hard-coded user-visible text in UI code. Tests are exempt.
   {
-    files: ['{hub,packages,apps}/**/*.tsx'],
+    files: ['{hub,packages,apps,scripts}/**/*.tsx'],
     ignores: ['**/*.test.tsx'],
     plugins: { i18next },
     rules: {
@@ -31,7 +31,7 @@ export default tseslint.config(
   },
   // ADR 0001 / 0007: a sub-app may import only its own files, @zikim/sdk and @zikim/ui.
   {
-    files: ['apps/**/*.{ts,tsx}'],
+    files: ['apps/**/*.{ts,tsx}', 'scripts/new-app-template/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-imports': [
         'error',

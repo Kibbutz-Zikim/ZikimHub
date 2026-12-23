@@ -28,12 +28,15 @@ These notes are for work on the **hub platform**. Hackathon participants buildin
 pnpm install            # once
 pnpm dev                # hub at http://localhost:5173 (dev environment, includes dev-only apps)
 pnpm run check          # everything CI runs: format, lint, typecheck, translations, tests, build
+pnpm new-app <slug>     # creates a working sub-app from scripts/new-app-template/
 pnpm test               # unit tests only
 pnpm check:i18n         # translation completeness only
 ```
 
 ## How sub-apps are wired
 
+- Apps have no `package.json`; `@zikim/sdk`, `@zikim/ui` and `react` are root dependencies. A new app then
+  never touches `pnpm-lock.yaml`, so pull requests don't fail CI's frozen install or conflict.
 - `hub/build/zikimApps.ts` (a Vite plugin) discovers `apps/*/manifest.json` at build time and generates
   `virtual:zikim-apps`. Apps whose `environments` don't include the build's environment are not imported at all.
   An invalid manifest fails the build. Restart `pnpm dev` after adding a new app folder.

@@ -16,10 +16,11 @@ Everything the hub expects from `apps/<slug>/`, and what it does for you in retu
 
 ## Folder layout
 
+`pnpm new-app <slug>` creates all of this, working, in four languages.
+
 ```
 apps/<slug>/
   manifest.json
-  package.json
   src/index.tsx            # default export: your root component
   src/...                  # any other files of yours
   src/shared-candidate/    # generic pieces you propose for the SDK (see SKILL.md)
@@ -65,24 +66,12 @@ Apps don't have database tables or migrations: they save data with the SDK's rec
 
 Restart `pnpm dev` after creating a folder or changing `environments`.
 
-## package.json
+## No package.json
 
-```json
-{
-  "name": "@zikim-app/<slug>",
-  "version": "0.1.0",
-  "private": true,
-  "type": "module",
-  "dependencies": {
-    "@zikim/sdk": "workspace:*",
-    "@zikim/ui": "workspace:*",
-    "react": "^19.3.1"
-  }
-}
-```
-
-Run `pnpm install` once after adding it. Don't add other dependencies: anything you need from
-outside goes through an SDK proposal.
+Apps have no `package.json`: `@zikim/sdk`, `@zikim/ui` and `react` come from the repo root. Don't add
+one, and don't run `pnpm add`. It would change the shared `pnpm-lock.yaml`, which fails the pull
+request checks and collides with everyone else's. Anything you need from outside goes through an SDK
+proposal.
 
 ## src/index.tsx
 

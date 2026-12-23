@@ -1,0 +1,15 @@
+{
+  "slug": "new-app-template",
+  "kind": "internal",
+  "name": { "he": "אפליקציה חדשה", "en": "New app", "es": "App nueva", "pt": "App novo" },
+  "description": {
+    "he": "אפליקציה חדשה בבנייה",
+    "en": "A new app in the making",
+    "es": "Una app nueva en construcción",
+    "pt": "Um app novo em construção"
+  },
+  "icon": "🌱",
+  "sdkVersion": "0.6.0",
+  "environments": ["dev"],
+  "roles": ["member"]
+}

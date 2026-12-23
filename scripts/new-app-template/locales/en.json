@@ -1,0 +1,18 @@
+{
+  "add": {
+    "title": "Add an item",
+    "label": "What would you like to add?",
+    "button": "Add"
+  },
+  "list": {
+    "title": "Everyone's items",
+    "emptyTitle": "No items yet",
+    "emptyMessage": "You can add the first one above.",
+    "errorTitle": "We couldn't load the items",
+    "errorMessage": "Check your internet connection and try again.",
+    "retry": "Try again",
+    "remove": "Remove",
+    "formerMember": "A former member"
+  },
+  "saveFailed": "That didn't save. Please try again."
+}

@@ -26,6 +26,7 @@
     "packages/*/src",
     "apps/*/src",
     "apps/*/tests",
+    "scripts/new-app-template",
     "vitest.setup.ts"
   ]
 }

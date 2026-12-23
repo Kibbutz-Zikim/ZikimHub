@@ -1,0 +1,18 @@
+{
+  "add": {
+    "title": "Adicionar algo",
+    "label": "O que você quer adicionar?",
+    "button": "Adicionar"
+  },
+  "list": {
+    "title": "O que todos adicionaram",
+    "emptyTitle": "Ainda não há nada",
+    "emptyMessage": "Você pode adicionar o primeiro item aqui em cima.",
+    "errorTitle": "Não conseguimos carregar a lista",
+    "errorMessage": "Confira a sua internet e tente de novo.",
+    "retry": "Tentar de novo",
+    "remove": "Remover",
+    "formerMember": "Alguém que não está mais aqui"
+  },
+  "saveFailed": "Não salvou. Tente de novo."
+}

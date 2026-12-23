@@ -60,78 +60,14 @@ dev-only app is built too. If formatting fails, fix your folder with the prettie
 Tests go in `apps/<slug>/tests/` and run with `pnpm test` (Vitest, jsdom, Testing Library). Test
 your logic in plain `.test.ts` files first; it's the cheapest win.
 
-To render your app in a test, wrap it in the same providers the hub uses. There's no SDK helper for
-this yet, so copy this template:
+To render your app in a test, wrap it in the same providers the hub uses. `pnpm new-app` already gave
+you a `renderApp()` that does this, in `tests/app.test.tsx`, with a made-up signed-in person and
+records that last for one test. For an older app, copy it from
+`scripts/new-app-template/tests/app.test.tsx`. To test the signed-out (guest) view, give
+`UserContext.Provider` the value `null`.
 
-```tsx
-import { act, render, screen } from '@testing-library/react';
-import { beforeEach, expect, it } from 'vitest';
-import {
-  AppContext,
-  DataContext,
-  UserContext,
-  createI18n,
-  createLocalDataBackend,
-  loadNamespace,
-  resetSettingsCache,
-  updateSettings,
-  type AppManifest,
-  type HubUser,
-} from '@zikim/sdk';
-import { ZikimProvider, uiResources } from '@zikim/ui';
-import manifest from '../manifest.json';
-import MyApp from '../src/index';
-
-// jsdom lacks scrollIntoView, which kit menus (Select) call when opened.
-Element.prototype.scrollIntoView ??= () => {};
-
-/** A fake signed-in person. Pass `null` as `user` to test the signed-out (guest) view. */
-const tester: HubUser = {
-  id: 'u1',
-  displayName: 'Tester',
-  avatarUrl: null,
-  kind: 'member',
-  isHubAdmin: false,
-  appAdminOf: [],
-};
-
-async function renderApp(locale: 'he' | 'en' = 'en', user: HubUser | null = tester) {
-  updateSettings({ locale });
-  const i18n = createI18n({ he: { ui: uiResources.he }, en: { ui: uiResources.en } });
-  await loadNamespace(
-    i18n,
-    `app.${manifest.slug}`,
-    async (l) => (await import(`../locales/${l}.json`)).default,
-  );
-  // Records in memory, owned by the same id as the fake user so `isMine` is right.
-  const data = createLocalDataBackend(user?.id, user?.displayName ?? null);
-  await act(async () => {
-    render(
-      <ZikimProvider env="test">
-        <AppContext.Provider
-          value={{ manifest: manifest as AppManifest, basePath: `/apps/${manifest.slug}` }}
-        >
-          <UserContext.Provider value={user}>
-            <DataContext.Provider value={data}>
-              <MyApp />
-            </DataContext.Provider>
-          </UserContext.Provider>
-        </AppContext.Provider>
-      </ZikimProvider>,
-    );
-  });
-}
-
-beforeEach(() => {
-  localStorage.clear(); // records and settings from earlier tests
-  resetSettingsCache();
-});
-
-it('shows the title in Hebrew', async () => {
-  await renderApp('he');
-  expect(await screen.findByRole('heading', { name: 'הספרייה' })).toBeVisible();
-});
-```
+If your screens open a kit menu (`Select`), add this line to the test file, because jsdom lacks it:
+`Element.prototype.scrollIntoView ??= () => {};`
 
 To test an error state, pass a backend whose calls fail:
 `{ ...createLocalDataBackend('u1'), list: () => Promise.reject(new Error('offline')) }`.

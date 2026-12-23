@@ -120,6 +120,9 @@ for (const app of apps) {
   folders.push(join(appsDir, app.name, 'locales'));
   checkManifest(join(appsDir, app.name));
 }
+const template = join(ROOT, 'scripts/new-app-template'); // what `pnpm new-app` copies
+folders.push(join(template, 'locales'));
+checkManifest(template);
 for (const dir of folders) {
   if (existsSync(dir)) checkFolder(dir);
   else problems.push(`${rel(dir)}: translation folder missing`);

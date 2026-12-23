@@ -21,7 +21,6 @@ feel like one app that everyone can use.
 ```
 apps/<slug>/
   manifest.json        # name, icon, who sees it (checked at build time)
-  package.json         # "@zikim-app/<slug>", depends on @zikim/sdk, @zikim/ui, react
   src/index.tsx        # export default function MyApp() { ... }
   locales/he.json      # your app's texts; also en.json, es.json, pt.json with the same keys
   tests/*.test.tsx     # optional but recommended (Vitest + Testing Library)
@@ -42,10 +41,17 @@ Full details (manifest fields, validation rules, what the hub does for you):
 1. **Read before you build.** Check `packages/sdk/CATALOG.md` for what already exists, and the
    entries in `packages/sdk/CHANGELOG.md` newer than your manifest's `sdkVersion`. Never rebuild
    something the catalog lists.
-2. **Create or open your folder.** For a new app, copy the layout above (the smallest working
-   example is `apps/hello`; `apps/sdk-tour` shows every SDK and kit feature with copyable code). Use a short lower-case slug that
-   matches the folder name, e.g. `library`, `car-share`. Start with `"environments": ["dev"]`.
-   After adding a new folder, **restart `pnpm dev`** so the hub discovers it.
+2. **Create or open your folder.** For a new app, run (from the repo root):
+
+   ```
+   pnpm new-app library --en "Library" --he "הספרייה" --es "Biblioteca" --pt "Biblioteca" --icon 📚
+   ```
+
+   It creates a working app: add, list and remove records, all four languages, every state, and
+   tests. Replace its content with your idea. `apps/sdk-tour` shows every SDK and kit feature with
+   copyable code. Then **restart `pnpm dev`** so the hub discovers the folder, and sign in with a
+   test account (`references/testing-and-preview.md`).
+
 3. **Build the screens** with `@zikim/ui` and follow the `zikim-ui-ux` skill in this repo for every
    visual and text decision (it covers layout, states, all ages, writing, RTL).
 4. **Write every text in all four languages** as you go, not at the end:
@@ -57,7 +63,7 @@ Full details (manifest fields, validation rules, what the hub does for you):
    (languages, text sizes, contrast). Only change files inside `apps/<slug>/`. If you need something from the hub, see
    "Needing something the SDK doesn't have" below.
 
-## What the SDK and kit give you today (SDK 0.3.0)
+## What the SDK and kit give you today
 
 | Need                                  | Use                                                                                                                      |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
@@ -76,7 +82,7 @@ The complete list with examples is `packages/sdk/CATALOG.md`.
 
 ## Not available yet: plan around it
 
-Sign-in (SDK 0.2.0) and data (SDK 0.3.0) work. Until they land, **do not** add your own
+Sign-in and saving data work today. For anything in this table, **do not** add your own
 backend, login, database client or analytics; they would bypass the residents' privacy protections
 and can't be merged.
 
