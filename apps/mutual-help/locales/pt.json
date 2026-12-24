@@ -1,0 +1,193 @@
+{
+  "back": "Voltar",
+  "saveFailed": "Não foi possível salvar. Verifique a conexão e tente de novo.",
+  "kind": {
+    "home": "Reparos em casa",
+    "ride": "Carona",
+    "tech": "Celular e computador",
+    "other": "Outra coisa"
+  },
+  "part": {
+    "any": "Qualquer hora",
+    "morning": "Manhã",
+    "afternoon": "Tarde",
+    "evening": "Noite"
+  },
+  "when": {
+    "today": "Hoje",
+    "tomorrow": "Amanhã",
+    "flexible": "Qualquer dia",
+    "date": "Outro dia",
+    "dayAndPart": "{{day}}, {{part}}"
+  },
+  "home": {
+    "title": "Ajuda mútua",
+    "subtitle": "Vizinhos ajudando vizinhos",
+    "ask": "Pedir ajuda",
+    "askHint": "Reparos, carona, celular e mais",
+    "volunteer": "Ser voluntário",
+    "volunteerHint": "Escolha como e quando ajudar",
+    "volunteerEdit": "Meu voluntariado",
+    "volunteerEditHint": "Mudar temas e horários",
+    "helped_one": "Você já ajudou uma vez. Obrigado!",
+    "helped_other": "Você já ajudou {{count}} vezes. Obrigado!",
+    "admin": "⚙️ Administrar"
+  },
+  "notice": {
+    "sent": "Seu pedido foi publicado. Aqui você verá quem vai ajudar.",
+    "taken": "Obrigado! Já está na sua lista.",
+    "tooLate": "Alguém já pegou este pedido. Obrigado por querer ajudar.",
+    "finished": "Muito bem! Já saiu da lista.",
+    "closed": "O pedido foi apagado.",
+    "volunteerSaved": "Salvo. Os pedidos para você aparecerão no topo.",
+    "volunteerRemoved": "O voluntário foi removido.",
+    "reopened": "O pedido voltou à lista.",
+    "topicAdded": "O tema foi adicionado.",
+    "thanked": "Seu agradecimento foi enviado e o pedido foi apagado."
+  },
+  "loadError": {
+    "title": "Não conseguimos carregar os pedidos",
+    "message": "Verifique sua internet e tente de novo.",
+    "retry": "Tentar de novo"
+  },
+  "card": {
+    "urgent": "Urgente",
+    "forOther": "Pedido para outra pessoa",
+    "formerMember": "Alguém que já saiu",
+    "forName": "Para {{name}}"
+  },
+  "mine": {
+    "title": "Meus pedidos",
+    "waiting": "⏳ Esperando um voluntário",
+    "past": "⏳ A data já passou. Você pode apagar e pedir de novo.",
+    "taken": "🤝 Quem vai ajudar: {{name}}",
+    "done": "✅ {{name}} marcou como feito. Deu certo?",
+    "confirm": "Deu certo, apagar",
+    "reopen": "Ainda preciso de ajuda",
+    "cancel": "Apagar pedido",
+    "cancelled": "⏳ {{name}} não pode ir. Procurando outra pessoa."
+  },
+  "tasks": {
+    "title": "O que vou fazer",
+    "done": "Feito",
+    "giveBack": "Não posso, devolver à lista"
+  },
+  "forMe": {
+    "title_one": "1 pedido para você",
+    "title_other": "{{count}} pedidos para você"
+  },
+  "board": {
+    "title": "Pedidos abertos",
+    "others": "Outros pedidos abertos",
+    "take": "Posso ajudar",
+    "emptyTitle": "Não há pedidos abertos",
+    "empty": "Quando alguém pedir ajuda, aparecerá aqui.",
+    "show": "Ver pedidos abertos ({{count}})"
+  },
+  "take": {
+    "title": "Pegar este pedido?",
+    "message": "{{name}} verá seu nome, e os outros não verão mais o pedido.",
+    "note": "Quando você pode ir? (opcional)",
+    "noteHint": "Por exemplo: chego às 17:00",
+    "confirm": "Sim, eu ajudo"
+  },
+  "ask": {
+    "title": "Pedir ajuda",
+    "step": "Passo {{step}} de {{total}}",
+    "kindTitle": "Com o que você precisa de ajuda?",
+    "dayTitle": "Que dia?",
+    "partTitle": "Que horário é bom?",
+    "dateLabel": "Data",
+    "dateError": "Escolha hoje ou uma data futura.",
+    "next": "Continuar",
+    "textTitle": "Do que você precisa?",
+    "textLabel": "Conte em poucas palavras",
+    "textError": "Escreva algumas palavras para saberem como ajudar.",
+    "example": {
+      "home": "Por exemplo: trocar uma lâmpada",
+      "ride": "Por exemplo: ir a Ashkelon e voltar",
+      "tech": "Por exemplo: ajuda com o WhatsApp",
+      "other": "Por exemplo: buscar uma encomenda"
+    },
+    "urgent": "É urgente",
+    "forOther": "Peço para outra pessoa",
+    "privacy": "Todos no app podem ver isto. Não escreva telefones, códigos de porta nem dados médicos.",
+    "emergency": "Em uma emergência médica, ligue para 101.",
+    "send": "Publicar pedido",
+    "behalfTitle": "Pedido para um morador",
+    "nameLabel": "Para quem é?",
+    "nameError": "Escreva um nome para o voluntário saber quem ajudar."
+  },
+  "volunteer": {
+    "title": "Ser voluntário",
+    "subtitle": "Os pedidos que combinam aparecerão no topo.",
+    "kinds": "Como você pode ajudar?",
+    "days": "Em que dias?",
+    "parts": "Em que horários?",
+    "private": "Só os administradores veem seus horários.",
+    "incomplete": "Escolha pelo menos um tema, um dia e um horário.",
+    "save": "Salvar",
+    "stop": "Deixar de ser voluntário"
+  },
+  "admin": {
+    "title": "Administrar",
+    "subtitle": "Só os administradores veem esta tela.",
+    "keep": "Não, manter",
+    "tab": {
+      "requests": "Pedidos",
+      "volunteers": "Voluntários",
+      "topics": "Temas"
+    },
+    "addRequest": "Adicionar pedido para um morador",
+    "waiting_one": "1 pedido precisa de atenção",
+    "waiting_other": "{{count}} pedidos precisam de atenção",
+    "noRequests": "Não há pedidos agora",
+    "state": {
+      "open": "⏳ Esperando um voluntário",
+      "late": "⚠️ Espera há mais de um dia ou a data já passou",
+      "taken": "🤝 Com {{name}}",
+      "done": "✅ Feito por {{name}}. Falta o morador confirmar."
+    },
+    "reopen": "Devolver à lista",
+    "delete": "Apagar pedido",
+    "deleteTitle": "Apagar este pedido?",
+    "deleteMessage": "\"{{text}}\" será apagado para todos. Não dá para desfazer.",
+    "volunteersError": "Não conseguimos carregar os voluntários",
+    "noVolunteers": "Ainda não há voluntários",
+    "invite": "Qualquer morador pode entrar pela tela principal.",
+    "everyDay": "Todos os dias",
+    "removeVolunteer": "Remover voluntário",
+    "removeVolunteerTitle": "Remover este voluntário?",
+    "removeVolunteerMessage": "{{name}} deixará de receber pedidos. Pode entrar de novo.",
+    "topics": {
+      "title": "Temas de ajuda",
+      "hint": "Um tema removido não aparece em novos pedidos.",
+      "hidden": "removido",
+      "hide": "Remover",
+      "show": "Restaurar",
+      "hideName": "Remover: {{name}}",
+      "showName": "Restaurar: {{name}}",
+      "addTitle": "Adicionar um tema",
+      "icon": "Desenho",
+      "iconHint": "Um emoji, como 🐕",
+      "name": "Nome ({{language}})",
+      "nameOptional": "Nome ({{language}}), opcional",
+      "nameError": "Escreva um nome em hebraico.",
+      "add": "Adicionar"
+    }
+  },
+  "thanks": {
+    "title": "Agradecimentos para você",
+    "ask": "Agradecer a {{name}}?",
+    "hint": "O pedido será apagado de qualquer forma.",
+    "thanks": "💛 Muito obrigado!",
+    "saved": "🌟 Você me ajudou muito!",
+    "neighbour": "🏡 Que bom ter vizinhos assim!",
+    "skip": "Apagar sem mensagem",
+    "from": {
+      "thanks": "💛 {{name}}: Muito obrigado!",
+      "saved": "🌟 {{name}}: Você me ajudou muito!",
+      "neighbour": "🏡 {{name}}: Que bom ter vizinhos assim!"
+    }
+  }
+}
