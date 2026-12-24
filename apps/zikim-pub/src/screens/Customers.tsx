@@ -5,7 +5,6 @@ import {
   Avatar,
   Badge,
   Button,
-  Card,
   Group,
   Modal,
   Section,
@@ -23,13 +22,16 @@ import {
   LoadFailed,
   LoadingRows,
   SaveFailed,
+  useCustomerLabel,
   useSaving,
 } from '../parts';
+import type { StatementSync } from '../statements';
 import { CustomerCard } from './CustomerCard';
 
-export function Customers({ source }: { source: CustomerSource }) {
+export function Customers({ source, sync }: { source: CustomerSource; sync: StatementSync }) {
   const { t } = useAppT();
   const { locale } = useSettings();
+  const nameOf = useCustomerLabel();
   const { status, customers } = source;
   const [openId, setOpenId] = useState<string | null>(null);
   const [search, setSearch] = useState('');
@@ -53,6 +55,7 @@ export function Customers({ source }: { source: CustomerSource }) {
           key={open.id}
           customer={open}
           customers={customers}
+          sync={sync}
           onBack={() => setOpenId(null)}
           onEdit={open.canBeCharged ? undefined : () => setEditing(open)}
           onOpen={setOpenId}
@@ -69,7 +72,6 @@ export function Customers({ source }: { source: CustomerSource }) {
         </>
       ) : (
         <Section title={t('customers.title')} description={t('customers.about')} icon="👥">
-          <Button onClick={() => setEditing('new')}>{t('customers.add')}</Button>
           <TextInput
             label={t('customers.search')}
             type="search"
@@ -77,23 +79,34 @@ export function Customers({ source }: { source: CustomerSource }) {
             value={search}
             onChange={(e) => setSearch(e.currentTarget.value)}
           />
+          <Button variant="default" onClick={() => setEditing('new')}>
+            {t('customers.add')}
+          </Button>
           {source.hubListClosed && <HubListClosed />}
           {source.full && <ListIsFull />}
           {shown.length === 0 && <Text role="status">{t('customers.noMatch')}</Text>}
           <Stack gap="sm" component="ul" m={0} p={0} style={{ listStyle: 'none' }}>
             {shown.map((customer) => (
-              <Card key={customer.id} component="li" shadow="none" bg="sand.0" padding="md">
-                <Group justify="space-between" gap="md">
-                  <CustomerName customer={customer} />
-                  <Button
-                    variant="default"
-                    aria-label={t('customers.openOf', { name: customer.name })}
-                    onClick={() => setOpenId(customer.id)}
-                  >
-                    {t('customers.open')}
-                  </Button>
-                </Group>
-              </Card>
+              <li key={customer.id}>
+                {/* The whole row opens the customer. */}
+                <Button
+                  variant="default"
+                  fullWidth
+                  h="auto"
+                  py="sm"
+                  px="md"
+                  styles={{ label: { whiteSpace: 'normal', flex: 1, textAlign: 'start' } }}
+                  aria-label={t('customers.openOf', { name: nameOf(customer) })}
+                  onClick={() => setOpenId(customer.id)}
+                >
+                  <Group justify="space-between" gap="xs" w="100%">
+                    <CustomerName customer={customer} />
+                    <Text span c="zikim.8" fw={600}>
+                      {t('customers.open')}
+                    </Text>
+                  </Group>
+                </Button>
+              </li>
             ))}
           </Stack>
         </Section>
@@ -115,7 +128,11 @@ export function Customers({ source }: { source: CustomerSource }) {
   );
 }
 
-export function CustomerName({ customer }: { customer: Customer }) {
+export function CustomerName({
+  customer,
+}: {
+  customer: Pick<Customer, 'id' | 'name' | 'child' | 'emoji' | 'code'>;
+}) {
   const { t } = useAppT();
   return (
     <Group gap="md" wrap="nowrap" miw={0} style={{ flex: '1 1 10rem' }}>
@@ -124,6 +141,11 @@ export function CustomerName({ customer }: { customer: Customer }) {
         <Text fw={600}>
           <bdi>{customer.name}</bdi>
         </Text>
+        {customer.code && (
+          <Text c="dimmed" fz="sm">
+            {t('customers.code', { code: customer.code })}
+          </Text>
+        )}
         {customer.child && (
           <Badge variant="light" color="sunset">
             {t('customers.child')}

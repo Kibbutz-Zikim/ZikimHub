@@ -22,6 +22,7 @@ import {
   CUSTOMERS,
   PRODUCTS,
   PURCHASES,
+  FAMILY_STATEMENTS,
   STATEMENTS,
   type Product,
   type Purchase,
@@ -107,6 +108,8 @@ async function stockedPub() {
 const button = (name: string) => screen.getByRole('button', { name });
 const tab = (name: RegExp) => screen.getByRole('tab', { name });
 
+const stock = (name: string) => screen.getByRole('switch', { name: `In stock: ${name}` });
+
 async function choose(user: ReturnType<typeof userEvent.setup>, label: string, option: string) {
   await user.click(await screen.findByRole('combobox', { name: label }));
   await user.click(await screen.findByRole('option', { name: option }));
@@ -140,8 +143,8 @@ describe('who sees the seller side', () => {
     });
     expect(await screen.findByText(user ? 'No purchases here yet' : /Sign in/)).toBeVisible();
     expect(screen.queryByRole('tab')).toBeNull();
-    // Only the person's own statement, never products, customers or purchases.
-    expect(lists.filter((name) => name !== STATEMENTS)).toEqual([]);
+    // Only the person's own two statements, never products, customers or purchases.
+    expect(lists.filter((name) => name !== STATEMENTS && name !== FAMILY_STATEMENTS)).toEqual([]);
   });
 
   it('is open to any signed-in person while the app is dev-only, for testing', async () => {
@@ -193,9 +196,11 @@ describe('products', () => {
     await renderApp({ data });
     await user.click(tab(/Products/));
     await user.click(await screen.findByRole('button', { name: 'Edit Juice' }));
-    await user.click(await screen.findByRole('switch', { name: /^In stock/ }));
+    await user.click(
+      await within(screen.getByRole('dialog')).findByRole('switch', { name: /^In stock/ }),
+    );
     await user.click(button('Save product'));
-    expect(await screen.findByText('Out of stock')).toBeVisible();
+    await waitFor(() => expect(stock('Juice')).not.toBeChecked());
     await user.click(tab(/Sell/));
     expect(button('Add Beer')).toBeVisible();
     expect(screen.queryByRole('button', { name: 'Add Juice' })).toBeNull();
@@ -207,15 +212,15 @@ it('takes a product out of stock and back with one press, keeping the product', 
   const { data, juice } = await stockedPub();
   await renderApp({ data });
   await user.click(tab(/Products/));
-  await user.click(await screen.findByRole('button', { name: 'Mark out of stock: Juice' }));
-  const back = await screen.findByRole('button', { name: 'Put back in stock: Juice' });
+  await user.click(await screen.findByRole('switch', { name: 'In stock: Juice' }));
+  await waitFor(() => expect(stock('Juice')).not.toBeChecked());
   expect((await data.get(SLUG, PRODUCTS, juice.id))?.data).toEqual({ ...JUICE, active: false });
   await user.click(tab(/Sell/));
   expect(screen.queryByRole('button', { name: 'Add Juice' })).toBeNull();
   await user.click(tab(/Products/));
-  await waitFor(() => expect(back).toBeEnabled());
-  await user.click(back);
-  await screen.findByRole('button', { name: 'Mark out of stock: Juice' });
+  await waitFor(() => expect(stock('Juice')).toBeEnabled());
+  await user.click(stock('Juice'));
+  await waitFor(() => expect(stock('Juice')).toBeChecked());
   await user.click(tab(/Sell/));
   expect(button('Add Juice')).toBeVisible();
 });
@@ -225,9 +230,10 @@ it('says so when changing the stock fails', async () => {
   const { data } = await stockedPub();
   await renderApp({ data: { ...data, update: () => Promise.reject(new Error('refused')) } });
   await user.click(tab(/Products/));
-  await user.click(await screen.findByRole('button', { name: 'Mark out of stock: Juice' }));
+  await user.click(await screen.findByRole('switch', { name: 'In stock: Juice' }));
   expect(await screen.findByText(/That didn't save/)).toBeVisible();
-  expect(button('Mark out of stock: Juice')).toBeEnabled();
+  expect(stock('Juice')).toBeEnabled();
+  expect(stock('Juice')).toBeChecked();
 });
 
 it('adds a customer privately and refuses a second one with the same name', async () => {
@@ -260,6 +266,8 @@ describe('selling', () => {
     expect(button('Remove Beer')).toBeDisabled();
     await user.click(button('Save the purchase'));
     expect(await screen.findByText('Saved for \u2068Lemon\u2069: ₪17.00')).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Save the purchase' })).toBeNull();
+    await user.click(button('Next sale'));
     expect(button('Save the purchase')).toBeDisabled();
 
     const [saved] = await data.list(SLUG, PURCHASES, {});
@@ -322,7 +330,7 @@ it('leaves a cancelled purchase in the history but not in the total, and can res
   );
   await renderApp({ data });
   await openCustomer(user, 'Lemon');
-  const total = async () => (await screen.findByText('Total purchases')).parentElement!;
+  const total = async () => (await screen.findByText('Total on these dates')).parentElement!;
   expect(within(await total()).getByText('₪8.50')).toBeVisible();
   await user.click(screen.getByRole('button', { name: /^Cancel purchase/ }));
   expect(await screen.findByText('Cancelled')).toBeVisible();
@@ -353,7 +361,7 @@ it('links a family, keeps histories apart, shows a family total and unlinks', as
   await openCustomer(user, 'Lemon');
   await choose(user, 'Who to link?', 'Kiwi');
   await user.click(button('Link to the family'));
-  const familyTotal = (await screen.findByText('Family total')).parentElement!;
+  const familyTotal = (await screen.findByText('Family total')).parentElement!.parentElement!;
   expect(within(familyTotal).getByText('₪40.00')).toBeVisible();
   expect(screen.getByText('1 × ₪10.00')).toBeVisible();
   expect(screen.queryByText('3 × ₪10.00')).toBeNull();
@@ -364,7 +372,7 @@ it('links a family, keeps histories apart, shows a family total and unlinks', as
 
 describe('hub users with charge approval', () => {
   const SELLER: HubUser = { ...PUB_ADMIN, seesChargeNumbers: true };
-  const RESIDENT = { id: 'r1', displayName: 'Papaya', avatarEmoji: '🐢', chargeNumber: '7654' };
+  const RESIDENT = { id: 'r1', displayName: 'Papaya', avatarEmoji: '🐢', chargeNumber: 'no-7654' };
 
   it('are customers on their own, and their number is never shown or saved', async () => {
     const user = userEvent.setup();
@@ -380,13 +388,13 @@ describe('hub users with charge approval', () => {
       visibility: 'private',
       data: { customerId: 'r1', customerName: 'Papaya' },
     });
-    expect(JSON.stringify(saved)).not.toContain('7654');
+    expect(JSON.stringify(saved)).not.toContain('no-7654');
 
     await openCustomer(user, 'Papaya');
     expect(await screen.findByText('1 × ₪8.50')).toBeVisible();
     // Their details belong to the hub.
     expect(screen.queryByRole('button', { name: 'Edit details' })).toBeNull();
-    expect(document.body.textContent).not.toContain('7654');
+    expect(document.body.textContent).not.toContain('no-7654');
   });
 
   it('are shown together with people added by hand, who are marked as cash', async () => {
@@ -430,6 +438,13 @@ describe('hub users with charge approval', () => {
 });
 
 describe('the Excel report', () => {
+  const readBlob = (blob: Blob) =>
+    new Promise<string>((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.readAsText(blob);
+    });
+
   /** Catches the file instead of downloading it. The zip isn't compressed, so its text is readable. */
   function catchFile() {
     const files: { name: string; blob: Blob }[] = [];
@@ -469,8 +484,14 @@ describe('the Excel report', () => {
     await user.click(await screen.findByRole('button', { name: 'Download Excel file' }));
     expect(await screen.findByText(/Your file is ready: 2 customers, ₪34.00/)).toBeVisible();
     expect(files).toHaveLength(1);
-    expect(files[0]!.name).toMatch(/^zikim-pub-\d{4}-\d\d-01-\d{4}-\d\d-\d\d\.xlsx$/);
-    expect(files[0]!.blob.size).toBeGreaterThan(1000);
+    expect(files[0]!.name).toMatch(/^zikim-pub-\d{4}-\d\d-\d\d-\d{4}-\d\d-\d\d\.xlsx$/);
+    const text = await readBlob(files[0]!.blob);
+    for (const heading of ['Customer code', 'Charge approval today', 'Recorded by']) {
+      expect(text).toContain(heading);
+    }
+    expect(text).toContain('Tester One');
+    // Without the hub's list, the report must not claim that nobody can be charged.
+    expect(text).toContain('Not known');
   });
 
   it('explains wrong dates and an empty range, and makes no file', async () => {
@@ -478,6 +499,7 @@ describe('the Excel report', () => {
     const files = catchFile();
     await renderApp();
     await user.click(tab(/Report/));
+    await user.click(await screen.findByRole('button', { name: 'Other dates' }));
     const from = await screen.findByLabelText('From');
     fireEvent.change(from, { target: { value: '2999-01-01' } });
     await user.click(button('Download Excel file'));
@@ -493,4 +515,113 @@ it('offers to try again when loading fails', async () => {
   const data = createLocalDataBackend(PERSON.id);
   await renderApp({ data: { ...data, list: () => Promise.reject(new Error('offline')) } });
   expect(await screen.findByRole('button', { name: 'Try again' })).toBeVisible();
+});
+
+describe('after a sale', () => {
+  it('can be cancelled from the message, and stays in the history', async () => {
+    const user = userEvent.setup();
+    const { data } = await stockedPub();
+    let offline = false;
+    await renderApp({
+      data: {
+        ...data,
+        update: (...args) =>
+          offline ? Promise.reject(new Error('offline')) : data.update(...args),
+      },
+    });
+    await choose(user, 'Customer', 'Lemon');
+    await user.click(button('Add Juice'));
+    await user.click(button('Save the purchase'));
+    offline = true;
+    await user.click(await screen.findByRole('button', { name: 'Cancel the purchase of Lemon' }));
+    expect(await screen.findByText(/still recorded/)).toBeVisible();
+    offline = false;
+    await user.click(button('Cancel the purchase of Lemon'));
+    expect(await screen.findByText('Cancelled for \u2068Lemon\u2069: ₪8.50')).toBeVisible();
+    expect(screen.queryByRole('button', { name: /Cancel the purchase/ })).toBeNull();
+    const saved = await data.list(SLUG, PURCHASES, {});
+    expect(saved.map((r) => r.data.voided)).toEqual([true]);
+  });
+
+  it('keeps a sale in progress while looking at my own purchases', async () => {
+    const user = userEvent.setup();
+    const { data } = await stockedPub();
+    await renderApp({ data });
+    await choose(user, 'Customer', 'Lemon');
+    await user.click(button('Add Juice'));
+    await user.click(screen.getByRole('radio', { name: 'My purchases' }));
+    expect(screen.queryByRole('button', { name: 'Save the purchase' })).toBeNull();
+    await user.click(screen.getByRole('radio', { name: 'Run the pub' }));
+    expect(button('Save the purchase')).toBeEnabled();
+  });
+});
+
+it('skips badly formed records instead of crashing', async () => {
+  const user = userEvent.setup();
+  const { data, lemon } = await stockedPub();
+  const bad = (name: string, value: Record<string, unknown>) =>
+    data.add(SLUG, name, value, 'members');
+  await bad(PRODUCTS, { ...JUICE, name: 'Bad picture', emoji: { a: 1 } });
+  await bad(PRODUCTS, { ...JUICE, name: 'Bad stock', active: 'yes' });
+  await bad(CUSTOMERS, { name: { a: 1 }, child: false });
+  const line = { productId: 'p', name: 'Juice', priceAgorot: 100, qty: 1 };
+  const sale = { customerId: lemon.id, customerName: 'Lemon', lines: [line], voided: false };
+  await bad(PURCHASES, { ...sale, customerName: 5 });
+  await bad(PURCHASES, { ...sale, customerId: 'x', customerName: { a: 1 } });
+  await bad(PURCHASES, { ...sale, lines: [null] });
+  await bad(PURCHASES, { ...sale, voided: 'no' });
+  await renderApp({ data });
+  expect(await screen.findByRole('button', { name: 'Add Juice' })).toBeVisible();
+  expect(screen.queryByText(/^Bad/)).toBeNull();
+  await openCustomer(user, 'Lemon');
+  expect(await screen.findByText('No purchases yet.')).toBeVisible();
+  await user.click(tab(/Report/));
+  await user.click(await screen.findByRole('button', { name: 'Download Excel file' }));
+  expect(await screen.findByText(/No purchases on these dates/)).toBeVisible();
+});
+
+it('gives two people with the same name a code, but nobody else', async () => {
+  const user = userEvent.setup();
+  const { data } = await stockedPub();
+  const people = ['aaaaaa-111111', 'aaaaaa-222222'].map((id) => ({
+    id,
+    displayName: 'Papaya',
+    avatarEmoji: null,
+    chargeNumber: 'no-7654',
+  }));
+  await renderApp({
+    user: { ...PUB_ADMIN, seesChargeNumbers: true },
+    data: { ...data, chargeablePeople: async () => people },
+  });
+  await user.click(tab(/Customers/));
+  expect(await screen.findByRole('button', { name: 'Open Papaya (code 111111)' })).toBeVisible();
+  expect(button('Open Papaya (code 222222)')).toBeVisible();
+  expect(button('Open Lemon')).toBeVisible();
+});
+
+it("shows a customer's total for the chosen dates", async () => {
+  const user = userEvent.setup();
+  const { data, lemon } = await stockedPub();
+  const old = new Date();
+  old.setDate(old.getDate() - 60);
+  const line = { productId: 'p', name: 'Juice', priceAgorot: 100, qty: 1 };
+  await data.add(
+    SLUG,
+    PURCHASES,
+    { customerId: lemon.id, lines: [line], voided: false },
+    'private',
+  );
+  await renderApp({
+    data: {
+      ...data,
+      list: async (app, name, o) =>
+        (await data.list(app, name, o)).map((r) =>
+          name === PURCHASES ? { ...r, createdAt: old.toISOString() } : r,
+        ),
+    },
+  });
+  await openCustomer(user, 'Lemon');
+  expect(await screen.findByText('No purchases on these dates.')).toBeVisible();
+  await user.click(button('3 months'));
+  expect(screen.getByText('1 × ₪1.00')).toBeVisible();
 });

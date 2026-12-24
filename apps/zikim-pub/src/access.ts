@@ -1,13 +1,22 @@
 import { useContext } from 'react';
 import { UserContext, useApp } from '@zikim/sdk';
+import manifest from '../manifest.json';
 
 /**
- * TEMPORARY, for testing: anyone signed in gets the seller's side while the app is dev-only. It stops
- * by itself once the manifest includes "prod". Set to false to require a pub admin in dev too.
- * It changes only what is shown: without being an admin, you still see only the private records
- * (customers, purchases, families) that you added yourself.
+ * TEMPORARY, for testing before the pub has admins. Set it to false once a hub admin has chosen them.
+ *
+ * While it is true and the app is dev-only:
+ * - anyone signed in gets the seller's side (without being an admin, they still see only the private
+ *   records they added themselves);
+ * - records are kept in ordinary collections, which anyone signed in can write to.
+ *
+ * Otherwise only pub admins get the seller's side, and products, customers, families and purchases move
+ * to admin-only collections (ADR 0019), which start out empty.
  */
 const OPEN_FOR_TESTING = true;
+
+/** Never open once the manifest includes "prod", whatever the switch says. */
+export const openForTesting = OPEN_FOR_TESTING && !manifest.environments.includes('prod');
 
 /**
  * True only for people chosen as admins of the pub. `useCurrentUser().isAppAdmin` is also true for
@@ -18,7 +27,7 @@ const OPEN_FOR_TESTING = true;
  */
 export function useIsPubAdmin(): boolean {
   const user = useContext(UserContext);
-  const { manifest } = useApp();
-  if (OPEN_FOR_TESTING && user && !manifest.environments.includes('prod')) return true;
-  return user?.appAdminOf.includes(manifest.slug) ?? false;
+  const app = useApp().manifest;
+  if (openForTesting && user && !app.environments.includes('prod')) return true;
+  return user?.appAdminOf.includes(app.slug) ?? false;
 }

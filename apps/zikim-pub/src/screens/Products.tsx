@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useAppT, useCollection, useSettings } from '@zikim/sdk';
 import {
-  Badge,
   Button,
   Card,
   Group,
@@ -53,18 +52,17 @@ export function Products({ products }: { products: ProductList }) {
   const [editing, setEditing] = useState<Editing | null>(null);
   const collection = useCollection<Product>(PRODUCTS);
   const { busy, failed, run } = useSaving();
+  /** The last product whose stock was switched, to say next to it if that failed. */
+  const [switched, setSwitched] = useState<string | null>(null);
   const add = () => setEditing({ id: null, data: EMPTY });
 
   async function setActive(id: string, data: Product, active: boolean) {
+    setSwitched(id);
     if (await run(() => collection.update(id, { ...data, active }))) products.reload();
   }
 
-  // In stock first, then by name.
-  const sorted = [...products.list].sort(
-    (a, b) =>
-      Number(b.data.active) - Number(a.data.active) ||
-      a.data.name.localeCompare(b.data.name, locale),
-  );
+  // By name only: a product shouldn't jump away when its stock is switched.
+  const sorted = [...products.list].sort((a, b) => a.data.name.localeCompare(b.data.name, locale));
 
   return (
     <>
@@ -83,7 +81,6 @@ export function Products({ products }: { products: ProductList }) {
         <Section title={t('products.title')} icon="🏷️">
           <Button onClick={add}>{t('products.add')}</Button>
           {products.full && <ListIsFull />}
-          {failed && <SaveFailed />}
           <Stack gap="sm" component="ul" m={0} p={0} style={{ listStyle: 'none' }}>
             {sorted.map(({ id, data }) => (
               <Card key={id} component="li" shadow="none" bg="sand.0" padding="md">
@@ -97,21 +94,22 @@ export function Products({ products }: { products: ProductList }) {
                       <Group gap="xs">
                         <Text c="dimmed">{money(data.priceAgorot)}</Text>
                         {data.adultsOnly && <AdultsBadge />}
-                        {!data.active && <Badge variant="outline">{t('products.hidden')}</Badge>}
                       </Group>
                     </Stack>
                   </Group>
-                  <Group gap="sm">
-                    <Button
-                      variant={data.active ? 'default' : 'light'}
+                  <Group gap="lg">
+                    <Switch
+                      label={t('products.active')}
+                      aria-label={t('products.activeOf', { name: data.name })}
+                      checked={data.active}
                       disabled={busy || products.status === 'loading'}
-                      aria-label={t(data.active ? 'products.takeOffOf' : 'products.putBackOf', {
-                        name: data.name,
-                      })}
-                      onClick={() => void setActive(id, data, !data.active)}
-                    >
-                      {t(data.active ? 'products.takeOff' : 'products.putBack')}
-                    </Button>
+                      styles={{
+                        body: { alignItems: 'center' },
+                        // A label as tall as a button, so it is easy to press.
+                        label: { minHeight: '3rem', display: 'flex', alignItems: 'center' },
+                      }}
+                      onChange={(e) => void setActive(id, data, e.currentTarget.checked)}
+                    />
                     <Button
                       variant="default"
                       aria-label={t('products.editOf', { name: data.name })}
@@ -121,6 +119,7 @@ export function Products({ products }: { products: ProductList }) {
                     </Button>
                   </Group>
                 </Group>
+                {failed && switched === id && <SaveFailed />}
               </Card>
             ))}
           </Stack>

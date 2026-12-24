@@ -33,7 +33,12 @@
     "noCustomers": "No customers yet",
     "noCustomersHint": "Add a customer to record a purchase.",
     "toCustomers": "Go to customers",
-    "noApproval": "No charge approval. They can pay in cash."
+    "noApproval": "No charge approval. They can pay in cash.",
+    "undo": "Cancel it",
+    "undoOf": "Cancel the purchase of {{name}}",
+    "undone": "Cancelled for {{name}}: {{total}}",
+    "undoFailed": "Cancelling didn't work, so the purchase is still recorded. You can try again.",
+    "next": "Next sale"
   },
   "products": {
     "title": "The pub's products",
@@ -53,12 +58,8 @@
     "adultsBadge": "18+",
     "active": "In stock",
     "activeHint": "When off, it doesn't appear on the sale screen.",
-    "hidden": "Out of stock",
     "save": "Save product",
-    "takeOff": "Mark out of stock",
-    "takeOffOf": "Mark out of stock: {{name}}",
-    "putBack": "Put back in stock",
-    "putBackOf": "Put back in stock: {{name}}"
+    "activeOf": "In stock: {{name}}"
   },
   "pictures": {
     "beer": "Beer",
@@ -94,12 +95,14 @@
     "save": "Save customer",
     "about": "People with charge approval in the hub appear here on their own. You can add children and others.",
     "hubClosed": "You can't see the residents' list yet",
-    "hubClosedHint": "To see people with charge approval, ask a hub admin to let you see charge numbers."
+    "hubClosedHint": "To see people with charge approval, ask a hub admin to let you see charge numbers.",
+    "code": "Code {{code}}",
+    "withCode": "{{name}} (code {{code}})"
   },
   "history": {
     "title": "Purchase history",
     "empty": "No purchases yet.",
-    "total": "Total purchases",
+    "total": "Total on these dates",
     "when": "{{date}} at {{time}}",
     "line": "{{qty}} × {{price}}",
     "soldBy": "Recorded by {{name}}",
@@ -112,7 +115,7 @@
   },
   "family": {
     "title": "Family",
-    "hint": "Each person keeps their own purchases.",
+    "hint": "Each person keeps their own purchases. Linked people who use the app also see the rest of the family's purchases.",
     "empty": "No family members linked yet.",
     "total": "Family total",
     "choose": "Who to link?",
@@ -147,7 +150,13 @@
       "tooLong": "Choose up to one year."
     },
     "done_one": "Your file is ready: 1 customer, {{total}}, {{from}} to {{to}}.",
-    "done_other": "Your file is ready: {{count}} customers, {{total}}, {{from}} to {{to}}."
+    "done_other": "Your file is ready: {{count}} customers, {{total}}, {{from}} to {{to}}.",
+    "code": "Customer code",
+    "chargeable": "Charge approval today",
+    "chargeYes": "Yes",
+    "chargeNo": "No",
+    "chargeUnknown": "Not known",
+    "soldBy": "Recorded by"
   },
   "signIn": {
     "title": "Sign in to see your purchases",
@@ -161,14 +170,30 @@
   "mine": {
     "title": "My purchases",
     "about": "This list is private: only you, the pub team and hub admins can see it.",
-    "lastMonth": "Show the last month",
     "refresh": "Refresh",
     "empty": "No purchases here yet",
-    "emptyHint": "Earlier purchases appear after the pub team opens the app.",
+    "emptyHint": "After you buy something at the pub, it will appear here.",
     "noApproval": "Purchases appear here only for people with charge approval. You can ask a hub admin for it.",
     "noneInRange": "No purchases on these dates.",
     "older": "This list starts on {{date}}. Ask the pub team about earlier purchases.",
     "total_one": "1 purchase",
-    "total_other": "{{count}} purchases"
+    "total_other": "{{count}} purchases",
+    "aboutLinked": "Your linked family, the pub team and hub admins can also see this list.",
+    "noFamily": "Want to see your family's purchases here too? Ask the pub team to link you.",
+    "familyAbout": "Everyone who is linked sees the whole family's purchases. To change the link, ask the pub team.",
+    "backToFamily": "Back to family",
+    "show": "Show purchases",
+    "showOf": "Show purchases of {{name}}",
+    "notReady": "Your list isn't ready yet",
+    "notReadyHint": "If you have bought something at the pub, it will appear here after the pub team opens the app.",
+    "updated": "Last updated: {{when}}"
+  },
+  "dates": {
+    "label": "Which dates to show?",
+    "lastMonth": "Past month",
+    "thisMonth": "This month",
+    "threeMonths": "3 months",
+    "custom": "Other dates",
+    "shown": "{{from}} to {{to}}"
   }
 }

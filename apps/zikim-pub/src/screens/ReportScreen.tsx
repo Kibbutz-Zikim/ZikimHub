@@ -7,11 +7,12 @@ import {
   useFormat,
   useSettings,
 } from '@zikim/sdk';
-import { Alert, Button, Section, SimpleGrid, Stack, Text, TextInput } from '@zikim/ui';
+import { Alert, Button, Section, Stack, Text } from '@zikim/ui';
 import type { CustomerSource } from '../customerSource';
 import { PURCHASES, type Purchase } from '../data';
+import { DateFilter, useDates } from '../dates';
 import { useMoney } from '../parts';
-import { buildReport, dayOf, loadPurchases, rangeProblem, startOf, type Report } from '../report';
+import { buildReport, loadPurchases, startOf, type Report } from '../report';
 import { XLSX_TYPE, createXlsx, type Cell, type Sheet } from '../shared-candidate/xlsx';
 
 type Result =
@@ -27,12 +28,11 @@ export function ReportScreen({ customers: source }: { customers: CustomerSource 
   const money = useMoney();
   const me = useCurrentUser();
   const purchases = useCollection<Purchase>(PURCHASES);
-  const [to, setTo] = useState(() => dayOf(new Date()));
-  const [from, setFrom] = useState(() => `${dayOf(new Date()).slice(0, 8)}01`);
+  const dates = useDates({ maxYear: true });
+  const { problem } = dates;
+  const { from, to } = dates.range;
   const [busy, setBusy] = useState(false);
-  const [checked, setChecked] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
-  const problem = rangeProblem(from, to);
 
   function sheets(report: Report): Sheet[] {
     const heading: Cell[][] = [
@@ -49,22 +49,35 @@ export function ReportScreen({ customers: source }: { customers: CustomerSource 
     ];
     const header = (...keys: string[]): Cell[] =>
       keys.map((key) => ({ value: t(`report.${key}`), style: 'bold' }));
+    // Without the hub's list, nobody's approval is known.
+    const chargeable = (yes: boolean) =>
+      t(
+        source.hubListClosed
+          ? 'report.chargeUnknown'
+          : yes
+            ? 'report.chargeYes'
+            : 'report.chargeNo',
+      );
     const rightToLeft = directionOf(locale) === 'rtl';
     return [
       {
         name: t('report.summarySheet'),
         rightToLeft,
-        widths: [32, 16, 16],
+        widths: [32, 14, 22, 16, 16],
         rows: [
           ...heading,
-          header('name', 'count', 'amount'),
+          header('name', 'code', 'chargeable', 'count', 'amount'),
           ...report.customers.map((c): Cell[] => [
             { value: c.name },
+            { value: c.code },
+            { value: chargeable(c.canBeCharged) },
             { value: c.count },
             { value: c.totalAgorot / 100, style: 'money' },
           ]),
           [
             { value: t('report.grandTotal'), style: 'bold' },
+            null,
+            null,
             { value: report.purchases.length, style: 'bold' },
             { value: report.totalAgorot / 100, style: 'moneyBold' },
           ],
@@ -73,18 +86,21 @@ export function ReportScreen({ customers: source }: { customers: CustomerSource 
       {
         name: t('report.detailsSheet'),
         rightToLeft,
-        widths: [20, 32, 60, 16],
+        widths: [20, 32, 14, 60, 16, 28],
         rows: [
           ...heading,
-          header('date', 'name', 'items', 'amount'),
+          header('date', 'name', 'code', 'items', 'amount', 'soldBy'),
           ...report.purchases.map((p): Cell[] => [
             { value: p.at, style: 'dateTime' },
             { value: p.name },
+            { value: p.code },
             { value: p.items.map((line) => `${line.name} × ${line.qty}`).join(', ') },
             { value: p.totalAgorot / 100, style: 'money' },
+            { value: p.soldBy ?? t('history.formerMember') },
           ]),
           [
             { value: t('report.grandTotal'), style: 'bold' },
+            null,
             null,
             null,
             { value: report.totalAgorot / 100, style: 'moneyBold' },
@@ -96,7 +112,6 @@ export function ReportScreen({ customers: source }: { customers: CustomerSource 
 
   async function download(event: FormEvent) {
     event.preventDefault();
-    setChecked(true);
     setResult(null);
     if (problem) return;
     setBusy(true);
@@ -121,11 +136,6 @@ export function ReportScreen({ customers: source }: { customers: CustomerSource 
     }
   }
 
-  const change = (set: (day: string) => void) => (day: string) => {
-    set(day);
-    setResult(null);
-  };
-
   return (
     <Section title={t('report.title')} description={t('report.about')} icon="📊">
       {!me?.isAppAdmin && (
@@ -135,25 +145,7 @@ export function ReportScreen({ customers: source }: { customers: CustomerSource 
       )}
       <form onSubmit={(e) => void download(e)} noValidate>
         <Stack gap="lg">
-          <SimpleGrid cols={{ base: 1, xs: 2 }} spacing="md">
-            <TextInput
-              type="date"
-              label={t('report.from')}
-              value={from}
-              onChange={(e) => change(setFrom)(e.currentTarget.value)}
-            />
-            <TextInput
-              type="date"
-              label={t('report.to')}
-              value={to}
-              onChange={(e) => change(setTo)(e.currentTarget.value)}
-            />
-          </SimpleGrid>
-          {checked && problem && (
-            <Alert color="red" variant="light" role="alert">
-              <Text>{t(`report.problem.${problem}`)}</Text>
-            </Alert>
-          )}
+          <DateFilter dates={dates} onChange={() => setResult(null)} />
           <Button type="submit" loading={busy} disabled={source.status === 'loading'}>
             {t('report.download')}
           </Button>

@@ -101,11 +101,19 @@ it('adds up each customer, skips cancelled ones and keeps names of people who le
     'Unknown',
   );
   expect(report.customers).toEqual([
-    { customerId: 'a', name: 'Anise', count: 2, totalAgorot: 2000 },
-    { customerId: 'gone', name: 'Left', count: 1, totalAgorot: 1000 },
+    { customerId: 'a', name: 'Anise', code: 'A', canBeCharged: true, count: 2, totalAgorot: 2000 },
+    {
+      customerId: 'gone',
+      name: 'Left',
+      code: 'GONE',
+      canBeCharged: false,
+      count: 1,
+      totalAgorot: 1000,
+    },
   ]);
   expect(report.totalAgorot).toBe(3000);
   expect(report.purchases).toHaveLength(3);
+  expect(report.purchases[0]).toMatchObject({ code: 'A', soldBy: 'Tester' });
 });
 
 it('writes text as text, escaped, and dates as Excel days', () => {

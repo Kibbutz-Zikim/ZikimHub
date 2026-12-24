@@ -33,7 +33,12 @@
     "noCustomers": "Todavía no hay clientes",
     "noCustomersHint": "Añade un cliente para anotar una compra.",
     "toCustomers": "Ir a clientes",
-    "noApproval": "No tiene autorización de cobro. Puede pagar en efectivo."
+    "noApproval": "No tiene autorización de cobro. Puede pagar en efectivo.",
+    "undo": "Cancelar",
+    "undoOf": "Cancelar la compra de {{name}}",
+    "undone": "Compra de {{name}} cancelada: {{total}}",
+    "undoFailed": "No se pudo cancelar y la compra sigue anotada. Puedes intentarlo de nuevo.",
+    "next": "Siguiente venta"
   },
   "products": {
     "title": "Los productos del pub",
@@ -53,12 +58,8 @@
     "adultsBadge": "18+",
     "active": "Disponible",
     "activeHint": "Si está apagado, no aparece al vender.",
-    "hidden": "Agotado",
     "save": "Guardar producto",
-    "takeOff": "Marcar agotado",
-    "takeOffOf": "Marcar agotado: {{name}}",
-    "putBack": "Volver a ofrecer",
-    "putBackOf": "Volver a ofrecer: {{name}}"
+    "activeOf": "Disponible: {{name}}"
   },
   "pictures": {
     "beer": "Cerveza",
@@ -94,12 +95,14 @@
     "save": "Guardar cliente",
     "about": "Quien tiene autorización de cobro en el hub aparece aquí solo. Puedes añadir menores y otras personas.",
     "hubClosed": "Aún no puedes ver la lista de residentes",
-    "hubClosedHint": "Para ver a quienes tienen autorización de cobro, pide a un administrador del hub acceso a los números de cobro."
+    "hubClosedHint": "Para ver a quienes tienen autorización de cobro, pide a un administrador del hub acceso a los números de cobro.",
+    "code": "Código {{code}}",
+    "withCode": "{{name}} (código {{code}})"
   },
   "history": {
     "title": "Historial de compras",
     "empty": "Todavía no hay compras.",
-    "total": "Total de compras",
+    "total": "Total en estas fechas",
     "when": "{{date}} a las {{time}}",
     "line": "{{qty}} × {{price}}",
     "soldBy": "Anotado por {{name}}",
@@ -112,7 +115,7 @@
   },
   "family": {
     "title": "Familia",
-    "hint": "Cada persona conserva sus propias compras.",
+    "hint": "Cada persona conserva sus propias compras. Quienes están vinculados y usan la aplicación también ven las compras del resto de la familia.",
     "empty": "Todavía no hay familiares vinculados.",
     "total": "Total de la familia",
     "choose": "¿A quién vincular?",
@@ -147,7 +150,13 @@
       "tooLong": "Elige como máximo un año."
     },
     "done_one": "El archivo está listo: 1 cliente, {{total}}, del {{from}} al {{to}}.",
-    "done_other": "El archivo está listo: {{count}} clientes, {{total}}, del {{from}} al {{to}}."
+    "done_other": "El archivo está listo: {{count}} clientes, {{total}}, del {{from}} al {{to}}.",
+    "code": "Código de cliente",
+    "chargeable": "Autorización de cobro hoy",
+    "chargeYes": "Sí",
+    "chargeNo": "No",
+    "chargeUnknown": "No se sabe",
+    "soldBy": "Anotado por"
   },
   "signIn": {
     "title": "Inicia sesión para ver tus compras",
@@ -161,14 +170,30 @@
   "mine": {
     "title": "Mis compras",
     "about": "Esta lista es privada: solo la ven tú, el equipo del pub y los administradores del hub.",
-    "lastMonth": "Ver el último mes",
     "refresh": "Actualizar",
     "empty": "Todavía no hay compras aquí",
-    "emptyHint": "Las compras anteriores aparecerán cuando el equipo del pub abra la app.",
+    "emptyHint": "Cuando compres algo en el pub, aparecerá aquí.",
     "noApproval": "Las compras solo aparecen si tienes autorización de cobro. Puedes pedirla a un administrador del hub.",
     "noneInRange": "No hay compras en esas fechas.",
     "older": "Esta lista empieza el {{date}}. Pregunta al equipo del pub por compras anteriores.",
     "total_one": "1 compra",
-    "total_other": "{{count}} compras"
+    "total_other": "{{count}} compras",
+    "aboutLinked": "También ven esta lista tu familia vinculada, el equipo del pub y los administradores del hub.",
+    "noFamily": "¿Quieres ver aquí también las compras de tu familia? Pide al equipo del pub que os vincule.",
+    "familyAbout": "Todas las personas vinculadas ven las compras de toda la familia. Para cambiar el vínculo, habla con el equipo del pub.",
+    "backToFamily": "Volver a la familia",
+    "show": "Ver compras",
+    "showOf": "Ver las compras de {{name}}",
+    "notReady": "Tu lista aún no está lista",
+    "notReadyHint": "Si ya compraste algo en el pub, aparecerá aquí cuando el equipo del pub abra la aplicación.",
+    "updated": "Última actualización: {{when}}"
+  },
+  "dates": {
+    "label": "¿Qué fechas mostrar?",
+    "lastMonth": "Último mes",
+    "thisMonth": "Este mes",
+    "threeMonths": "3 meses",
+    "custom": "Otras fechas",
+    "shown": "{{from}} a {{to}}"
   }
 }

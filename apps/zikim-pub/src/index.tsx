@@ -33,10 +33,16 @@ export default function App() {
       )}
       {!me ? (
         <StateMessage icon="🍻" title={t('signIn.title')} message={t('signIn.message')} />
-      ) : isPubAdmin && side === 'seller' ? (
-        <SellerSide />
       ) : (
-        <MyPurchases key={me.id} me={me} />
+        <>
+          {/* Only hidden, not removed, so a sale in progress is still there on the way back. */}
+          {isPubAdmin && (
+            <div hidden={side !== 'seller'}>
+              <SellerSide />
+            </div>
+          )}
+          {!(isPubAdmin && side === 'seller') && <MyPurchases key={me.id} me={me} />}
+        </>
       )}
     </Page>
   );

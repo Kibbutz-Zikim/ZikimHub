@@ -9,7 +9,19 @@ export type Customer = {
   emoji: string | null;
   /** Has charge approval in the hub. False for people added by hand. */
   canBeCharged: boolean;
+  /** Set only when someone else has the same name, to tell them apart. */
+  code?: string;
 };
+
+/** A short code for a person, the same everywhere in the app and in the report. Not a charge number. */
+export const customerCode = (id: string) => id.replaceAll('-', '').slice(-6).toUpperCase();
+
+/** Gives a code to people who share a name. */
+export function tellApart(customers: readonly Customer[]): Customer[] {
+  const count = new Map<string, number>();
+  for (const { name } of customers) count.set(name, (count.get(name) ?? 0) + 1);
+  return customers.map((c) => (count.get(c.name)! > 1 ? { ...c, code: customerCode(c.id) } : c));
+}
 
 /** The part of a record the rules need. */
 type Row<T> = { id: string; data: T };

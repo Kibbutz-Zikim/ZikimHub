@@ -3,7 +3,7 @@ import { useAppT, useRecords } from '@zikim/sdk';
 import { Tabs } from '@zikim/ui';
 import { useCustomers } from '../customerSource';
 import { MAX_RECORDS, PRODUCTS, validProducts, type Product } from '../data';
-import { useSyncAllOnOpen } from '../statements';
+import { useStatementSync } from '../statements';
 import { Customers } from './Customers';
 import { Products } from './Products';
 import { ReportScreen } from './ReportScreen';
@@ -18,7 +18,8 @@ export function SellerSide() {
   const { t } = useAppT();
   const [tab, setTab] = useState<Tab>('sell');
   const customers = useCustomers();
-  useSyncAllOnOpen();
+  const everyoneKnown = customers.status === 'ready' && !customers.hubListClosed;
+  const sync = useStatementSync(everyoneKnown ? customers.customers : null);
   const loaded = useRecords<Product>(PRODUCTS, { limit: MAX_RECORDS });
   const products = {
     status: loaded.status,
@@ -40,13 +41,14 @@ export function SellerSide() {
         <Sell
           customers={customers}
           products={products}
+          sync={sync}
           onAddCustomer={() => setTab('customers')}
           onAddProduct={() => setTab('products')}
         />
       </Tabs.Panel>
       {/* Not kept in the background: a customer's history is loaded fresh each time. */}
       <Tabs.Panel value="customers">
-        {tab === 'customers' && <Customers source={customers} />}
+        {tab === 'customers' && <Customers source={customers} sync={sync} />}
       </Tabs.Panel>
       <Tabs.Panel value="products">
         <Products products={products} />

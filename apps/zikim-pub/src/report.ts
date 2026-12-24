@@ -1,7 +1,7 @@
 /** The purchases report: which purchases are in it, and what each customer owes in total. */
 import type { AppRecord, Collection } from '@zikim/sdk';
 import { MAX_RECORDS, validPurchases, type Purchase } from './data';
-import { totalOf, type Customer } from './logic';
+import { customerCode, totalOf, type Customer } from './logic';
 
 /** The longest report. Busy pubs are loaded one day at a time, so this also limits requests. */
 export const MAX_DAYS = 366;
@@ -97,10 +97,27 @@ export async function loadPurchases(
   return { records, complete };
 }
 
-export type ReportRow = { customerId: string; name: string; count: number; totalAgorot: number };
+export type ReportRow = {
+  customerId: string;
+  name: string;
+  /** Tells apart two people with the same name. */
+  code: string;
+  /** Has charge approval now. */
+  canBeCharged: boolean;
+  count: number;
+  totalAgorot: number;
+};
 export type Report = {
   customers: ReportRow[];
-  purchases: { at: Date; name: string; items: Purchase['lines']; totalAgorot: number }[];
+  purchases: {
+    at: Date;
+    name: string;
+    code: string;
+    items: Purchase['lines'];
+    totalAgorot: number;
+    /** Who recorded it, or null if they left. */
+    soldBy: string | null;
+  }[];
   totalAgorot: number;
 };
 
@@ -111,17 +128,27 @@ export function buildReport(
   locale: string,
   unknownName: string,
 ): Report {
-  const names = new Map(customers.map((c) => [c.id, c.name]));
+  const known = new Map(customers.map((c) => [c.id, c]));
   const rows = new Map<string, ReportRow>();
   const purchases: Report['purchases'] = [];
-  for (const { data, createdAt } of records) {
+  for (const { data, createdAt, ownerName } of records) {
     if (data.voided) continue;
-    const name = names.get(data.customerId) ?? (data.customerName || unknownName);
+    const name = known.get(data.customerId)?.name ?? (data.customerName || unknownName);
     const totalAgorot = totalOf(data.lines);
-    purchases.push({ at: new Date(createdAt), name, items: data.lines, totalAgorot });
+    const code = customerCode(data.customerId);
+    purchases.push({
+      at: new Date(createdAt),
+      name,
+      code,
+      items: data.lines,
+      totalAgorot,
+      soldBy: ownerName,
+    });
     const row = rows.get(data.customerId) ?? {
       customerId: data.customerId,
       name,
+      code,
+      canBeCharged: known.get(data.customerId)?.canBeCharged === true,
       count: 0,
       totalAgorot: 0,
     };
@@ -130,7 +157,9 @@ export function buildReport(
     rows.set(data.customerId, row);
   }
   return {
-    customers: [...rows.values()].sort((a, b) => a.name.localeCompare(b.name, locale)),
+    customers: [...rows.values()].sort(
+      (a, b) => a.name.localeCompare(b.name, locale) || a.code.localeCompare(b.code),
+    ),
     purchases,
     totalAgorot: purchases.reduce((sum, p) => sum + p.totalAgorot, 0),
   };

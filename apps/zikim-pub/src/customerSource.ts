@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useChargeablePeople, useCollection, useRecords } from '@zikim/sdk';
 import { CUSTOMERS, MAX_RECORDS, validCustomers, type CustomerData } from './data';
-import type { Customer } from './logic';
+import { tellApart, type Customer } from './logic';
 
 /**
  * Where customers come from: hub users with charge approval, plus people the pub's admin added by
@@ -14,23 +14,24 @@ export function useCustomers() {
   const added = useRecords<CustomerData>(CUSTOMERS, { limit: MAX_RECORDS });
 
   const customers = useMemo<Customer[]>(
-    () => [
-      ...hub.people.map((person) => ({
-        id: person.id,
-        name: person.displayName,
-        // The hub's list doesn't say how old anyone is, so checking age stays with the seller.
-        child: false,
-        emoji: person.avatarEmoji,
-        canBeCharged: true,
-      })),
-      ...validCustomers(added.records).map(({ id, data }) => ({
-        id,
-        name: data.name,
-        child: data.child === true,
-        emoji: null,
-        canBeCharged: false,
-      })),
-    ],
+    () =>
+      tellApart([
+        ...hub.people.map((person) => ({
+          id: person.id,
+          name: person.displayName,
+          // The hub's list doesn't say how old anyone is, so checking age stays with the seller.
+          child: false,
+          emoji: person.avatarEmoji,
+          canBeCharged: true,
+        })),
+        ...validCustomers(added.records).map(({ id, data }) => ({
+          id,
+          name: data.name,
+          child: data.child === true,
+          emoji: null,
+          canBeCharged: false,
+        })),
+      ]),
     [hub.people, added.records],
   );
 

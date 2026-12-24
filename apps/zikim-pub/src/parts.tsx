@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useAppT, useFormat } from '@zikim/sdk';
 import { Alert, Badge, Skeleton, Stack, StateMessage, Text } from '@zikim/ui';
+import type { Customer } from './logic';
 
 export function useMoney() {
   const format = useFormat();
@@ -30,6 +31,13 @@ export function useSaving() {
 
 /** Keeps a name in its own direction inside a sentence, e.g. a Latin name in a Hebrew one. */
 export const isolate = (name: string) => `\u2068${name}\u2069`;
+
+/** A customer's name for a list to choose from, with their code if someone else has the same name. */
+export function useCustomerLabel() {
+  const { t } = useAppT();
+  return ({ name, code }: Pick<Customer, 'name' | 'code'>) =>
+    code ? t('customers.withCode', { name, code }) : name;
+}
 
 /** Always reads "18+", also in Hebrew. */
 export function AdultsBadge() {

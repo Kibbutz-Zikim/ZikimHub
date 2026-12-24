@@ -1,5 +1,12 @@
 import { useMemo, useState } from 'react';
-import { useAppT, useCollection, useRecords, useSettings, type AppRecord } from '@zikim/sdk';
+import {
+  useAppT,
+  useCollection,
+  useFormat,
+  useRecords,
+  useSettings,
+  type AppRecord,
+} from '@zikim/sdk';
 import { Avatar, Badge, Button, Card, Group, Section, Select, Stack, Text, Title } from '@zikim/ui';
 import {
   FAMILIES,
@@ -19,17 +26,20 @@ import {
   type Customer,
   type FamilyChange,
 } from '../logic';
+import { DateFilter, useDates, type Dates } from '../dates';
 import {
   isolate,
   ListIsFull,
   LoadFailed,
   LoadingRows,
   SaveFailed,
+  useCustomerLabel,
   useMoney,
   useSaving,
 } from '../parts';
 import { PurchaseCard, useWhen } from '../PurchaseCard';
-import { useStatementSync } from '../statements';
+import { startOf } from '../report';
+import type { StatementSync } from '../statements';
 import { usePurchases } from '../usePurchases';
 import { CustomerName } from './Customers';
 
@@ -40,12 +50,14 @@ const FLUSH = 'calc(var(--mantine-spacing-md) * -1)';
 export function CustomerCard({
   customer,
   customers,
+  sync,
   onBack,
   onEdit,
   onOpen,
 }: {
   customer: Customer;
   customers: Customer[];
+  sync: StatementSync;
   onBack: () => void;
   /** Missing for hub users: their details are managed in the hub. */
   onEdit?: () => void;
@@ -56,6 +68,7 @@ export function CustomerCard({
   const families = useMemo(() => validFamilies(loaded.records), [loaded.records]);
   const familyIds = familyOf(families, customer.id)?.data.customerIds ?? [];
   const relatives = customers.filter((c) => c.id !== customer.id && familyIds.includes(c.id));
+  const dates = useDates();
   const purchases = usePurchases([customer.id, ...relatives.map((c) => c.id)]);
 
   return (
@@ -76,6 +89,7 @@ export function CustomerCard({
           <Title order={2}>
             <bdi>{customer.name}</bdi>
           </Title>
+          {customer.code && <Text c="dimmed">{t('customers.code', { code: customer.code })}</Text>}
           {customer.child && (
             <Badge variant="light" color="sunset">
               {t('customers.child')}
@@ -83,8 +97,9 @@ export function CustomerCard({
           )}
         </Stack>
       </Group>
-      <PurchaseHistory customer={customer} purchases={purchases} />
+      <PurchaseHistory dates={dates} customer={customer} purchases={purchases} sync={sync} />
       <FamilySection
+        dates={dates}
         customer={customer}
         customers={customers}
         relatives={relatives}
@@ -92,6 +107,7 @@ export function CustomerCard({
         status={loaded.status}
         reload={loaded.reload}
         purchases={purchases}
+        sync={sync}
         onOpen={onOpen}
       />
     </Stack>
@@ -100,17 +116,27 @@ export function CustomerCard({
 
 type Purchases = ReturnType<typeof usePurchases>;
 
-function PurchaseHistory({ customer, purchases }: { customer: Customer; purchases: Purchases }) {
+function PurchaseHistory({
+  dates,
+  customer,
+  purchases,
+  sync,
+}: {
+  dates: Dates;
+  customer: Customer;
+  purchases: Purchases;
+  sync: StatementSync;
+}) {
   const { t } = useAppT();
   const money = useMoney();
   const collection = useCollection<Purchase>(PURCHASES);
-  const syncStatement = useStatementSync();
   const { busy, failed, run } = useSaving();
   const records = purchases.history[customer.id];
+  const shown = (records ?? []).filter((r) => dates.includes(r.createdAt));
 
   async function setVoided(record: AppRecord<Purchase>, voided: boolean) {
     if (!(await run(() => collection.update(record.id, { ...record.data, voided })))) return;
-    void syncStatement(customer.id);
+    sync.purchaseChanged(customer.id);
     purchases.reload();
   }
 
@@ -124,16 +150,18 @@ function PurchaseHistory({ customer, purchases }: { customer: Customer; purchase
         <Text c="dimmed">{t('history.empty')}</Text>
       ) : (
         <>
-          <Group justify="space-between">
+          <DateFilter dates={dates} />
+          <Group justify="space-between" aria-live="polite">
             <Text fw={600}>{t('history.total')}</Text>
             <Text fw={700} fz="xl">
-              {money(sumPurchases(records.map((r) => r.data)))}
+              {money(sumPurchases(shown.map((r) => r.data)))}
             </Text>
           </Group>
           {records.length >= MAX_RECORDS && <ListIsFull />}
           {failed && <SaveFailed />}
+          {!dates.problem && shown.length === 0 && <Text c="dimmed">{t('mine.noneInRange')}</Text>}
           <Stack gap="sm" component="ul" m={0} p={0} style={{ listStyle: 'none' }}>
-            {records.map((record) => (
+            {shown.map((record) => (
               <PurchaseRow
                 key={record.id}
                 record={record}
@@ -184,6 +212,7 @@ function PurchaseRow({
 }
 
 function FamilySection({
+  dates,
   customer,
   customers,
   relatives,
@@ -191,8 +220,10 @@ function FamilySection({
   status,
   reload,
   purchases,
+  sync,
   onOpen,
 }: {
+  dates: Dates;
   customer: Customer;
   customers: Customer[];
   relatives: Customer[];
@@ -200,11 +231,15 @@ function FamilySection({
   status: 'loading' | 'ready' | 'error';
   reload: () => void;
   purchases: Purchases;
+  sync: StatementSync;
   onOpen: (customerId: string) => void;
 }) {
   const { t } = useAppT();
   const { locale } = useSettings();
   const money = useMoney();
+  const nameOf = useCustomerLabel();
+  const format = useFormat();
+  const day = (value: string) => format.date(startOf(value), { dateStyle: 'medium' });
   const collection = useCollection<Family>(FAMILIES);
   const { busy, failed, run } = useSaving();
   const [chosen, setChosen] = useState<string | null>(null);
@@ -215,6 +250,8 @@ function FamilySection({
 
   async function apply(change: FamilyChange | null) {
     if (!change) return;
+    const before = familyOf(families, customer.id)?.data.customerIds ?? [customer.id];
+    const after = change.kind === 'remove' ? [] : change.customerIds;
     const ok = await run(() => {
       if (change.kind === 'remove') return collection.remove(change.id);
       const data: Family = { customerIds: change.customerIds };
@@ -223,13 +260,16 @@ function FamilySection({
         : collection.update(change.id, data);
     });
     if (!ok) return;
+    sync.familyChanged([...new Set([...before, ...after])]);
     setChosen(null);
     reload();
   }
 
   const spent = (id: string) => {
     const records = purchases.history[id];
-    return records ? sumPurchases(records.map((r) => r.data)) : null;
+    return records
+      ? sumPurchases(records.filter((r) => dates.includes(r.createdAt)).map((r) => r.data))
+      : null;
   };
   const totals = [customer, ...relatives].map((c) => spent(c.id));
   const familyTotal = totals.every((n) => n !== null)
@@ -247,9 +287,17 @@ function FamilySection({
           {relatives.length === 0 && <Text c="dimmed">{t('family.empty')}</Text>}
           {relatives.length > 0 && (
             <>
-              {familyTotal !== null && purchases.status !== 'error' && (
+              {familyTotal !== null && purchases.status !== 'error' && !dates.problem && (
                 <Group justify="space-between">
-                  <Text fw={600}>{t('family.total')}</Text>
+                  <Stack gap={2}>
+                    <Text fw={600}>{t('family.total')}</Text>
+                    <Text c="dimmed" fz="sm">
+                      {t('dates.shown', {
+                        from: day(dates.range.from),
+                        to: day(dates.range.to),
+                      })}
+                    </Text>
+                  </Stack>
                   <Text fw={700} fz="xl">
                     {money(familyTotal)}
                   </Text>
@@ -262,7 +310,7 @@ function FamilySection({
                     <Card key={relative.id} component="li" shadow="none" bg="sand.0" padding="md">
                       <Group justify="space-between" gap="md">
                         <CustomerName customer={relative} />
-                        {total !== null && <Text fw={600}>{money(total)}</Text>}
+                        {total !== null && !dates.problem && <Text fw={600}>{money(total)}</Text>}
                         <Group gap="sm">
                           <Button
                             variant="default"
@@ -296,7 +344,7 @@ function FamilySection({
                 placeholder={t('sell.customerPlaceholder')}
                 searchable
                 nothingFoundMessage={t('customers.noMatch')}
-                data={candidates.map((c) => ({ value: c.id, label: c.name }))}
+                data={candidates.map((c) => ({ value: c.id, label: nameOf(c) }))}
                 value={chosen}
                 onChange={setChosen}
               />

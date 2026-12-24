@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useAppT, useCollection, useSettings } from '@zikim/sdk';
+import { useEffect, useRef, useState } from 'react';
+import { useAppT, useCollection, useSettings, type AppRecord } from '@zikim/sdk';
 import {
   Alert,
   Button,
@@ -23,11 +23,12 @@ import {
   LoadFailed,
   LoadingRows,
   SaveFailed,
+  useCustomerLabel,
   useMoney,
   useSaving,
 } from '../parts';
 import { dayOf } from '../report';
-import { useStatementSync } from '../statements';
+import type { StatementSync } from '../statements';
 import { CustomerName } from './Customers';
 import type { ProductList } from './SellerSide';
 
@@ -38,11 +39,13 @@ const PLUS = '+';
 export function Sell({
   customers: source,
   products,
+  sync,
   onAddCustomer,
   onAddProduct,
 }: {
   customers: CustomerSource;
   products: ProductList;
+  sync: StatementSync;
   onAddCustomer: () => void;
   onAddProduct: () => void;
 }) {
@@ -50,11 +53,19 @@ export function Sell({
   const { locale } = useSettings();
   const money = useMoney();
   const purchases = useCollection<Purchase>(PURCHASES);
-  const syncStatement = useStatementSync();
   const { busy, failed, run } = useSaving();
   const [customerId, setCustomerId] = useState<string | null>(null);
   const [cart, setCart] = useState<Cart>({});
-  const [saved, setSaved] = useState<{ name: string; total: number } | null>(null);
+  const undoing = useSaving();
+  const [saved, setSaved] = useState<Saved | null>(null);
+  const nameOf = useCustomerLabel();
+  const top = useRef<HTMLDivElement>(null);
+  const message = useRef<HTMLDivElement>(null);
+  const savedId = saved?.record.id;
+  // The save button is gone now, so keyboard and screen reader users continue from the message.
+  useEffect(() => {
+    if (savedId) message.current?.focus({ preventScroll: true });
+  }, [savedId]);
 
   const { customers } = source;
   const onSale = products.list
@@ -79,11 +90,29 @@ export function Sell({
       voided: false,
     };
     // On failure the customer and the products stay chosen, to try again.
-    if (!(await run(() => purchases.add(purchase, { visibility: 'private' })))) return;
-    void syncStatement(customer.id);
-    setSaved({ name: customer.name, total });
+    let record: AppRecord<Purchase> | undefined;
+    const ok = await run(async () => {
+      record = await purchases.add(purchase, { visibility: 'private' });
+    });
+    if (!ok || !record) return;
+    sync.purchaseChanged(customer.id);
+    setSaved({ record, name: customer.name, total, undone: false });
     setCart({});
     setCustomerId(null);
+  }
+
+  /** Cancels the sale that was just saved. It stays in the history, marked as cancelled. */
+  async function undo({ record }: Saved) {
+    const cancelled = { ...record.data, voided: true };
+    if (!(await undoing.run(() => purchases.update(record.id, cancelled)))) return;
+    sync.purchaseChanged(record.data.customerId);
+    setSaved((now) => (now?.record.id === record.id ? { ...now, undone: true } : now));
+  }
+
+  function nextSale() {
+    setSaved(null);
+    top.current?.scrollIntoView({ block: 'center' });
+    top.current?.querySelector('input')?.focus({ preventScroll: true });
   }
 
   const failedToLoad = source.status === 'error' || products.status === 'error';
@@ -122,33 +151,27 @@ export function Sell({
 
   return (
     <Stack gap="lg">
-      <div aria-live="polite">
-        {saved && (
-          <Alert color="green" variant="light">
-            <Text>{t('sell.saved', { name: isolate(saved.name), total: money(saved.total) })}</Text>
-          </Alert>
-        )}
-      </div>
-
       <Section title={t('sell.who')} icon="👤">
-        <Select
-          label={t('sell.customer')}
-          placeholder={t('sell.customerPlaceholder')}
-          searchable
-          clearable={false}
-          nothingFoundMessage={t('customers.noMatch')}
-          data={[...customers]
-            .sort((a, b) => a.name.localeCompare(b.name, locale))
-            .map((c) => ({
-              value: c.id,
-              label: c.child ? t('sell.childOption', { name: c.name }) : c.name,
-            }))}
-          value={customerId}
-          onChange={(value) => {
-            setSaved(null);
-            setCustomerId(value);
-          }}
-        />
+        <div ref={top}>
+          <Select
+            label={t('sell.customer')}
+            placeholder={t('sell.customerPlaceholder')}
+            searchable
+            clearable={false}
+            nothingFoundMessage={t('customers.noMatch')}
+            data={[...customers]
+              .sort((a, b) => a.name.localeCompare(b.name, locale))
+              .map((c) => ({
+                value: c.id,
+                label: c.child ? t('sell.childOption', { name: nameOf(c) }) : nameOf(c),
+              }))}
+            value={customerId}
+            onChange={(value) => {
+              setSaved(null);
+              setCustomerId(value);
+            }}
+          />
+        </div>
         {customer && (
           <Group>
             <CustomerName customer={customer} />
@@ -174,32 +197,78 @@ export function Sell({
         </Stack>
       </Section>
 
-      <Card>
-        <Stack gap="md">
-          <Group justify="space-between" aria-live="polite">
-            <Text fw={600} fz="lg">
-              {t('sell.total')}
-            </Text>
-            <Text fw={700} fz="xl">
-              {money(total)}
-            </Text>
-          </Group>
-          {failed && <SaveFailed />}
-          {(!customer || lines.length === 0) && (
-            <Text c="dimmed">{t(customer ? 'sell.chooseProducts' : 'sell.chooseCustomer')}</Text>
-          )}
-          <Button
-            loading={busy}
-            disabled={!customer || lines.length === 0}
-            onClick={() => void save()}
-          >
-            {t('sell.save')}
-          </Button>
-        </Stack>
+      {/* Always in sight, however long the list of products is. */}
+      <Card
+        shadow="md"
+        padding="md"
+        style={{
+          position: 'sticky',
+          bottom: 'calc(env(safe-area-inset-bottom) + var(--mantine-spacing-xs))',
+          zIndex: 10,
+        }}
+      >
+        {saved ? (
+          <Stack gap="sm">
+            <Group ref={message} tabIndex={-1} role="status" justify="space-between" gap="sm">
+              <Text fw={600} style={{ flex: '1 1 10rem', overflowWrap: 'anywhere' }}>
+                {t(saved.undone ? 'sell.undone' : 'sell.saved', {
+                  name: isolate(saved.name),
+                  total: money(saved.total),
+                })}
+              </Text>
+              {!saved.undone && (
+                <Button
+                  variant="default"
+                  loading={undoing.busy}
+                  aria-label={t('sell.undoOf', { name: saved.name })}
+                  onClick={() => void undo(saved)}
+                >
+                  {t('sell.undo')}
+                </Button>
+              )}
+            </Group>
+            {undoing.failed && (
+              <Alert color="red" variant="light" role="alert">
+                <Text>{t('sell.undoFailed')}</Text>
+              </Alert>
+            )}
+            {/* In the place of the save button, so a double press never cancels the sale. */}
+            <Button disabled={undoing.busy} onClick={nextSale}>
+              {t('sell.next')}
+            </Button>
+          </Stack>
+        ) : (
+          <Stack gap="sm">
+            <Group justify="space-between" gap="xs" aria-live="polite">
+              <Text fw={600} style={{ overflowWrap: 'anywhere' }}>
+                {customer ? <bdi>{nameOf(customer)}</bdi> : t('sell.total')}
+              </Text>
+              <Text fw={700} fz="xl">
+                {money(total)}
+              </Text>
+            </Group>
+            {failed && <SaveFailed />}
+            {(!customer || lines.length === 0) && (
+              <Text c="dimmed">{t(customer ? 'sell.chooseProducts' : 'sell.chooseCustomer')}</Text>
+            )}
+            <Button
+              loading={busy}
+              disabled={!customer || lines.length === 0}
+              onClick={() => void save()}
+            >
+              {t('sell.save')}
+            </Button>
+          </Stack>
+        )}
       </Card>
     </Stack>
   );
 }
+
+type Saved = { record: AppRecord<Purchase>; name: string; total: number; undone: boolean };
+
+/** Room for the bar at the bottom, so a focused button never hides behind it. */
+const ABOVE_BAR = { scrollMarginBlockEnd: '14rem' };
 
 function ProductRow({
   product,
@@ -239,6 +308,7 @@ function ProductRow({
               miw="3.5rem"
               fz="xl"
               disabled={qty === 0}
+              style={ABOVE_BAR}
               aria-label={t('sell.lessOf', { name: product.name })}
               onClick={() => onChange(-1)}
             >
@@ -252,6 +322,7 @@ function ProductRow({
               px="md"
               miw="3.5rem"
               fz="xl"
+              style={ABOVE_BAR}
               aria-label={t('sell.moreOf', { name: product.name })}
               onClick={() => onChange(1)}
             >
