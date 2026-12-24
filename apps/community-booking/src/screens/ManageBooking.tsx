@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { useAppT, useFormat, useSettings } from '@zikim/sdk';
+import { useAppT, useFormat, usePhoneNumbers, useSettings } from '@zikim/sdk';
 import {
   Alert,
   Button,
@@ -15,12 +15,13 @@ import {
 import {
   approveBooking,
   cancelAsManager,
+  readBooking,
   rejectBooking,
   rescheduleBooking,
   type ManagerOutcome,
   type Refusal,
 } from '../actions';
-import { isBooking, isBookingDetails, type BookingRecord, type ServiceRecord } from '../data';
+import { isBookingDetails, type BookingRecord, type ServiceRecord } from '../data';
 import { useLoad, useServiceTimes } from '../hooks';
 import type { ScreenProps } from '../index';
 import {
@@ -51,14 +52,14 @@ export function ManageBooking({
   const { store } = context;
   const load = useLoad(
     useCallback(async () => {
-      const booking = await store.bookings.get(bookingId);
-      if (!booking || !isBooking(booking.data)) return { booking: null, details: null };
+      const booking = await readBooking(store, service, bookingId);
+      if (!booking) return { booking: null, details: null };
       const details = await store.details.get(booking.data.detailsId);
       return {
         booking,
         details: details && isBookingDetails(details.data) ? details.data : null,
       };
-    }, [store, bookingId]),
+    }, [store, service, bookingId]),
   );
   const { locale } = useSettings();
   const format = useFormat();
@@ -116,11 +117,7 @@ export function ManageBooking({
                 </div>
                 <When {...data} />
                 <MovedNotice booking={data} />
-                {details?.phone && (
-                  <Fact label={t('field.phone')}>
-                    <Phone number={details.phone} />
-                  </Fact>
-                )}
+                <PhoneOf personId={booking.ownerId} />
                 {details?.eventType && (
                   <Fact label={t('field.eventType')}>
                     <UserText lang={details.lang}>{details.eventType}</UserText>
@@ -219,6 +216,23 @@ export function ManageBooking({
   );
 }
 
+/** From the person's hub profile. Adding a number there is optional, and the app never saves it. */
+function PhoneOf({ personId }: { personId: string | null }) {
+  const { t } = useAppT();
+  const { status, phones } = usePhoneNumbers(personId ? [personId] : []);
+  if (!personId || status === 'loading' || status === 'notAllowed') return null;
+  const number = phones[personId];
+  return (
+    <Fact label={t('field.phone')}>
+      {number ? (
+        <Phone number={number} />
+      ) : (
+        t(status === 'error' ? 'field.phoneFailed' : 'field.phoneNone')
+      )}
+    </Fact>
+  );
+}
+
 function Move({
   context,
   service,
@@ -241,7 +255,7 @@ function Move({
     end: '',
   });
   const day = isDate(picked.date) ? picked.date : dateOf(nowInIsrael());
-  const times = useServiceTimes(context, service.id, monthOf(day));
+  const times = useServiceTimes(context, service, monthOf(day));
   const range = { start: picked.start, end: picked.end };
   const ready = picked.start !== '' && picked.end !== '';
   return (

@@ -2,14 +2,17 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAppT, useCollection, useCurrentUser, useFormat } from '@zikim/sdk';
 import { loadBlocks, loadBookings, type Context } from './actions';
 import {
+  APPROVALS,
   BLOCKS,
   BOOKINGS,
   BOOKING_DETAILS,
   SERVICES,
+  type Approval,
   type Block,
   type Booking,
   type BookingDetails,
   type Service,
+  type ServiceRecord,
 } from './data';
 import { addMonths, dateOf, endsNextDay, nowInIsrael, toUtcDate, type TimeRange } from './time';
 
@@ -19,10 +22,15 @@ export function useBooking(): Context {
   const services = useCollection<Service>(SERVICES);
   const blocks = useCollection<Block>(BLOCKS);
   const bookings = useCollection<Booking>(BOOKINGS);
+  const approvals = useCollection<Approval>(APPROVALS);
   const details = useCollection<BookingDetails>(BOOKING_DETAILS);
   return useMemo(
-    () => ({ me, store: { services, blocks, bookings, details }, now: () => nowInIsrael() }),
-    [me, services, blocks, bookings, details],
+    () => ({
+      me,
+      store: { services, blocks, bookings, approvals, details },
+      now: () => nowInIsrael(),
+    }),
+    [me, services, blocks, bookings, approvals, details],
   );
 }
 
@@ -78,19 +86,19 @@ export type ServiceTimes = {
 };
 
 /** Blocks and live bookings for a month, with its neighbours: an evening can run on into either. */
-export function useServiceTimes(context: Context, serviceId: string, month: string) {
+export function useServiceTimes(context: Context, service: ServiceRecord, month: string) {
   const { store } = context;
   const load = useCallback(async (): Promise<ServiceTimes> => {
     const [bookings, blocks] = await Promise.all([
-      loadBookings(store, serviceId, [month, addMonths(month, 1)]),
-      loadBlocks(store, serviceId),
+      loadBookings(store, service, [month, addMonths(month, 1)]),
+      loadBlocks(store, service.id),
     ]);
     return {
       bookings: bookings.records,
       blocks: blocks.records.map((b) => b.data),
       complete: bookings.complete && blocks.complete,
     };
-  }, [store, serviceId, month]);
+  }, [store, service, month]);
   return useLoad(load);
 }
 

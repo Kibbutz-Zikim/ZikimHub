@@ -1,10 +1,16 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { DataBackend } from '@zikim/sdk';
-import { approveBooking, requestBooking } from '../src/actions';
+import { approveBooking, readBooking, requestBooking } from '../src/actions';
 import type { Block, Service } from '../src/data';
 import { closedDays, daySegments, overlappingDay, wholeDaysOf } from '../src/rules';
-import { addBlock, loadClosures, removeBlock, updateService } from '../src/settings';
-import { HALL, NOW, person } from './fixtures';
+import {
+  addBlock,
+  loadClosures,
+  removeBlock,
+  takeOverService,
+  updateService,
+} from '../src/settings';
+import { COURT, HALL, NOW, person } from './fixtures';
 
 const FRIDAY = '2027-01-08';
 const FORM = {
@@ -12,7 +18,6 @@ const FORM = {
   end: '2027-01-09T01:00',
   eventType: 'Birthday',
   participants: 30,
-  phone: '',
 };
 
 describe('closing whole days', () => {
@@ -143,6 +148,29 @@ describe('changing a service', () => {
       reason: 'inactive',
     });
     expect(await approveBooking(manager(), bookingId)).toMatchObject({ ok: true });
+  });
+
+  it('keeps what was approved when a service starts to need approval', async () => {
+    const court = await manager().store.services.add({ ...COURT, managerId: 'manager-1' });
+    const game = { ...FORM, start: `${FRIDAY}T10:00`, end: `${FRIDAY}T11:00` };
+    const booked = await requestBooking(person('u1'), court.id, game, 'en');
+    if (!booked.ok) throw new Error(booked.reason);
+    expect(await updateService(manager(), court.id, { approval: 'manual' })).toEqual({ ok: true });
+    const { store } = manager();
+    const service = (await store.services.get(court.id))!;
+    expect(service.data.approval).toBe('manual');
+    expect((await readBooking(store, service, booked.booking.id))?.data.status).toBe('approved');
+  });
+
+  it('can move to another of the app’s managers, and only to them', async () => {
+    const refused = { ok: false, reason: 'notAllowed' };
+    expect(await takeOverService(person('u1'), hallId)).toEqual(refused);
+    expect(await takeOverService(manager(), hallId)).toEqual(refused);
+    const next = person('manager-2', true);
+    expect(await takeOverService(next, hallId)).toEqual({ ok: true });
+    expect(await hall()).toEqual({ ...HALL, managerId: 'manager-2' });
+    expect(await approveBooking(manager(), bookingId)).toEqual(refused);
+    expect(await approveBooking(next, bookingId)).toMatchObject({ ok: true });
   });
 
   it('says so when saving fails', async () => {

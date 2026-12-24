@@ -12,21 +12,17 @@ async function setUp(now = '2026-12-24T12:00') {
   const manager = person('manager-1', true, now);
   const hall = await manager.store.services.add(HALL);
   const court = await person('manager-2', true).store.services.add(COURT);
-  const add = (
+  const add = async (
     who: string,
     serviceId: string,
     start: string,
     end: string,
     status: Booking['status'],
-  ) =>
-    person(who).store.bookings.add({
-      serviceId,
-      detailsId: 'd1',
-      start,
-      end,
-      month: monthOf(start),
-      status,
-    });
+  ) => {
+    const time = { serviceId, start, end, month: monthOf(start) };
+    const { id } = await person(who).store.bookings.add({ ...time, detailsId: 'd1', status });
+    if (status === 'approved') await manager.store.approvals.add({ ...time, bookingId: id });
+  };
   const remind = async (who: string, isAppAdmin = false) =>
     loadReminders(person(who, isAppAdmin, now), await manager.store.services.list());
   return { hall, court, add, remind };

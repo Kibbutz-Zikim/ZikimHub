@@ -69,7 +69,7 @@
     }
   },
   "info": {
-    "title": "Información y reglas",
+    "title": "Detalles y reglas",
     "rules": "Reglas de uso",
     "equipment": "Equipo: qué se puede usar y qué no",
     "key": "Recoger y devolver la llave",
@@ -97,15 +97,14 @@
     "noteHint": "Se envía junto con la acción que elijas.",
     "formerMember": "Antiguo miembro",
     "phone": "Teléfono",
-    "phoneOptional": "Teléfono (opcional)",
-    "phoneHint": "Para que el responsable pueda llamar por la reserva. Solo pueden verlo los responsables."
+    "phoneNone": "No hay número en su perfil",
+    "phoneFailed": "No pudimos cargar el número."
   },
   "fieldError": {
     "time": "Elige una hora.",
     "eventType": "Escribe qué evento es.",
     "participants": "Escribe cuántas personas, al menos 1.",
-    "agreed": "Lee las reglas y marca esta casilla.",
-    "phone": "Escribe un número completo, por ejemplo 0500000000."
+    "agreed": "Lee las reglas y marca esta casilla."
   },
   "request": {
     "title": {
@@ -134,7 +133,13 @@
         "message": "El lugar es tuyo. Puedes verla o cancelarla en «Mis reservas»."
       }
     },
-    "toHome": "Volver al inicio"
+    "toHome": "Volver al inicio",
+    "privacy": {
+      "title": "¿Quién puede ver esta reserva?",
+      "name": "En las pantallas de la aplicación, solo los responsables ven quién reservó. Pero tu nombre se guarda con el horario, y cualquier persona con sesión iniciada podría encontrarlo fuera de las pantallas. El tipo de evento y el número de participantes solo los ven los responsables.",
+      "phone": "Los responsables también pueden ver el teléfono de tu perfil.",
+      "noPhone": "Para que el responsable pueda llamarte, puedes añadir un teléfono en tu perfil. Es opcional."
+    }
   },
   "mine": {
     "title": "Mis reservas",
@@ -196,7 +201,14 @@
       "cancel": "La reserva se canceló.",
       "move": "La fecha se cambió."
     },
-    "noteFailed": "El mensaje para la persona no se guardó."
+    "noteFailed": "El mensaje para la persona no se guardó.",
+    "others": {
+      "title": "Otros servicios",
+      "about": "Puedes hacerte cargo de un servicio si lo han acordado o si su responsable se fue.",
+      "button": "Hacerme cargo",
+      "question": "¿Hacerte cargo de {{name}}?",
+      "message": "Quien lo administra ahora ya no podrá hacerlo. Todas sus reservas y ajustes pasarán a ti."
+    }
   },
   "newService": {
     "title": "Nuevo servicio",

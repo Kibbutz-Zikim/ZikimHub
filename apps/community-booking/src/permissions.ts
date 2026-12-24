@@ -11,6 +11,14 @@ export function canManageService(service: Pick<ServiceRecord, 'data'>, me: Me): 
   return me !== null && me.isAppAdmin && service.data.managerId === me.id;
 }
 
+/**
+ * A manager may leave, and the hub can't tell the app who else runs it. So any of the app's managers
+ * can take a service over, after a question. They see its bookings only once they have.
+ */
+export function canTakeOverService(service: Pick<ServiceRecord, 'data'>, me: Me): boolean {
+  return me !== null && me.isAppAdmin && service.data.managerId !== me.id;
+}
+
 /** Whoever creates a service becomes its manager. One person may manage several. */
 export function canCreateService(me: Me): boolean {
   return me !== null && me.isAppAdmin;

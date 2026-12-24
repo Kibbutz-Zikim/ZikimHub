@@ -14,13 +14,14 @@ import {
   Text,
   Title,
 } from '@zikim/ui';
-import { LIST_LIMIT } from '../actions';
+import { checkApprovals } from '../approvals';
 import { isBooking, type BookingRecord, type ServiceRecord } from '../data';
 import { useLoad, useServiceTimes, useWhen } from '../hooks';
 import type { ScreenProps } from '../index';
 import { CALENDAR_MARGIN, Loaded, StatusBadge, When, isolate } from '../parts';
 import { isExpired, isUpcoming, overlaps } from '../rules';
 import { MonthCalendar, type DayInfo } from '../shared-candidate/MonthCalendar';
+import { listAll } from '../store';
 import type { ManageTab } from '../view';
 import { SettingsHome } from '../settings-screens/SettingsHome';
 import { addDays, dateOf, monthOf, nowInIsrael } from '../time';
@@ -93,19 +94,24 @@ function BookingRow({ booking, onOpen }: { booking: BookingRecord; onOpen: () =>
 
 function Requests({ context, service, go }: Props) {
   const { t } = useAppT();
-  const { bookings } = context.store;
+  const { store } = context;
   const load = useLoad(
     useCallback(async () => {
       const lists = await Promise.all(
         (['pending', 'approved'] as const).map((status) =>
-          bookings.list({ where: { serviceId: service.id, status }, limit: LIST_LIMIT }),
+          listAll(store.bookings, isBooking, { where: { serviceId: service.id, status } }),
         ),
       );
+      const checked = await checkApprovals(
+        store,
+        [service],
+        lists.flatMap((list) => list.records),
+      );
       return {
-        records: lists.flat().filter((b) => isBooking(b.data)),
-        complete: lists.every((list) => list.length < LIST_LIMIT),
+        records: checked.records,
+        complete: checked.complete && lists.every((list) => list.complete),
       };
-    }, [bookings, service.id]),
+    }, [store, service]),
   );
 
   return (
@@ -170,7 +176,7 @@ function BookingCalendar({ context, service, go, firstDate }: Props & { firstDat
   const today = dateOf(nowInIsrael());
   const [date, setDate] = useState(firstDate ?? today);
   const [month, setMonth] = useState(monthOf(date));
-  const times = useServiceTimes(context, service.id, month);
+  const times = useServiceTimes(context, service, month);
 
   const onDay = (day: string) =>
     (times.data?.bookings ?? [])

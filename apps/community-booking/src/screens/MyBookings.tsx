@@ -1,7 +1,8 @@
 import { useCallback, useState } from 'react';
 import { useAppT, useFormat } from '@zikim/sdk';
 import { Card, Group, PageHeader, Stack, StateMessage, Text, Title, UserText } from '@zikim/ui';
-import { LIST_LIMIT, cancelMyBooking, type Refusal } from '../actions';
+import { cancelMyBooking, type Refusal } from '../actions';
+import { checkApprovals } from '../approvals';
 import { isBooking, isBookingDetails, type BookingDetails, type BookingRecord } from '../data';
 import { useLoad } from '../hooks';
 import type { ScreenProps } from '../index';
@@ -10,13 +11,13 @@ import {
   Fact,
   Loaded,
   MovedNotice,
-  Phone,
   RefusalAlert,
   StatusBadge,
   When,
   isolate,
 } from '../parts';
 import { canResidentCancel } from '../rules';
+import { LIST_LIMIT } from '../store';
 import { nowInIsrael } from '../time';
 
 export function MyBookings({ context, services, go, onBack }: ScreenProps) {
@@ -30,13 +31,18 @@ export function MyBookings({ context, services, go, onBack }: ScreenProps) {
         store.bookings.list(options),
         store.details.list(options),
       ]);
+      const checked = await checkApprovals(
+        store,
+        services,
+        bookings.filter((b) => isBooking(b.data)),
+      );
       return {
-        bookings: bookings.filter((b) => isBooking(b.data)),
+        bookings: checked.records,
         details: new Map(
           details.filter((d) => isBookingDetails(d.data)).map((d) => [d.id, d.data]),
         ),
       };
-    }, [store]),
+    }, [store, services]),
   );
 
   async function cancel(id: string) {
@@ -137,11 +143,6 @@ function MyBooking({
         )}
         {details?.participants != null && (
           <Fact label={t('field.participants')}>{format.number(details.participants)}</Fact>
-        )}
-        {details?.phone && (
-          <Fact label={t('field.phone')}>
-            <Phone number={details.phone} />
-          </Fact>
         )}
         {canCancel && (
           <div>

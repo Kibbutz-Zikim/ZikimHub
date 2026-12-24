@@ -95,15 +95,14 @@
     "noteHint": "It is sent with the action you choose.",
     "formerMember": "Former member",
     "phone": "Phone",
-    "phoneOptional": "Phone (optional)",
-    "phoneHint": "So the manager can call about the booking. Only the service managers can see this."
+    "phoneNone": "No number in their profile",
+    "phoneFailed": "We couldn’t load the number."
   },
   "fieldError": {
     "time": "Choose a time.",
     "eventType": "Write what the event is.",
     "participants": "Write how many people, at least 1.",
-    "agreed": "Read the rules and tick this box.",
-    "phone": "Write a full phone number, for example 0500000000."
+    "agreed": "Read the rules and tick this box."
   },
   "request": {
     "title": {
@@ -132,7 +131,13 @@
         "message": "The place is yours. See or cancel it in “My bookings”."
       }
     },
-    "toHome": "Back to the start"
+    "toHome": "Back to the start",
+    "privacy": {
+      "title": "Who can see this booking?",
+      "name": "In the app’s screens, only the service managers see who booked. But your name is saved with the time, and anyone signed in could find it outside the screens. The kind of event and the number of people are visible only to the managers.",
+      "phone": "The service managers can also see the phone number in your profile.",
+      "noPhone": "So the manager can call you, you can add a phone number in your profile. It’s optional."
+    }
   },
   "mine": {
     "title": "My bookings",
@@ -194,7 +199,14 @@
       "cancel": "The booking was cancelled.",
       "move": "The time was changed."
     },
-    "noteFailed": "The message to the person wasn’t saved."
+    "noteFailed": "The message to the person wasn’t saved.",
+    "others": {
+      "title": "Services others manage",
+      "about": "You can take over a service if you agreed on it, or if its manager left.",
+      "button": "Take over",
+      "question": "Take over {{name}}?",
+      "message": "Whoever manages it now will no longer be able to. All its bookings and settings will move to you."
+    }
   },
   "newService": {
     "title": "New service",

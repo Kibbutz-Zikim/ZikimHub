@@ -175,6 +175,7 @@ export function ServiceInfo({ service }: { service: Service }) {
 /** A second question before something that can't be undone. */
 export function ConfirmButton({
   label,
+  about,
   title,
   message,
   keep,
@@ -182,6 +183,8 @@ export function ConfirmButton({
   onConfirm,
 }: {
   label: string;
+  /** What it is for, when several buttons on the screen say the same. */
+  about?: string;
   title: string;
   message: ReactNode;
   /** The button that changes nothing, e.g. "Keep the booking". */
@@ -199,7 +202,13 @@ export function ConfirmButton({
   }
   return (
     <>
-      <Button variant="light" color="red" disabled={disabled} onClick={() => setOpened(true)}>
+      <Button
+        variant="light"
+        color="red"
+        disabled={disabled}
+        aria-label={about && `${label}: ${about}`}
+        onClick={() => setOpened(true)}
+      >
         {label}
       </Button>
       <Modal opened={opened} onClose={() => setOpened(false)} title={title}>

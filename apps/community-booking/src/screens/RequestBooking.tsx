@@ -21,7 +21,6 @@ import type { ScreenProps } from '../index';
 import {
   Fact,
   Loaded,
-  Phone,
   RefusalAlert,
   ServiceInfo,
   StatusBadge,
@@ -58,7 +57,6 @@ export function RequestBooking({
   });
   const [eventType, setEventType] = useState('');
   const [participants, setParticipants] = useState<number | string>('');
-  const [phone, setPhone] = useState('');
   const [agreed, setAgreed] = useState(false);
   const [step, setStep] = useState<Step>('form');
   const [problems, setProblems] = useState<Problem[]>([]);
@@ -66,14 +64,13 @@ export function RequestBooking({
   const [refusal, setRefusal] = useState<Refusal | null>(null);
   const [done, setDone] = useState<BookingRecord | null>(null);
   const day = isDate(picked.date) ? picked.date : dateOf(nowInIsrael());
-  const times = useServiceTimes(context, service.id, monthOf(day));
+  const times = useServiceTimes(context, service, monthOf(day));
 
   const form = {
     start: picked.start,
     end: picked.end,
     eventType,
     participants: participants === '' ? null : Number(participants),
-    phone,
   };
   const hasTime = picked.start !== '' && picked.end !== '';
 
@@ -176,9 +173,7 @@ export function RequestBooking({
                 />
               )}
             </Section>
-            {(data.eventTypeField !== 'off' ||
-              data.participantsField !== 'off' ||
-              data.phoneField !== 'off') && (
+            {(data.eventTypeField !== 'off' || data.participantsField !== 'off') && (
               <Section title={t('request.details')} icon="✏️">
                 {data.eventTypeField !== 'off' && (
                   <TextInput
@@ -202,19 +197,6 @@ export function RequestBooking({
                     hideControls
                     error={error('participants')}
                     onChange={setParticipants}
-                  />
-                )}
-                {data.phoneField !== 'off' && (
-                  <TextInput
-                    type="tel"
-                    autoComplete="tel"
-                    dir="ltr"
-                    label={label('phone')}
-                    description={t('field.phoneHint')}
-                    value={phone}
-                    maxLength={25}
-                    error={error('phone')}
-                    onChange={(e) => setPhone(e.currentTarget.value)}
                   />
                 )}
               </Section>
@@ -245,11 +227,6 @@ export function RequestBooking({
             {form.participants !== null && (
               <Fact label={t('field.participants')}>{format.number(form.participants)}</Fact>
             )}
-            {phone.trim() && (
-              <Fact label={t('field.phone')}>
-                <Phone number={phone.trim()} />
-              </Fact>
-            )}
             {data.approval === 'manual' && (
               <Alert variant="light" icon={<span aria-hidden>🙋</span>}>
                 <Text>{t('request.needsApproval')}</Text>
@@ -258,6 +235,10 @@ export function RequestBooking({
             {times.data && (
               <PendingWarning times={times.data} range={form} text={t('request.pendingWarning')} />
             )}
+            <Fact label={t('request.privacy.title')}>
+              <Text>{t('request.privacy.name')}</Text>
+              <Text>{t(`request.privacy.${context.me?.hasPhone ? 'phone' : 'noPhone'}`)}</Text>
+            </Fact>
             <Group gap="sm">
               <Button loading={busy} onClick={() => void send()}>
                 {t(`request.send.${data.approval}`)}

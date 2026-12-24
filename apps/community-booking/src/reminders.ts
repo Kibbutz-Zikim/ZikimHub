@@ -1,8 +1,10 @@
 /** What is waiting for this person right now. Nothing is sent anywhere: it's shown when they open the app. */
-import { LIST_LIMIT, type Context } from './actions';
+import type { Context } from './actions';
+import { checkApprovals } from './approvals';
 import { isBooking, type BookingRecord, type ServiceRecord } from './data';
 import { canManageService } from './permissions';
 import { isUpcoming } from './rules';
+import { LIST_LIMIT } from './store';
 import { addDays, dateOf, monthOf } from './time';
 
 export type NearDay = 'today' | 'tomorrow';
@@ -37,9 +39,10 @@ export async function loadReminders(
         }),
       ),
     );
-    return lists
-      .flat()
-      .filter((b) => isBooking(b.data) && b.data.end > time)
+    const ahead = lists.flat().filter((b) => isBooking(b.data) && b.data.end > time);
+    const { records } = await checkApprovals(store, services, ahead);
+    return records
+      .filter((b) => b.data.status === 'approved')
       .sort((a, b) => a.data.start.localeCompare(b.data.start));
   };
   const startsOn = (list: BookingRecord[], day: NearDay) =>

@@ -32,7 +32,6 @@ const court: Omit<Settings, 'icon'> = {
   bookableUntil: null,
   eventTypeField: 'off',
   participantsField: 'optional',
-  phoneField: 'off',
 };
 
 export const TEMPLATES: Record<TemplateId, Settings> = {
@@ -46,7 +45,6 @@ export const TEMPLATES: Record<TemplateId, Settings> = {
     weekly: daily('08:00', '02:00'),
     eventTypeField: 'required',
     participantsField: 'required',
-    phoneField: 'required',
   },
   football: { ...court, icon: '⚽' },
   tennis: { ...court, icon: '🎾' },

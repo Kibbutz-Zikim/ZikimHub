@@ -47,7 +47,7 @@ export function ServiceScreen({
   const today = dateOf(nowInIsrael());
   const [date, setDate] = useState(firstDate ?? today);
   const [month, setMonth] = useState(monthOf(date));
-  const times = useServiceTimes(context, service.id, month);
+  const times = useServiceTimes(context, service, month);
   const dayCard = useRef<HTMLDivElement>(null);
 
   function dayInfo(day: string): DayInfo | null {

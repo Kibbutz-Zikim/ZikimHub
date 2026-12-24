@@ -14,7 +14,7 @@
     "pt": "Veja o que está livre e reserve o salão, a quadra e mais"
   },
   "icon": "📅",
-  "sdkVersion": "0.9.0",
+  "sdkVersion": "0.11.0",
   "environments": ["dev"],
   "roles": ["member"]
 }

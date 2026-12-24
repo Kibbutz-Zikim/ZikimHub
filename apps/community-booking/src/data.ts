@@ -2,13 +2,15 @@
  * What the app saves. `services`, `blocks` and `bookings` are readable by all members, so they hold
  * nothing personal. Everything about the event itself is in `booking-details`, which is private:
  * only the person who booked and the app's managers can read it.
+ * In the `admin-` collections only the app's managers can write, so everyone can trust them.
  */
 import type { AppRecord } from '@zikim/sdk';
 import { isClock, isDate, isTime, monthOf } from './time';
 
-export const SERVICES = 'services';
-export const BLOCKS = 'blocks';
+export const SERVICES = 'admin-services';
+export const BLOCKS = 'admin-blocks';
 export const BOOKINGS = 'bookings';
+export const APPROVALS = 'admin-approvals';
 export const BOOKING_DETAILS = 'booking-details';
 
 const LANGS = ['he', 'en', 'es', 'pt'] as const;
@@ -41,7 +43,6 @@ export type Service = {
   bookableUntil: string | null;
   eventTypeField: FieldMode;
   participantsField: FieldMode;
-  phoneField: FieldMode;
   rulesText: string;
   equipmentText: string;
   keyText: string;
@@ -63,12 +64,19 @@ export type Booking = {
   previousEnd?: string;
 };
 
+/** The manager's yes to one booking at exactly this time. See `approvals.ts`. */
+export type Approval = {
+  bookingId: string;
+  serviceId: string;
+  start: string;
+  end: string;
+  month: string;
+};
+
 export type BookingDetails = {
   serviceId: string;
   eventType: string;
   participants: number | null;
-  /** Private like the rest of this record. It never goes into `bookings`, which everyone can read. */
-  phone: string;
   managerNote: string;
   lang: Lang;
   /** The language of `managerNote`, once there is one. */
@@ -112,7 +120,6 @@ export function isService(v: unknown): v is Service {
     (v.bookableUntil === null || isDate(v.bookableUntil)) &&
     oneOf(FIELD_MODES, v.eventTypeField) &&
     oneOf(FIELD_MODES, v.participantsField) &&
-    oneOf(FIELD_MODES, v.phoneField) &&
     [v.name, v.icon, v.rulesText, v.equipmentText, v.keyText, v.costText, v.moreText].every(isText)
   );
 }
@@ -134,13 +141,16 @@ export function isBooking(v: unknown): v is Booking {
   );
 }
 
+export function isApproval(v: unknown): v is Approval {
+  return isObject(v) && isId(v.bookingId) && isId(v.serviceId) && isRange(v) && isText(v.month);
+}
+
 export function isBookingDetails(v: unknown): v is BookingDetails {
   return (
     isObject(v) &&
     isId(v.serviceId) &&
     isText(v.eventType) &&
     (v.participants === null || isCount(v.participants)) &&
-    isText(v.phone) &&
     isText(v.managerNote) &&
     oneOf(LANGS, v.lang) &&
     (v.noteLang === undefined || oneOf(LANGS, v.noteLang))

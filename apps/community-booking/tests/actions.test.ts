@@ -3,6 +3,7 @@ import {
   approveBooking,
   cancelAsManager,
   cancelMyBooking,
+  readBooking,
   rejectBooking,
   requestBooking,
   rescheduleBooking,
@@ -18,14 +19,12 @@ const PARTY: BookingForm = {
   end: '2027-01-01T02:00',
   eventType: 'Birthday',
   participants: 30,
-  phone: '',
 };
 const GAME: BookingForm = {
   start: '2026-12-25T09:00',
   end: '2026-12-25T10:00',
   eventType: '',
   participants: null,
-  phone: '',
 };
 
 let resident: ReturnType<typeof person>;
@@ -217,14 +216,13 @@ describe('managing', () => {
         ...store.bookings,
         update: async (...args: Parameters<typeof store.bookings.update>) => {
           if (args[1].status === 'approved') {
-            await neighbour.store.bookings.add({
-              start: PARTY.start,
-              end: PARTY.end,
-              serviceId: hall,
+            const time = { start: PARTY.start, end: PARTY.end, month: '2026-12', serviceId: hall };
+            const rival = await neighbour.store.bookings.add({
+              ...time,
               detailsId: 'x',
-              month: '2026-12',
               status: 'approved',
             });
+            await store.approvals.add({ ...time, bookingId: rival.id });
           }
           return store.bookings.update(...args);
         },
@@ -362,7 +360,6 @@ it('runs a third kind of service from its settings alone', async () => {
     end: '2026-12-28T19:00',
     eventType: '',
     participants: 5,
-    phone: '',
   };
   const id = await book(resident, workshop, monday);
   expect(await approveBooking(manager, id)).toMatchObject({ ok: true });
@@ -374,27 +371,84 @@ it('runs a third kind of service from its settings alone', async () => {
   });
 });
 
-it('keeps a phone number for the person and the managers only', async () => {
-  const hall = await person('manager-1', true).store.services.add({
-    ...HALL,
-    phoneField: 'required',
-  });
-  const resident = person('u1');
-  const phone = '050-000-0000';
-  expect(await requestBooking(resident, hall.id, PARTY, 'en')).toMatchObject({
-    reason: 'fields',
-    fields: ['phone'],
-  });
-  const result = await requestBooking(resident, hall.id, { ...PARTY, phone }, 'en');
-  if (!result.ok) throw new Error(result.reason);
-  const { detailsId } = result.booking.data;
-  expect((await resident.store.details.get(detailsId))?.data.phone).toBe(phone);
-  expect((await person('manager-1', true).store.details.get(detailsId))?.data.phone).toBe(phone);
+describe('approvals', () => {
+  /** What anyone can do outside the app's screens: change their own booking. */
+  async function forge(who: Context, id: string, patch: object) {
+    const record = (await who.store.bookings.get(id))!;
+    await who.store.bookings.update(id, { ...record.data, ...patch });
+  }
+  const trusted = async (hall: string, id: string) => {
+    const service = (await manager.store.services.get(hall))!;
+    return (await readBooking(manager.store, service, id))?.data.status;
+  };
+  const approvals = async () => (await resident.store.approvals.list()).map((a) => a.data);
 
-  // The database shows private records only to their owner and the app's managers. The local
-  // stand-in used here doesn't, so check how it was saved, and that nothing shared has the number.
-  expect((await resident.store.details.get(detailsId))?.visibility).toBe('private');
-  expect(JSON.stringify(await person('u2').store.bookings.list())).not.toContain(phone);
+  it('count only when the manager gave them, and block nobody otherwise', async () => {
+    const hall = await open(HALL);
+    const mine = await book(resident, hall);
+    await forge(resident, mine, { status: 'approved' });
+    expect(await trusted(hall, mine)).toBe('pending');
+    const other = await book(neighbour, hall);
+    expect(await approveBooking(manager, other)).toMatchObject({ ok: true });
+    expect(await trusted(hall, other)).toBe('approved');
+    expect(await approveBooking(manager, mine)).toEqual({ ok: false, reason: 'taken' });
+  });
+
+  it('are for the time the manager saw', async () => {
+    const hall = await open(HALL);
+    const id = await book(resident, hall);
+    await approveBooking(manager, id);
+    await forge(resident, id, { end: '2027-01-01T01:00' });
+    expect(await trusted(hall, id)).toBe('pending');
+    // The manager can still say yes to the new time, and the old approval goes away.
+    expect(await approveBooking(manager, id)).toMatchObject({ ok: true });
+    expect(await trusted(hall, id)).toBe('approved');
+    expect(await approvals()).toMatchObject([{ bookingId: id, end: '2027-01-01T01:00' }]);
+  });
+
+  it('move with the booking, and are gone once it is cancelled', async () => {
+    const hall = await open(HALL);
+    const id = await book(resident, hall);
+    await approveBooking(manager, id);
+    const range = { start: '2027-02-02T20:00', end: '2027-02-02T22:00' };
+    expect(await rescheduleBooking(manager, id, range)).toMatchObject({ ok: true });
+    expect(await trusted(hall, id)).toBe('approved');
+    expect(await approvals()).toMatchObject([{ bookingId: id, ...range }]);
+    await cancelAsManager(manager, id);
+    await forge(resident, id, { status: 'approved' });
+    expect(await trusted(hall, id)).toBe('pending');
+  });
+
+  it('cannot be brought back into a time that was given to someone else', async () => {
+    const hall = await open(HALL);
+    const id = await book(resident, hall);
+    await approveBooking(manager, id);
+    await cancelMyBooking(resident, id);
+    const next = await book(neighbour, hall);
+    await approveBooking(manager, next);
+    await forge(resident, id, { status: 'approved' });
+    expect(await trusted(hall, id)).toBe('pending');
+    expect(await trusted(hall, next)).toBe('approved');
+  });
+
+  it('are not left behind when approving fails', async () => {
+    const hall = await open(HALL);
+    const id = await book(resident, hall);
+    const { store } = manager;
+    const update = () => Promise.reject(new Error('offline'));
+    const broken = { ...store, bookings: { ...store.bookings, update } };
+    expect(await approveBooking({ ...manager, store: broken }, id)).toEqual({
+      ok: false,
+      reason: 'failed',
+    });
+    expect(await approvals()).toEqual([]);
+  });
+
+  it('are not needed where the app approves by itself', async () => {
+    const court = await open(COURT);
+    expect(await trusted(court, await book(resident, court, GAME))).toBe('approved');
+    expect(await approvals()).toEqual([]);
+  });
 });
 
 describe('the two sports courts', () => {

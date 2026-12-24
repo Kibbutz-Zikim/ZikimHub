@@ -274,21 +274,11 @@ describe('the form', () => {
     ...at('2026-12-25T10:00', '2026-12-25T11:00'),
     eventType: ' ',
     participants: null,
-    phone: '',
   };
   it('asks only for what the service needs', () => {
     expect(fieldProblems(HALL, form)).toEqual(['eventType', 'participants']);
     expect(fieldProblems(COURT, form)).toEqual([]);
     expect(fieldProblems(COURT, { ...form, participants: 0 })).toEqual(['participants']);
-
-    const withPhone: Service = { ...COURT, phoneField: 'required' };
-    for (const phone of ['', '   ', '12345', 'call me', '050-000-000x']) {
-      expect(fieldProblems(withPhone, { ...form, phone })).toEqual(['phone']);
-    }
-    for (const phone of ['050-000-0000', '+972 50 000 0000']) {
-      expect(fieldProblems(withPhone, { ...form, phone })).toEqual([]);
-    }
-    expect(fieldProblems({ ...COURT, phoneField: 'optional' }, form)).toEqual([]);
   });
 });
 

@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -82,7 +82,6 @@ const PARTY = {
   end: '2027-01-01T02:00',
   eventType: 'Birthday',
   participants: 30,
-  phone: '',
 };
 
 /** A hall with one waiting request from Tester u1. */
@@ -247,13 +246,38 @@ describe('a manager', () => {
     expect(screen.getByText('Have fun')).toBeVisible();
   }, 20_000);
 
-  it('sees nothing of a service that someone else manages', async () => {
+  it('sees no bookings of a service that someone else manages, until taking it over', async () => {
     await hallWithRequest();
     await renderApp(OTHER_MANAGER);
     await press('Manage');
     expect(await screen.findByText('You don’t manage any services yet')).toBeVisible();
-    expect(screen.queryByText(/Test hall/)).toBeNull();
+    expect(screen.queryByText(/waiting for an answer/)).toBeNull();
+    await press(/^Take over/);
+    const dialog = await screen.findByRole('dialog');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Take over' }));
+    await waitFor(() => expect(screen.queryByText('Services others manage')).toBeNull());
+    await press(/Test hall/);
+    expect(await screen.findByText('Tester u1')).toBeVisible();
   });
+
+  it('can call someone who added a phone number, and sees when there is none', async () => {
+    await hallWithRequest();
+    const data = createLocalDataBackend('manager-1', 'Manager One');
+    let numbers: Record<string, string> = { u1: '0500000000' };
+    data.phoneNumbers = () => Promise.resolve(numbers);
+    const open = async () => {
+      const view = await renderApp(MANAGER, { data });
+      await press(/^Answer/);
+      await press('See details');
+      return view;
+    };
+    const { unmount } = await open();
+    expect(await screen.findByRole('link', { name: '0500000000' })).toBeVisible();
+    unmount();
+    numbers = {};
+    await open();
+    expect(await screen.findByText('No number in their profile')).toBeVisible();
+  }, 20_000);
 
   it('changes the settings, and sees the bookings that a closure touches', async () => {
     await hallWithRequest();

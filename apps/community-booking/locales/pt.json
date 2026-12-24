@@ -69,7 +69,7 @@
     }
   },
   "info": {
-    "title": "Informações e regras",
+    "title": "Detalhes e regras",
     "rules": "Regras de uso",
     "equipment": "Equipamentos: o que pode e o que não pode",
     "key": "Pegar e devolver a chave",
@@ -80,8 +80,8 @@
     "date": "Data",
     "start": "Hora de início",
     "end": "Hora de término",
-    "choose": "Escolha um horário",
-    "startFirst": "Primeiro a hora de início",
+    "choose": "Escolha",
+    "startFirst": "Início primeiro",
     "slot": "Horário",
     "nothing": "Não há horários livres neste dia. Escolha outra data.",
     "length": "Por quanto tempo?"
@@ -97,15 +97,14 @@
     "noteHint": "É enviada junto com a ação que você escolher.",
     "formerMember": "Ex-membro",
     "phone": "Telefone",
-    "phoneOptional": "Telefone (opcional)",
-    "phoneHint": "Para o responsável poder ligar sobre a reserva. Só os responsáveis podem ver isto."
+    "phoneNone": "Não há número no perfil",
+    "phoneFailed": "Não conseguimos carregar o número."
   },
   "fieldError": {
     "time": "Escolha um horário.",
     "eventType": "Escreva qual é o evento.",
     "participants": "Escreva quantas pessoas, pelo menos 1.",
-    "agreed": "Leia as regras e marque esta caixa.",
-    "phone": "Escreva um número completo, por exemplo 0500000000."
+    "agreed": "Leia as regras e marque esta caixa."
   },
   "request": {
     "title": {
@@ -134,7 +133,13 @@
         "message": "O espaço é seu. Veja ou cancele em “Minhas reservas”."
       }
     },
-    "toHome": "Voltar ao início"
+    "toHome": "Voltar ao início",
+    "privacy": {
+      "title": "Quem pode ver esta reserva?",
+      "name": "Nas telas do aplicativo, só os responsáveis veem quem reservou. Mas seu nome é salvo com o horário, e qualquer pessoa conectada poderia encontrá-lo fora das telas. O tipo de evento e o número de participantes só são vistos pelos responsáveis.",
+      "phone": "Os responsáveis também podem ver o telefone do seu perfil.",
+      "noPhone": "Para o responsável poder ligar para você, adicione um telefone no seu perfil. É opcional."
+    }
   },
   "mine": {
     "title": "Minhas reservas",
@@ -196,7 +201,14 @@
       "cancel": "A reserva foi cancelada.",
       "move": "A data foi alterada."
     },
-    "noteFailed": "A mensagem para a pessoa não foi salva."
+    "noteFailed": "A mensagem para a pessoa não foi salva.",
+    "others": {
+      "title": "Outros serviços",
+      "about": "Você pode assumir um serviço se isso foi combinado ou se o responsável saiu.",
+      "button": "Assumir",
+      "question": "Assumir {{name}}?",
+      "message": "Quem gerencia agora não poderá mais gerenciar. Todas as reservas e ajustes passarão para você."
+    }
   },
   "newService": {
     "title": "Novo serviço",

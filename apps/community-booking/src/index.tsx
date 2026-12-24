@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAppT } from '@zikim/sdk';
 import { Page, PageHeader, StateMessage } from '@zikim/ui';
-import { LIST_LIMIT } from './actions';
+import { LIST_LIMIT } from './store';
 import { isService, type ServiceRecord } from './data';
 import { useBooking, useLoad } from './hooks';
 import { Loaded } from './parts';
@@ -80,7 +80,11 @@ function Screen({
     case 'mine':
       return <MyBookings {...props} />;
     case 'manageHome':
-      return canCreateService(me) ? <ManageHome {...props} /> : <Closed onBack={onBack} />;
+      return canCreateService(me) ? (
+        <ManageHome {...props} onChanged={reloadServices} />
+      ) : (
+        <Closed onBack={onBack} />
+      );
     case 'newService':
       return canCreateService(me) ? (
         <NewService {...props} onCreated={reloadServices} />

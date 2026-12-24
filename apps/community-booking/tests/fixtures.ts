@@ -4,8 +4,9 @@ import {
   type Collection,
   type DataBackend,
 } from '@zikim/sdk';
-import type { Context, Store } from '../src/actions';
+import type { Context } from '../src/actions';
 import {
+  APPROVALS,
   BLOCKS,
   BOOKINGS,
   BOOKING_DETAILS,
@@ -14,6 +15,7 @@ import {
   type BookingRecord,
   type Service,
 } from '../src/data';
+import type { Store } from '../src/store';
 import { monthOf } from '../src/time';
 
 export const NOW = '2026-12-24T12:00';
@@ -37,7 +39,6 @@ export const HALL: Service = {
   bookableUntil: null,
   eventTypeField: 'required',
   participantsField: 'required',
-  phoneField: 'off',
   rulesText: '',
   equipmentText: '',
   keyText: '',
@@ -125,6 +126,7 @@ export function person(id: string, isAppAdmin = false, now = NOW): Context & { s
       services: collection(backend, SERVICES),
       blocks: collection(backend, BLOCKS),
       bookings: collection(backend, BOOKINGS),
+      approvals: collection(backend, APPROVALS),
       details: collection(backend, BOOKING_DETAILS),
     },
   };
