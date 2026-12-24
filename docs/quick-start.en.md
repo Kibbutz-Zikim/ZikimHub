@@ -63,7 +63,9 @@ git push -u origin my-app
 
 The first time, GitHub asks you to sign in, then prints a link for opening a **pull request** (a
 request to add your app). At the end, you show your app **from your own laptop**. Adding it to the
-shared app comes later, after a review and a short contributor agreement.
+shared app comes later, after a review. We'll also ask you to agree once to a
+[short consent](../CLA.md): you keep ownership of your code, and the
+kibbutz may use and change it for any purpose, including commercially.
 
 ## Five rules
 

@@ -19,7 +19,7 @@ To change a decision, add a new ADR that supersedes the old one. Don't rewrite h
 | [0010](0010-ci-and-pr-gates.md)               | CI, PR gates and environments                                | Accepted |
 | [0011](0011-backup-and-recovery.md)           | Backup and disaster recovery                                 | Accepted |
 | [0012](0012-sdk-evolution.md)                 | SDK evolution: shared-tool proposals and patch notes         | Accepted |
-| [0013](0013-licensing.md)                     | Licensing: CLA + PolyForm Noncommercial                      | Proposed |
+| [0013](0013-licensing.md)                     | Licensing: contributor consent + PolyForm Noncommercial      | Accepted |
 | [0014](0014-no-real-money.md)                 | No real money; wallet uses the kibbutz account system        | Proposed |
 | [0015](0015-app-data-record-store.md)         | App data: a shared record store first, per-app schemas later | Accepted |
 | [0016](0016-admin-apps-and-developer-mode.md) | Built-in admin apps and developer mode                       | Accepted |
