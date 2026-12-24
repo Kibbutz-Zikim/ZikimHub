@@ -1,0 +1,20 @@
+{
+  "slug": "zikim-pub",
+  "kind": "internal",
+  "name": {
+    "he": "פאב זיקים",
+    "en": "Zikim Pub",
+    "es": "Pub de Zikim",
+    "pt": "Pub de Zikim"
+  },
+  "description": {
+    "he": "הרכישות שלך בפאב",
+    "en": "Your purchases at the pub",
+    "es": "Tus compras en el pub",
+    "pt": "As suas compras no pub"
+  },
+  "icon": "🍻",
+  "sdkVersion": "0.10.0",
+  "environments": ["dev"],
+  "roles": ["member"]
+}
