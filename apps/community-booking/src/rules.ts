@@ -18,6 +18,9 @@ export function overlaps(a: TimeRange, b: TimeRange): boolean {
   return a.start < b.end && b.start < a.end;
 }
 
+/** Free hours are offered every half hour. */
+const STEP_MINUTES = 30;
+
 // ---- Opening hours ----
 
 /** The opening hours that begin on this date. They may end on the next one. */
@@ -200,8 +203,10 @@ export function daySegments(
   if (service.timeMode === 'slots') {
     return slotsOn(service, date).map((slot) => ({ ...slot, kind: kindOf(slot) }));
   }
-  // The first moment that can still be booked is the minute after now.
-  const cuts = new Set([open.start, open.end, addMinutes(now, 1), `${addDays(date, 1)}T00:00`]);
+  // Today is free from the next half hour, the first time the form offers.
+  let next = open.start;
+  while (next <= now) next = addMinutes(next, STEP_MINUTES);
+  const cuts = new Set([open.start, open.end, next, `${addDays(date, 1)}T00:00`]);
   for (const { start, end } of [...blocks, ...bookings.map((b) => b.data)]) {
     cuts.add(start);
     cuts.add(end);
@@ -266,4 +271,59 @@ export function bookingsHurtByChange(
       timeProblem(before, data, [], now) === null &&
       timeProblem(after, data, [], now) !== null,
   );
+}
+
+// ---- Choosing a time ----
+
+/** Bookings and blocks around a day, and whose own time to ignore when moving a booking. */
+export type DayContext = {
+  bookings: BookingRecord[];
+  blocks: Block[];
+  now: string;
+  ignoreId?: string;
+};
+
+function canBook(service: Service, range: TimeRange, day: DayContext): boolean {
+  return (
+    timeProblem(service, range, day.blocks, day.now) === null &&
+    overlapping(day.bookings, range, 'approved', day.ignoreId).length === 0
+  );
+}
+
+/** When a booking can begin, every half hour of the opening hours that begin on this date. */
+export function startOptions(service: Service, date: string, day: DayContext): string[] {
+  const open = openingOn(service, date);
+  if (!open) return [];
+  const step = Math.min(STEP_MINUTES, service.maxMinutes);
+  const starts: string[] = [];
+  for (let start = open.start; start < open.end; start = addMinutes(start, step)) {
+    const end = addMinutes(start, step);
+    if (canBook(service, { start, end: end < open.end ? end : open.end }, day)) starts.push(start);
+  }
+  return starts;
+}
+
+/** When a booking that begins at `start` can end: until closing, the next booking or the longest time. */
+export function endOptions(
+  service: Service,
+  date: string,
+  start: string,
+  day: DayContext,
+): string[] {
+  const open = openingOn(service, date);
+  if (!open) return [];
+  const step = Math.min(STEP_MINUTES, service.maxMinutes);
+  const ends: string[] = [];
+  for (let end = start; end < open.end;) {
+    const next = addMinutes(end, step);
+    end = next < open.end ? next : open.end;
+    if (!canBook(service, { start, end }, day)) break;
+    ends.push(end);
+  }
+  return ends;
+}
+
+/** The fixed slots of a day that nobody has yet. */
+export function freeSlots(service: Service, date: string, day: DayContext): TimeRange[] {
+  return slotsOn(service, date).filter((slot) => canBook(service, slot, day));
 }

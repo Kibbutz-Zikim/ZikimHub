@@ -1,6 +1,246 @@
 {
   "home": {
-    "emptyTitle": "Em breve você poderá reservar",
-    "emptyMessage": "Aqui vão aparecer os espaços da comunidade, como o salão e a quadra."
+    "choose": "O que você quer reservar?",
+    "guest": "Entre na sua conta para reservar.",
+    "emptyTitle": "Ainda não há nada para reservar",
+    "emptyMessage": "Aqui vão aparecer os espaços da comunidade, como o salão e as quadras.",
+    "emptyManager": "Adicione o primeiro serviço, por exemplo o salão."
+  },
+  "approval": {
+    "manual": "Com aprovação do responsável",
+    "auto": "Aprovação imediata se estiver livre"
+  },
+  "status": {
+    "pending": "Aguardando aprovação",
+    "approved": "Aprovada",
+    "rejected": "Recusada",
+    "cancelled": "Cancelada",
+    "expired": "A data já passou"
+  },
+  "when": {
+    "hours": "das {{from}} às {{to}}",
+    "hoursNextDay": "das {{from}} às {{to}} do dia seguinte",
+    "nextDay": "{{time}} do dia seguinte"
+  },
+  "moved": "A data desta reserva mudou. Antes era: {{date}}, {{hours}}.",
+  "error": {
+    "title": "Não conseguimos carregar",
+    "message": "Verifique sua conexão com a internet e tente de novo.",
+    "retry": "Tentar de novo"
+  },
+  "closed": {
+    "title": "Esta tela não está disponível",
+    "message": "Volte e escolha outra coisa"
+  },
+  "calendar": {
+    "previous": "Mês anterior",
+    "next": "Próximo mês",
+    "today": "hoje"
+  },
+  "day": {
+    "free": "Livre",
+    "full": "Cheio",
+    "closed": "Fechado",
+    "unknown": "Sem dados",
+    "plain": "{{state}}",
+    "withPending": "{{state}}, com um pedido aguardando aprovação"
+  },
+  "segment": {
+    "free": "Livre",
+    "pending": "Há um pedido em espera",
+    "taken": "Ocupado",
+    "blocked": "Fechado"
+  },
+  "service": {
+    "calendar": "Quando está livre?",
+    "pendingLegend": "⏳ Há um pedido aguardando aprovação. Você ainda pode pedir.",
+    "closedDay": "Fechado neste dia",
+    "closedHint": "Escolha outro dia no calendário.",
+    "blockReason": "Motivo do fechamento",
+    "ask": {
+      "manual": "Pedir uma reserva",
+      "auto": "Reservar neste dia"
+    }
+  },
+  "info": {
+    "title": "Informações e regras",
+    "rules": "Regras de uso",
+    "equipment": "Equipamentos: o que pode e o que não pode",
+    "key": "Pegar e devolver a chave",
+    "cost": "Custo",
+    "more": "Bom saber"
+  },
+  "pick": {
+    "date": "Data",
+    "start": "Hora de início",
+    "end": "Hora de término",
+    "choose": "Escolha um horário",
+    "startFirst": "Primeiro a hora de início",
+    "slot": "Horário",
+    "nothing": "Não há horários livres neste dia. Escolha outra data."
+  },
+  "field": {
+    "eventType": "Tipo de evento",
+    "eventTypeOptional": "Tipo de evento (opcional)",
+    "eventTypeHint": "Por exemplo: um aniversário. Só os responsáveis podem ver isto.",
+    "participants": "Número de pessoas",
+    "participantsOptional": "Número de pessoas (opcional)",
+    "note": "Mensagem do responsável",
+    "noteOptional": "Mensagem para a pessoa (opcional)",
+    "noteHint": "É enviada junto com a ação que você escolher.",
+    "formerMember": "Ex-membro"
+  },
+  "fieldError": {
+    "time": "Escolha um horário.",
+    "eventType": "Escreva qual é o evento.",
+    "participants": "Escreva quantas pessoas, pelo menos 1.",
+    "agreed": "Leia as regras e marque esta caixa."
+  },
+  "request": {
+    "title": {
+      "manual": "Pedir uma reserva",
+      "auto": "Nova reserva"
+    },
+    "when": "Quando?",
+    "details": "Sobre o evento",
+    "agree": "Li as regras",
+    "toSummary": "Ver o resumo",
+    "summary": "Antes de enviar",
+    "edit": "Mudar os dados",
+    "send": {
+      "manual": "Enviar pedido",
+      "auto": "Reservar"
+    },
+    "needsApproval": "A reserva depende da aprovação do responsável. A resposta vai aparecer em “Minhas reservas”.",
+    "pendingWarning": "Outra pessoa já pediu este horário e aguarda resposta. Você ainda pode enviar o seu.",
+    "done": {
+      "pending": {
+        "title": "Seu pedido foi enviado",
+        "message": "A reserva aguarda a aprovação do responsável."
+      },
+      "approved": {
+        "title": "Sua reserva está aprovada",
+        "message": "O espaço é seu. Veja ou cancele em “Minhas reservas”."
+      }
+    },
+    "toHome": "Voltar ao início"
+  },
+  "mine": {
+    "title": "Minhas reservas",
+    "upcoming": "Próximas",
+    "past": "Anteriores",
+    "no_upcoming": "Não há reservas próximas.",
+    "no_past": "Não há reservas anteriores.",
+    "emptyTitle": "Ainda não há reservas",
+    "emptyMessage": "Aqui vão aparecer suas reservas e as respostas.",
+    "gone": "Um serviço que não existe mais"
+  },
+  "cancel": {
+    "button": "Cancelar reserva",
+    "title": "Cancelar esta reserva?",
+    "keep": "Manter a reserva",
+    "message": "Uma reserva cancelada não pode ser recuperada, mas você pode fazer outra."
+  },
+  "manage": {
+    "title": "Gerenciar",
+    "subtitle": "Os serviços que você gerencia",
+    "service": "Gerenciar reservas",
+    "emptyTitle": "Você ainda não gerencia serviços",
+    "emptyMessage": "Quem cria um serviço é responsável por ele.",
+    "inactive": "Inativo",
+    "list": "Lista",
+    "calendar": "Calendário",
+    "open": "Ver detalhes",
+    "group": {
+      "pending": "Aguardando aprovação",
+      "approved": "Aprovadas",
+      "expired": "Pedidos com data passada"
+    },
+    "none": {
+      "pending": "Não há pedidos em espera.",
+      "approved": "Não há reservas próximas."
+    },
+    "noBookingsTitle": "Ainda não há reservas",
+    "noBookingsMessage": "Novos pedidos vão aparecer aqui.",
+    "dayEmpty": "Não há reservas neste dia",
+    "dayCounts": "{{pending}}, {{approved}}",
+    "countPending_one": "1 em espera",
+    "countPending_other": "{{count}} em espera",
+    "countApproved_one": "1 aprovada",
+    "countApproved_other": "{{count}} aprovadas",
+    "legend": "⏳ aguardando aprovação, ✅ aprovadas",
+    "booking": "Detalhes da reserva",
+    "actions": "O que você quer fazer?",
+    "approve": "Aprovar",
+    "reject": "Recusar",
+    "rejectTitle": "Recusar este pedido?",
+    "move": "Mudar a data",
+    "saveMove": "Salvar nova data",
+    "back": "Deixar como está",
+    "cancelMessage": "A pessoa vai ver que foi cancelada. Não pode ser recuperada.",
+    "alsoPending": "Outro pedido aguarda o mesmo horário.",
+    "done": {
+      "approve": "A reserva foi aprovada.",
+      "reject": "O pedido foi recusado.",
+      "cancel": "A reserva foi cancelada.",
+      "move": "A data foi alterada."
+    },
+    "noteFailed": "A mensagem para a pessoa não foi salva."
+  },
+  "newService": {
+    "title": "Novo serviço",
+    "subtitle": "Comece com um modelo e dê um nome.",
+    "template": "Que tipo de serviço?",
+    "templates": {
+      "hall": {
+        "name": "Salão",
+        "about": "Horas à escolha, com aprovação"
+      },
+      "football": {
+        "name": "Campo de futebol",
+        "about": "Uma hora por reserva, aprovação imediata"
+      },
+      "tennis": {
+        "name": "Quadra de tênis",
+        "about": "Uma hora por reserva, aprovação imediata"
+      },
+      "general": {
+        "name": "Serviço geral",
+        "about": "Horas à escolha, com aprovação"
+      }
+    },
+    "name": "Nome do serviço",
+    "nameLabel": "O nome que todos vão ver",
+    "nameMissing": "Escreva um nome.",
+    "temporaryNotice": "As regras, o custo e o horário começam com texto provisório. Atualize antes do uso real.",
+    "create": "Criar serviço",
+    "temporary": {
+      "rules": "Texto provisório, precisa ser atualizado. Aqui entram as regras de uso.",
+      "equipment": "Texto provisório, precisa ser atualizado. Aqui entra que equipamentos podem ou não ser usados.",
+      "key": "Texto provisório, precisa ser atualizado. Aqui entra como pegar e devolver a chave.",
+      "cost": "Texto provisório, precisa ser atualizado. Aqui entra o custo.",
+      "more": "Texto provisório, precisa ser atualizado. O horário do calendário também é provisório."
+    }
+  },
+  "refusal": {
+    "notFound": "Não encontramos. Talvez tenha sido removido.",
+    "notAllowed": "Esta conta não pode fazer isso.",
+    "inactive": "Este serviço não aceita novas reservas no momento.",
+    "tooLate": "Esta reserva não pode ser alterada: já foi encerrada ou a data passou.",
+    "fields": "Faltam dados. Confira o formulário.",
+    "taken": "Uma reserva aprovada já ocupa este horário. Escolha outro.",
+    "tooMany": "Há reservas demais para saber o que está livre. Fale com a equipe do app.",
+    "failed": "Não conseguimos salvar. O que você escreveu ainda está aqui. Verifique a conexão e tente de novo.",
+    "unsure": "A conexão caiu e não sabemos o que foi salvo. Confira a reserva antes de tentar de novo.",
+    "time": {
+      "invalid": "Escolha uma data e horários.",
+      "past": "Este horário já passou. Escolha outro.",
+      "outsideDates": "Não é possível reservar nesta data.",
+      "overnight": "Este serviço não pode ser reservado depois da meia-noite.",
+      "tooLong": "A reserva é longa demais. Escolha um término mais cedo.",
+      "closed": "Está fechado nesses horários. Escolha outros.",
+      "notASlot": "Escolha um dos horários mostrados.",
+      "blocked": "O espaço está fechado nesse horário."
+    }
   }
 }
