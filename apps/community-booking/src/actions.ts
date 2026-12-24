@@ -188,6 +188,7 @@ export function requestBooking(
         serviceId,
         eventType: service.eventTypeField === 'off' ? '' : form.eventType.trim(),
         participants: service.participantsField === 'off' ? null : form.participants,
+        phone: service.phoneField === 'off' ? '' : form.phone.trim(),
         managerNote: '',
         lang,
       },

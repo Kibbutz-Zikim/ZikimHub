@@ -17,12 +17,14 @@ const PARTY: BookingForm = {
   end: '2027-01-01T02:00',
   eventType: 'Birthday',
   participants: 30,
+  phone: '',
 };
 const GAME: BookingForm = {
   start: '2026-12-25T09:00',
   end: '2026-12-25T10:00',
   eventType: '',
   participants: null,
+  phone: '',
 };
 
 let resident: ReturnType<typeof person>;
@@ -359,6 +361,7 @@ it('runs a third kind of service from its settings alone', async () => {
     end: '2026-12-28T19:00',
     eventType: '',
     participants: 5,
+    phone: '',
   };
   const id = await book(resident, workshop, monday);
   expect(await approveBooking(manager, id)).toMatchObject({ ok: true });
@@ -368,4 +371,27 @@ it('runs a third kind of service from its settings alone', async () => {
   expect(await requestBooking(resident, workshop, sunday, 'en')).toMatchObject({
     problem: 'closed',
   });
+});
+
+it('keeps a phone number for the person and the managers only', async () => {
+  const hall = await person('manager-1', true).store.services.add({
+    ...HALL,
+    phoneField: 'required',
+  });
+  const resident = person('u1');
+  const phone = '050-000-0000';
+  expect(await requestBooking(resident, hall.id, PARTY, 'en')).toMatchObject({
+    reason: 'fields',
+    fields: ['phone'],
+  });
+  const result = await requestBooking(resident, hall.id, { ...PARTY, phone }, 'en');
+  if (!result.ok) throw new Error(result.reason);
+  const { detailsId } = result.booking.data;
+  expect((await resident.store.details.get(detailsId))?.data.phone).toBe(phone);
+  expect((await person('manager-1', true).store.details.get(detailsId))?.data.phone).toBe(phone);
+
+  // The database shows private records only to their owner and the app's managers. The local
+  // stand-in used here doesn't, so check how it was saved, and that nothing shared has the number.
+  expect((await resident.store.details.get(detailsId))?.visibility).toBe('private');
+  expect(JSON.stringify(await person('u2').store.bookings.list())).not.toContain(phone);
 });

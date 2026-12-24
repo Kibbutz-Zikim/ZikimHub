@@ -37,6 +37,7 @@ export const HALL: Service = {
   bookableUntil: null,
   eventTypeField: 'required',
   participantsField: 'required',
+  phoneField: 'off',
   rulesText: '',
   equipmentText: '',
   keyText: '',

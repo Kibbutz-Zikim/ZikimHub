@@ -10,6 +10,7 @@ import {
   Fact,
   Loaded,
   MovedNotice,
+  Phone,
   RefusalAlert,
   StatusBadge,
   When,
@@ -136,6 +137,11 @@ function MyBooking({
         )}
         {details?.participants != null && (
           <Fact label={t('field.participants')}>{format.number(details.participants)}</Fact>
+        )}
+        {details?.phone && (
+          <Fact label={t('field.phone')}>
+            <Phone number={details.phone} />
+          </Fact>
         )}
         {canCancel && (
           <div>

@@ -88,13 +88,17 @@
     "note": "Mensagem do responsável",
     "noteOptional": "Mensagem para a pessoa (opcional)",
     "noteHint": "É enviada junto com a ação que você escolher.",
-    "formerMember": "Ex-membro"
+    "formerMember": "Ex-membro",
+    "phone": "Telefone",
+    "phoneOptional": "Telefone (opcional)",
+    "phoneHint": "Para o responsável poder ligar sobre a reserva. Só os responsáveis podem ver isto."
   },
   "fieldError": {
     "time": "Escolha um horário.",
     "eventType": "Escreva qual é o evento.",
     "participants": "Escreva quantas pessoas, pelo menos 1.",
-    "agreed": "Leia as regras e marque esta caixa."
+    "agreed": "Leia as regras e marque esta caixa.",
+    "phone": "Escreva um número completo, por exemplo 050-000-0000."
   },
   "request": {
     "title": {

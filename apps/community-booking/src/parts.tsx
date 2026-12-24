@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { useAppT } from '@zikim/sdk';
 import {
   Alert,
+  Anchor,
   Badge,
   Button,
   Group,
@@ -108,6 +109,15 @@ export function Fact({ label, children }: { label: string; children: ReactNode }
       </Text>
       {typeof children === 'string' ? <Text>{children}</Text> : children}
     </div>
+  );
+}
+
+/** Numbers read left to right in every language. Tapping one calls it. */
+export function Phone({ number }: { number: string }) {
+  return (
+    <Anchor href={`tel:${number.replace(/[^\d+]/g, '')}`} fw={600} style={{ alignSelf: 'start' }}>
+      <bdi dir="ltr">{number}</bdi>
+    </Anchor>
   );
 }
 

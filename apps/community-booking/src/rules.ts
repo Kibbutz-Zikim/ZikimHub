@@ -160,9 +160,18 @@ export function canResidentCancel(record: BookingRecord, now: string): boolean {
 
 // ---- The request form ----
 
-export type BookingForm = TimeRange & { eventType: string; participants: number | null };
+export type BookingForm = TimeRange & {
+  eventType: string;
+  participants: number | null;
+  phone: string;
+};
 
-export type FieldProblem = 'eventType' | 'participants';
+export type FieldProblem = 'eventType' | 'participants' | 'phone';
+
+/** 9 to 15 digits, however people space them. */
+function isPhone(text: string): boolean {
+  return /^\+?\d{9,15}$/.test(text.replace(/[\s().-]/g, ''));
+}
 
 export function fieldProblems(service: Service, form: BookingForm): FieldProblem[] {
   const problems: FieldProblem[] = [];
@@ -171,6 +180,9 @@ export function fieldProblems(service: Service, form: BookingForm): FieldProblem
   const bad = participants !== null && !(Number.isInteger(participants) && participants > 0);
   const missing = service.participantsField === 'required' && participants === null;
   if (service.participantsField !== 'off' && (bad || missing)) problems.push('participants');
+  const phone = form.phone.trim();
+  if (service.phoneField !== 'off' && (phone ? !isPhone(phone) : service.phoneField === 'required'))
+    problems.push('phone');
   return problems;
 }
 

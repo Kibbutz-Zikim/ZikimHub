@@ -88,13 +88,17 @@
     "note": "Message from the manager",
     "noteOptional": "Message to the person (optional)",
     "noteHint": "It is sent with the action you choose.",
-    "formerMember": "Former member"
+    "formerMember": "Former member",
+    "phone": "Phone",
+    "phoneOptional": "Phone (optional)",
+    "phoneHint": "So the manager can call about the booking. Only the service managers can see this."
   },
   "fieldError": {
     "time": "Choose a time.",
     "eventType": "Write what the event is.",
     "participants": "Write how many people, at least 1.",
-    "agreed": "Read the rules and tick this box."
+    "agreed": "Read the rules and tick this box.",
+    "phone": "Write a full phone number, for example 050-000-0000."
   },
   "request": {
     "title": {

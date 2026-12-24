@@ -40,6 +40,7 @@ export type Service = {
   bookableUntil: string | null;
   eventTypeField: FieldMode;
   participantsField: FieldMode;
+  phoneField: FieldMode;
   rulesText: string;
   equipmentText: string;
   keyText: string;
@@ -65,6 +66,8 @@ export type BookingDetails = {
   serviceId: string;
   eventType: string;
   participants: number | null;
+  /** Private like the rest of this record. It never goes into `bookings`, which everyone can read. */
+  phone: string;
   managerNote: string;
   lang: Lang;
   /** The language of `managerNote`, once there is one. */
@@ -108,6 +111,7 @@ export function isService(v: unknown): v is Service {
     (v.bookableUntil === null || isDate(v.bookableUntil)) &&
     oneOf(FIELD_MODES, v.eventTypeField) &&
     oneOf(FIELD_MODES, v.participantsField) &&
+    oneOf(FIELD_MODES, v.phoneField) &&
     [v.name, v.icon, v.rulesText, v.equipmentText, v.keyText, v.costText, v.moreText].every(isText)
   );
 }
@@ -135,6 +139,7 @@ export function isBookingDetails(v: unknown): v is BookingDetails {
     isId(v.serviceId) &&
     isText(v.eventType) &&
     (v.participants === null || isCount(v.participants)) &&
+    isText(v.phone) &&
     isText(v.managerNote) &&
     oneOf(LANGS, v.lang) &&
     (v.noteLang === undefined || oneOf(LANGS, v.noteLang))

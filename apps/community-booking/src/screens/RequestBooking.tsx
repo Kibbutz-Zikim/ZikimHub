@@ -21,6 +21,7 @@ import type { ScreenProps } from '../index';
 import {
   Fact,
   Loaded,
+  Phone,
   RefusalAlert,
   ServiceInfo,
   StatusBadge,
@@ -57,6 +58,7 @@ export function RequestBooking({
   });
   const [eventType, setEventType] = useState('');
   const [participants, setParticipants] = useState<number | string>('');
+  const [phone, setPhone] = useState('');
   const [agreed, setAgreed] = useState(false);
   const [step, setStep] = useState<Step>('form');
   const [problems, setProblems] = useState<Problem[]>([]);
@@ -71,6 +73,7 @@ export function RequestBooking({
     end: picked.end,
     eventType,
     participants: participants === '' ? null : Number(participants),
+    phone,
   };
   const hasTime = picked.start !== '' && picked.end !== '';
 
@@ -135,7 +138,7 @@ export function RequestBooking({
     );
   }
 
-  const label = (field: 'eventType' | 'participants') =>
+  const label = (field: FieldProblem) =>
     t(data[`${field}Field`] === 'optional' ? `field.${field}Optional` : `field.${field}`);
   // A message goes away as soon as its field is filled in.
   const missing = findProblems();
@@ -173,7 +176,9 @@ export function RequestBooking({
                 />
               )}
             </Section>
-            {(data.eventTypeField !== 'off' || data.participantsField !== 'off') && (
+            {(data.eventTypeField !== 'off' ||
+              data.participantsField !== 'off' ||
+              data.phoneField !== 'off') && (
               <Section title={t('request.details')} icon="✏️">
                 {data.eventTypeField !== 'off' && (
                   <TextInput
@@ -197,6 +202,19 @@ export function RequestBooking({
                     hideControls
                     error={error('participants')}
                     onChange={setParticipants}
+                  />
+                )}
+                {data.phoneField !== 'off' && (
+                  <TextInput
+                    type="tel"
+                    autoComplete="tel"
+                    dir="ltr"
+                    label={label('phone')}
+                    description={t('field.phoneHint')}
+                    value={phone}
+                    maxLength={25}
+                    error={error('phone')}
+                    onChange={(e) => setPhone(e.currentTarget.value)}
                   />
                 )}
               </Section>
@@ -226,6 +244,11 @@ export function RequestBooking({
             )}
             {form.participants !== null && (
               <Fact label={t('field.participants')}>{format.number(form.participants)}</Fact>
+            )}
+            {phone.trim() && (
+              <Fact label={t('field.phone')}>
+                <Phone number={phone.trim()} />
+              </Fact>
             )}
             {data.approval === 'manual' && (
               <Alert variant="light" icon={<span aria-hidden>🙋</span>}>

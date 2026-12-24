@@ -28,6 +28,7 @@ import {
   Fact,
   Loaded,
   MovedNotice,
+  Phone,
   RefusalAlert,
   StatusBadge,
   When,
@@ -115,6 +116,11 @@ export function ManageBooking({
                 </div>
                 <When {...data} />
                 <MovedNotice booking={data} />
+                {details?.phone && (
+                  <Fact label={t('field.phone')}>
+                    <Phone number={details.phone} />
+                  </Fact>
+                )}
                 {details?.eventType && (
                   <Fact label={t('field.eventType')}>
                     <UserText lang={details.lang}>{details.eventType}</UserText>

@@ -82,6 +82,7 @@ const PARTY = {
   end: '2027-01-01T02:00',
   eventType: 'Birthday',
   participants: 30,
+  phone: '',
 };
 
 /** A hall with one waiting request from Tester u1. */
