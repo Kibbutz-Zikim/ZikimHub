@@ -31,7 +31,9 @@
     "volunteerEditHint": "Change topics and times",
     "helped_one": "You've helped once. Thank you!",
     "helped_other": "You've helped {{count}} times. Thank you!",
-    "admin": "⚙️ Manage"
+    "admin": "⚙️ Manage",
+    "adminCount_one": "⚙️ Manage (1 needs attention)",
+    "adminCount_other": "⚙️ Manage ({{count}} need attention)"
   },
   "notice": {
     "sent": "Your request is posted. You'll see here who takes it.",
@@ -43,7 +45,10 @@
     "volunteerRemoved": "The volunteer was removed.",
     "reopened": "The request is back on the board.",
     "topicAdded": "The topic was added.",
-    "thanked": "Your thanks were sent, and the request was deleted."
+    "thanked": "Your thanks were sent, and the request was deleted.",
+    "backup": "Thank you! It moves to you if they cancel.",
+    "gaveBack": "Thanks for telling us. It's back on the board.",
+    "gaveToBackup": "Thanks for telling us. The backup has it now."
   },
   "loadError": {
     "title": "We couldn't load the requests",
@@ -65,12 +70,16 @@
     "confirm": "All sorted, delete it",
     "reopen": "I still need help",
     "cancel": "Delete request",
-    "cancelled": "⏳ {{name}} can't make it. Looking for someone else."
+    "cancelled": "⏳ {{name}} can't make it. Looking for someone else.",
+    "replaced": "🤝 {{previous}} can't make it. Coming instead: {{name}}",
+    "advice": "Time is short. It's worth asking someone you know too."
   },
   "tasks": {
     "title": "What I'm helping with",
     "done": "Done",
-    "giveBack": "I can't make it, put it back"
+    "giveBack": "I can't make it, put it back",
+    "promoted": "{{name}} can't make it, so it's yours now.",
+    "soon": "This is very soon. If you can't make it, put it back now so there's time to find someone."
   },
   "forMe": {
     "title_one": "1 request suits you",
@@ -144,9 +153,10 @@
     "noRequests": "No requests right now",
     "state": {
       "open": "⏳ Waiting for a volunteer",
-      "late": "⚠️ Waiting over a day, or the day has passed",
+      "late": "⚠️ No volunteer, and time is short or has passed",
       "taken": "🤝 Taken by {{name}}",
-      "done": "✅ Done by {{name}}. Waiting for the resident to confirm."
+      "done": "✅ Done by {{name}}. Waiting for the resident to confirm.",
+      "cancelled": "⚠️ {{name}} cancelled. Someone else is needed."
     },
     "reopen": "Put back on the board",
     "delete": "Delete request",
@@ -174,7 +184,9 @@
       "nameOptional": "Name ({{language}}), optional",
       "nameError": "Write a name in Hebrew.",
       "add": "Add"
-    }
+    },
+    "backup": "🛟 Backup: {{name}}",
+    "noBackup": "🛟 No backup"
   },
   "thanks": {
     "title": "Thanks you received",
@@ -189,5 +201,14 @@
       "saved": "🌟 {{name}}: You helped me a lot!",
       "neighbour": "🏡 {{name}}: So good to have neighbours like you!"
     }
+  },
+  "backup": {
+    "title": "Be a backup",
+    "hint": "Someone has these. If they can't make it, the backup steps in.",
+    "takenBy": "🤝 Taken by {{name}}",
+    "be": "Be the backup",
+    "mine": "I'm the backup",
+    "explain": "If {{name}} can't make it, this moves to you.",
+    "stop": "I can't be the backup"
   }
 }

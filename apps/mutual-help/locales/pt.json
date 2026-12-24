@@ -31,7 +31,9 @@
     "volunteerEditHint": "Mudar temas e horários",
     "helped_one": "Você já ajudou uma vez. Obrigado!",
     "helped_other": "Você já ajudou {{count}} vezes. Obrigado!",
-    "admin": "⚙️ Administrar"
+    "admin": "⚙️ Administrar",
+    "adminCount_one": "⚙️ Administrar (1 precisa de atenção)",
+    "adminCount_other": "⚙️ Administrar ({{count}} precisam de atenção)"
   },
   "notice": {
     "sent": "Seu pedido foi publicado. Aqui você verá quem vai ajudar.",
@@ -43,7 +45,10 @@
     "volunteerRemoved": "O voluntário foi removido.",
     "reopened": "O pedido voltou à lista.",
     "topicAdded": "O tema foi adicionado.",
-    "thanked": "Seu agradecimento foi enviado e o pedido foi apagado."
+    "thanked": "Seu agradecimento foi enviado e o pedido foi apagado.",
+    "backup": "Obrigado! Passa para você se cancelarem.",
+    "gaveBack": "Obrigado por avisar. Voltou à lista.",
+    "gaveToBackup": "Obrigado por avisar. Agora está com o reserva."
   },
   "loadError": {
     "title": "Não conseguimos carregar os pedidos",
@@ -65,12 +70,16 @@
     "confirm": "Deu certo, apagar",
     "reopen": "Ainda preciso de ajuda",
     "cancel": "Apagar pedido",
-    "cancelled": "⏳ {{name}} não pode ir. Procurando outra pessoa."
+    "cancelled": "⏳ {{name}} não pode ir. Procurando outra pessoa.",
+    "replaced": "🤝 {{previous}} não pode ir. No lugar, vai: {{name}}",
+    "advice": "O tempo é curto. Peça também a alguém que você conhece."
   },
   "tasks": {
     "title": "O que vou fazer",
     "done": "Feito",
-    "giveBack": "Não posso, devolver à lista"
+    "giveBack": "Não posso, devolver à lista",
+    "promoted": "{{name}} não pode ir. Agora é com você.",
+    "soon": "É muito em breve. Se não puder, devolva agora para dar tempo de achar alguém."
   },
   "forMe": {
     "title_one": "1 pedido para você",
@@ -144,9 +153,10 @@
     "noRequests": "Não há pedidos agora",
     "state": {
       "open": "⏳ Esperando um voluntário",
-      "late": "⚠️ Espera há mais de um dia ou a data já passou",
+      "late": "⚠️ Sem voluntário, e o tempo é curto ou já passou",
       "taken": "🤝 Com {{name}}",
-      "done": "✅ Feito por {{name}}. Falta o morador confirmar."
+      "done": "✅ Feito por {{name}}. Falta o morador confirmar.",
+      "cancelled": "⚠️ {{name}} cancelou. Precisa de outra pessoa."
     },
     "reopen": "Devolver à lista",
     "delete": "Apagar pedido",
@@ -174,10 +184,12 @@
       "nameOptional": "Nome ({{language}}), opcional",
       "nameError": "Escreva um nome em hebraico.",
       "add": "Adicionar"
-    }
+    },
+    "backup": "🛟 Reserva: {{name}}",
+    "noBackup": "🛟 Sem reserva"
   },
   "thanks": {
-    "title": "Agradecimentos para você",
+    "title": "Recados para você",
     "ask": "Agradecer a {{name}}?",
     "hint": "O pedido será apagado de qualquer forma.",
     "thanks": "💛 Muito obrigado!",
@@ -189,5 +201,14 @@
       "saved": "🌟 {{name}}: Você me ajudou muito!",
       "neighbour": "🏡 {{name}}: Que bom ter vizinhos assim!"
     }
+  },
+  "backup": {
+    "title": "Ser reserva",
+    "hint": "Alguém já pegou. Se não puder, vai o reserva.",
+    "takenBy": "🤝 Com {{name}}",
+    "be": "Ser reserva",
+    "mine": "Sou reserva",
+    "explain": "Se {{name}} não puder ir, passa para você.",
+    "stop": "Não posso ser reserva"
   }
 }

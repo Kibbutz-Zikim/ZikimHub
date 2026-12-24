@@ -31,7 +31,9 @@
     "volunteerEditHint": "Cambiar temas y horarios",
     "helped_one": "Has ayudado una vez. ¡Gracias!",
     "helped_other": "Has ayudado {{count}} veces. ¡Gracias!",
-    "admin": "⚙️ Administrar"
+    "admin": "⚙️ Administrar",
+    "adminCount_one": "⚙️ Administrar (1 necesita atención)",
+    "adminCount_other": "⚙️ Administrar ({{count}} necesitan atención)"
   },
   "notice": {
     "sent": "Tu pedido está publicado. Aquí verás quién lo toma.",
@@ -43,7 +45,10 @@
     "volunteerRemoved": "Se quitó al voluntario.",
     "reopened": "El pedido volvió a la lista.",
     "topicAdded": "Se añadió el tema.",
-    "thanked": "Se envió tu agradecimiento y el pedido se eliminó."
+    "thanked": "Se envió tu agradecimiento y el pedido se eliminó.",
+    "backup": "¡Gracias! Te tocará a ti si cancelan.",
+    "gaveBack": "Gracias por avisar. Volvió a la lista.",
+    "gaveToBackup": "Gracias por avisar. Ahora la tiene el suplente."
   },
   "loadError": {
     "title": "No pudimos cargar los pedidos",
@@ -65,12 +70,16 @@
     "confirm": "Todo listo, eliminar",
     "reopen": "Aún necesito ayuda",
     "cancel": "Eliminar pedido",
-    "cancelled": "⏳ {{name}} no puede ir. Buscamos a otra persona."
+    "cancelled": "⏳ {{name}} no puede ir. Buscamos a otra persona.",
+    "replaced": "🤝 {{previous}} no puede ir. Irá en su lugar: {{name}}",
+    "advice": "Queda poco tiempo. Pregunta también a alguien que conozcas."
   },
   "tasks": {
     "title": "Lo que voy a hacer",
     "done": "Hecho",
-    "giveBack": "No puedo, devolver a la lista"
+    "giveBack": "No puedo, devolver a la lista",
+    "promoted": "{{name}} no puede ir. Ahora te toca a ti.",
+    "soon": "Es muy pronto. Si no puedes, devuélvelo ahora para poder encontrar a alguien."
   },
   "forMe": {
     "title_one": "1 pedido para ti",
@@ -144,9 +153,10 @@
     "noRequests": "No hay pedidos ahora",
     "state": {
       "open": "⏳ Esperando a un voluntario",
-      "late": "⚠️ Espera más de un día o la fecha ya pasó",
+      "late": "⚠️ Sin voluntario, y queda poco tiempo o ya pasó",
       "taken": "🤝 Lo tiene {{name}}",
-      "done": "✅ Hecho por {{name}}. Falta que el residente lo confirme."
+      "done": "✅ Hecho por {{name}}. Falta que el residente lo confirme.",
+      "cancelled": "⚠️ {{name}} canceló. Hace falta otra persona."
     },
     "reopen": "Devolver a la lista",
     "delete": "Eliminar pedido",
@@ -174,10 +184,12 @@
       "nameOptional": "Nombre ({{language}}), opcional",
       "nameError": "Escribe un nombre en hebreo.",
       "add": "Añadir"
-    }
+    },
+    "backup": "🛟 Suplente: {{name}}",
+    "noBackup": "🛟 Sin suplente"
   },
   "thanks": {
-    "title": "Agradecimientos para ti",
+    "title": "Gracias recibidas",
     "ask": "¿Dar las gracias a {{name}}?",
     "hint": "El pedido se eliminará en cualquier caso.",
     "thanks": "💛 ¡Muchas gracias!",
@@ -189,5 +201,14 @@
       "saved": "🌟 {{name}}: ¡Me ayudaste mucho!",
       "neighbour": "🏡 {{name}}: ¡Qué bien tener vecinos así!"
     }
+  },
+  "backup": {
+    "title": "Ser suplente",
+    "hint": "Alguien ya los tiene. Si no puede, irá el suplente.",
+    "takenBy": "🤝 Lo tiene {{name}}",
+    "be": "Ser suplente",
+    "mine": "Soy suplente",
+    "explain": "Si {{name}} no puede ir, te tocará a ti.",
+    "stop": "No puedo ser suplente"
   }
 }
