@@ -7,6 +7,10 @@ green once they agree. It stores GitHub user names and signing dates in Europe.
 
 **Don't merge a participant's pull request before `license/cla` is green.**
 
+**Status 2026-12-24:** signing is on, tested, and required for merging into `main` (steps 1–6). The text
+people agree to is in [this public gist](https://gist.github.com/FluffyBunnyO/b9ee1a4b9856252569ac07efa23975a6).
+Step 7 is still open for the other admins. The steps stay here in case we need to set it up again.
+
 ## Switching it on (an owner of the GitHub organization, about 5 minutes)
 
 1. Open <https://github.com/apps/cla-assistant> → **Install** → `Kibbutz-Zikim` → **Only select
