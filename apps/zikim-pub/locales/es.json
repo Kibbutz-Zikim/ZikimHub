@@ -6,7 +6,8 @@
   "tabs": {
     "sell": "Vender",
     "customers": "Clientes",
-    "products": "Productos"
+    "products": "Productos",
+    "report": "Informe"
   },
   "common": {
     "edit": "Editar",
@@ -22,9 +23,7 @@
     "customerPlaceholder": "Elige",
     "childOption": "{{name}} (menor)",
     "what": "¿Qué compra?",
-    "more": "Añadir",
     "moreOf": "Añadir {{name}}",
-    "less": "Quitar",
     "lessOf": "Quitar {{name}}",
     "notForChildren": "No se vende a menores",
     "total": "Total",
@@ -56,10 +55,14 @@
     "adultsOnly": "Solo para mayores de 18",
     "adultsOnlyHint": "No se podrá vender a menores.",
     "adultsBadge": "18+",
-    "active": "A la venta",
+    "active": "Disponible",
     "activeHint": "Si está apagado, no aparece al vender.",
-    "hidden": "No está a la venta",
-    "save": "Guardar producto"
+    "hidden": "Agotado",
+    "save": "Guardar producto",
+    "takeOff": "Marcar agotado",
+    "takeOffOf": "Marcar agotado: {{name}}",
+    "putBack": "Volver a ofrecer",
+    "putBackOf": "Volver a ofrecer: {{name}}"
   },
   "pictures": {
     "beer": "Cerveza",
@@ -121,5 +124,33 @@
     "unlink": "Desvincular",
     "unlinkOf": "Desvincular a {{name}}",
     "nobodyToLink": "Ahora no hay más clientes para vincular."
+  },
+  "report": {
+    "title": "Informe de compras",
+    "about": "Las compras de todos en un archivo de Excel, sin las canceladas.",
+    "onlyYours": "Si no administras el pub, el informe solo incluye las compras anotadas desde esta cuenta.",
+    "from": "Desde",
+    "to": "Hasta",
+    "download": "Descargar archivo de Excel",
+    "empty": "No hay compras en esas fechas, así que no se creó el archivo.",
+    "failed": "No pudimos crear el archivo. Revisa tu conexión a internet e inténtalo de nuevo.",
+    "incomplete": "Un día tuvo demasiadas compras y pueden faltar algunas en el archivo.",
+    "fileTitle": "Pub de Zikim: informe de compras",
+    "summarySheet": "Resumen",
+    "detailsSheet": "Detalle",
+    "name": "Nombre completo",
+    "count": "Compras",
+    "amount": "Importe total",
+    "date": "Fecha",
+    "items": "Productos",
+    "grandTotal": "Total",
+    "unknown": "Cliente desconocido",
+    "problem": {
+      "missing": "Elige las dos fechas.",
+      "order": "La primera fecha debe ser anterior a la última.",
+      "tooLong": "Elige como máximo un año."
+    },
+    "done_one": "El archivo está listo: 1 cliente, {{total}}, del {{from}} al {{to}}.",
+    "done_other": "El archivo está listo: {{count}} clientes, {{total}}, del {{from}} al {{to}}."
   }
 }

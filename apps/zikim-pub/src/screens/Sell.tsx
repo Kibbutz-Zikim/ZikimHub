@@ -26,8 +26,13 @@ import {
   useMoney,
   useSaving,
 } from '../parts';
+import { dayOf } from '../report';
 import { CustomerName } from './Customers';
 import type { ProductList } from './SellerSide';
+
+/** The same in every language; the buttons' spoken names say what they do. */
+const MINUS = '−';
+const PLUS = '+';
 
 export function Sell({
   customers: source,
@@ -67,6 +72,7 @@ export function Sell({
     const purchase: Purchase = {
       customerId: customer.id,
       customerName: customer.name,
+      day: dayOf(new Date()),
       lines,
       voided: false,
     };
@@ -223,27 +229,30 @@ function ProductRow({
         {blocked ? (
           <Text fw={600}>{t('sell.notForChildren')}</Text>
         ) : (
-          <Group gap="sm">
-            {qty > 0 && (
-              <>
-                <Button
-                  variant="default"
-                  aria-label={t('sell.lessOf', { name: product.name })}
-                  onClick={() => onChange(-1)}
-                >
-                  {t('sell.less')}
-                </Button>
-                <Text fw={700} fz="lg" miw="2ch" ta="center" aria-live="polite">
-                  {qty}
-                </Text>
-              </>
-            )}
+          <Group gap="sm" wrap="nowrap">
+            <Button
+              variant="default"
+              px="md"
+              miw="3.5rem"
+              fz="xl"
+              disabled={qty === 0}
+              aria-label={t('sell.lessOf', { name: product.name })}
+              onClick={() => onChange(-1)}
+            >
+              {MINUS}
+            </Button>
+            <Text fw={700} fz="lg" miw="2ch" ta="center" aria-live="polite">
+              {qty}
+            </Text>
             <Button
               variant="light"
+              px="md"
+              miw="3.5rem"
+              fz="xl"
               aria-label={t('sell.moreOf', { name: product.name })}
               onClick={() => onChange(1)}
             >
-              {t('sell.more')}
+              {PLUS}
             </Button>
           </Group>
         )}

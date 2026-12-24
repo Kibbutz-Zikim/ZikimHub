@@ -78,8 +78,8 @@ describe('the cart', () => {
 it('leaves cancelled purchases out of the total', () => {
   const lines = [{ productId: 'p', name: 'P', priceAgorot: 500, qty: 2 }];
   const purchases: Purchase[] = [
-    { customerId: 'a', customerName: 'A', lines, voided: false },
-    { customerId: 'a', customerName: 'A', lines, voided: true },
+    { customerId: 'a', customerName: 'A', day: '2026-12-24', lines, voided: false },
+    { customerId: 'a', customerName: 'A', day: '2026-12-24', lines, voided: true },
   ];
   expect(sumPurchases(purchases)).toBe(1000);
 });

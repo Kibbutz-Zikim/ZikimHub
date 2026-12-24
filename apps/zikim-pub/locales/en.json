@@ -6,7 +6,8 @@
   "tabs": {
     "sell": "Sell",
     "customers": "Customers",
-    "products": "Products"
+    "products": "Products",
+    "report": "Report"
   },
   "common": {
     "edit": "Edit",
@@ -22,9 +23,7 @@
     "customerPlaceholder": "Choose",
     "childOption": "{{name}} (child)",
     "what": "What are they buying?",
-    "more": "Add",
     "moreOf": "Add {{name}}",
-    "less": "Remove",
     "lessOf": "Remove {{name}}",
     "notForChildren": "Not sold to children",
     "total": "Total",
@@ -56,10 +55,14 @@
     "adultsOnly": "Only for 18 and over",
     "adultsOnlyHint": "It can't be sold to children.",
     "adultsBadge": "18+",
-    "active": "On sale",
+    "active": "In stock",
     "activeHint": "When off, it doesn't appear on the sale screen.",
-    "hidden": "Not on sale",
-    "save": "Save product"
+    "hidden": "Out of stock",
+    "save": "Save product",
+    "takeOff": "Mark out of stock",
+    "takeOffOf": "Mark out of stock: {{name}}",
+    "putBack": "Put back in stock",
+    "putBackOf": "Put back in stock: {{name}}"
   },
   "pictures": {
     "beer": "Beer",
@@ -121,5 +124,33 @@
     "unlink": "Unlink",
     "unlinkOf": "Unlink {{name}}",
     "nobodyToLink": "There are no other customers to link right now."
+  },
+  "report": {
+    "title": "Purchases report",
+    "about": "Everyone's purchases in an Excel file. Cancelled purchases are left out.",
+    "onlyYours": "Without being a pub admin, the report has only purchases recorded from this account.",
+    "from": "From",
+    "to": "To",
+    "download": "Download Excel file",
+    "empty": "No purchases on these dates, so no file was made.",
+    "failed": "We couldn't make the file. Check your internet connection and try again.",
+    "incomplete": "One day had too many purchases, so some may be missing from the file.",
+    "fileTitle": "Zikim Pub: purchases report",
+    "summarySheet": "Summary",
+    "detailsSheet": "Details",
+    "name": "Full name",
+    "count": "Purchases",
+    "amount": "Total amount",
+    "date": "Date",
+    "items": "Products",
+    "grandTotal": "Total",
+    "unknown": "Unknown customer",
+    "problem": {
+      "missing": "Choose both dates.",
+      "order": "The first date must be before the last one.",
+      "tooLong": "Choose up to one year."
+    },
+    "done_one": "Your file is ready: 1 customer, {{total}}, {{from}} to {{to}}.",
+    "done_other": "Your file is ready: {{count}} customers, {{total}}, {{from}} to {{to}}."
   }
 }

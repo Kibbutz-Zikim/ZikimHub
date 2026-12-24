@@ -51,9 +51,15 @@ export function Products({ products }: { products: ProductList }) {
   const { locale } = useSettings();
   const money = useMoney();
   const [editing, setEditing] = useState<Editing | null>(null);
+  const collection = useCollection<Product>(PRODUCTS);
+  const { busy, failed, run } = useSaving();
   const add = () => setEditing({ id: null, data: EMPTY });
 
-  // On sale first, then by name.
+  async function setActive(id: string, data: Product, active: boolean) {
+    if (await run(() => collection.update(id, { ...data, active }))) products.reload();
+  }
+
+  // In stock first, then by name.
   const sorted = [...products.list].sort(
     (a, b) =>
       Number(b.data.active) - Number(a.data.active) ||
@@ -77,6 +83,7 @@ export function Products({ products }: { products: ProductList }) {
         <Section title={t('products.title')} icon="🏷️">
           <Button onClick={add}>{t('products.add')}</Button>
           {products.full && <ListIsFull />}
+          {failed && <SaveFailed />}
           <Stack gap="sm" component="ul" m={0} p={0} style={{ listStyle: 'none' }}>
             {sorted.map(({ id, data }) => (
               <Card key={id} component="li" shadow="none" bg="sand.0" padding="md">
@@ -94,13 +101,25 @@ export function Products({ products }: { products: ProductList }) {
                       </Group>
                     </Stack>
                   </Group>
-                  <Button
-                    variant="default"
-                    aria-label={t('products.editOf', { name: data.name })}
-                    onClick={() => setEditing({ id, data })}
-                  >
-                    {t('common.edit')}
-                  </Button>
+                  <Group gap="sm">
+                    <Button
+                      variant={data.active ? 'default' : 'light'}
+                      disabled={busy || products.status === 'loading'}
+                      aria-label={t(data.active ? 'products.takeOffOf' : 'products.putBackOf', {
+                        name: data.name,
+                      })}
+                      onClick={() => void setActive(id, data, !data.active)}
+                    >
+                      {t(data.active ? 'products.takeOff' : 'products.putBack')}
+                    </Button>
+                    <Button
+                      variant="default"
+                      aria-label={t('products.editOf', { name: data.name })}
+                      onClick={() => setEditing({ id, data })}
+                    >
+                      {t('common.edit')}
+                    </Button>
+                  </Group>
                 </Group>
               </Card>
             ))}

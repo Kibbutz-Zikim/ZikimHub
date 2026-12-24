@@ -1,6 +1,6 @@
-import { act, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   AppContext,
   DataContext,
@@ -17,6 +17,7 @@ import {
 import { ZikimProvider, uiResources } from '@zikim/ui';
 import manifest from '../manifest.json';
 import App from '../src/index';
+import { dayOf } from '../src/report';
 import { CUSTOMERS, PRODUCTS, PURCHASES, type Product, type Purchase } from '../src/data';
 
 // jsdom lacks it, and the kit's Select calls it.
@@ -109,6 +110,8 @@ async function openCustomer(user: ReturnType<typeof userEvent.setup>, name: stri
   await user.click(await screen.findByRole('button', { name: `Open ${name}` }));
 }
 
+afterEach(() => vi.restoreAllMocks());
+
 beforeEach(() => {
   localStorage.clear();
   resetSettingsCache();
@@ -182,13 +185,41 @@ describe('products', () => {
     await renderApp({ data });
     await user.click(tab(/Products/));
     await user.click(await screen.findByRole('button', { name: 'Edit Juice' }));
-    await user.click(await screen.findByRole('switch', { name: /^On sale/ }));
+    await user.click(await screen.findByRole('switch', { name: /^In stock/ }));
     await user.click(button('Save product'));
-    expect(await screen.findByText('Not on sale')).toBeVisible();
+    expect(await screen.findByText('Out of stock')).toBeVisible();
     await user.click(tab(/Sell/));
     expect(button('Add Beer')).toBeVisible();
     expect(screen.queryByRole('button', { name: 'Add Juice' })).toBeNull();
   });
+});
+
+it('takes a product out of stock and back with one press, keeping the product', async () => {
+  const user = userEvent.setup();
+  const { data, juice } = await stockedPub();
+  await renderApp({ data });
+  await user.click(tab(/Products/));
+  await user.click(await screen.findByRole('button', { name: 'Mark out of stock: Juice' }));
+  const back = await screen.findByRole('button', { name: 'Put back in stock: Juice' });
+  expect((await data.get(SLUG, PRODUCTS, juice.id))?.data).toEqual({ ...JUICE, active: false });
+  await user.click(tab(/Sell/));
+  expect(screen.queryByRole('button', { name: 'Add Juice' })).toBeNull();
+  await user.click(tab(/Products/));
+  await waitFor(() => expect(back).toBeEnabled());
+  await user.click(back);
+  await screen.findByRole('button', { name: 'Mark out of stock: Juice' });
+  await user.click(tab(/Sell/));
+  expect(button('Add Juice')).toBeVisible();
+});
+
+it('says so when changing the stock fails', async () => {
+  const user = userEvent.setup();
+  const { data } = await stockedPub();
+  await renderApp({ data: { ...data, update: () => Promise.reject(new Error('refused')) } });
+  await user.click(tab(/Products/));
+  await user.click(await screen.findByRole('button', { name: 'Mark out of stock: Juice' }));
+  expect(await screen.findByText(/That didn't save/)).toBeVisible();
+  expect(button('Mark out of stock: Juice')).toBeEnabled();
 });
 
 it('adds a customer privately and refuses a second one with the same name', async () => {
@@ -216,7 +247,9 @@ describe('selling', () => {
     await user.click(button('Add Juice'));
     await user.click(button('Add Juice'));
     await user.click(button('Add Beer'));
+    expect(button('Remove Beer')).toHaveTextContent('−');
     await user.click(button('Remove Beer'));
+    expect(button('Remove Beer')).toBeDisabled();
     await user.click(button('Save the purchase'));
     expect(await screen.findByText('Saved for \u2068Lemon\u2069: ₪17.00')).toBeVisible();
     expect(button('Save the purchase')).toBeDisabled();
@@ -385,6 +418,66 @@ describe('hub users with charge approval', () => {
     offline = false;
     await user.click(retry);
     expect(await screen.findByRole('combobox', { name: 'Customer' })).toBeVisible();
+  });
+});
+
+describe('the Excel report', () => {
+  /** Catches the file instead of downloading it. The zip isn't compressed, so its text is readable. */
+  function catchFile() {
+    const files: { name: string; blob: Blob }[] = [];
+    let last: Blob;
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+      this: HTMLAnchorElement,
+    ) {
+      files.push({ name: this.download, blob: last });
+    });
+    URL.createObjectURL = (blob) => ((last = blob as Blob), 'blob:test');
+    return files;
+  }
+
+  it('downloads every customer with their total, without cancelled purchases', async () => {
+    const user = userEvent.setup();
+    const files = catchFile();
+    const { data, juice, lemon } = await stockedPub();
+    const mango = (await data.list(SLUG, CUSTOMERS, { where: { name: 'Mango' } }))[0]!;
+    const buy = (customerId: string, qty: number, voided = false) =>
+      data.add(
+        SLUG,
+        PURCHASES,
+        {
+          customerId,
+          customerName: 'Old name',
+          lines: [{ productId: juice.id, name: 'Juice', priceAgorot: 850, qty }],
+          voided,
+        },
+        'private',
+      );
+    await buy(lemon.id, 2);
+    await buy(lemon.id, 1);
+    await buy(mango.id, 1);
+    await buy(mango.id, 90, true);
+    await renderApp({ data });
+    await user.click(tab(/Report/));
+    await user.click(await screen.findByRole('button', { name: 'Download Excel file' }));
+    expect(await screen.findByText(/Your file is ready: 2 customers, ₪34.00/)).toBeVisible();
+    expect(files).toHaveLength(1);
+    expect(files[0]!.name).toMatch(/^zikim-pub-\d{4}-\d\d-01-\d{4}-\d\d-\d\d\.xlsx$/);
+    expect(files[0]!.blob.size).toBeGreaterThan(1000);
+  });
+
+  it('explains wrong dates and an empty range, and makes no file', async () => {
+    const user = userEvent.setup();
+    const files = catchFile();
+    await renderApp();
+    await user.click(tab(/Report/));
+    const from = await screen.findByLabelText('From');
+    fireEvent.change(from, { target: { value: '2999-01-01' } });
+    await user.click(button('Download Excel file'));
+    expect(await screen.findByText(/first date must be before/)).toBeVisible();
+    fireEvent.change(from, { target: { value: dayOf(new Date()) } });
+    await user.click(button('Download Excel file'));
+    expect(await screen.findByText(/No purchases on these dates/)).toBeVisible();
+    expect(files).toEqual([]);
   });
 });
 

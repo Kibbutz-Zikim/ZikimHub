@@ -5,11 +5,12 @@ import { useCustomers } from '../customerSource';
 import { MAX_RECORDS, PRODUCTS, validProducts, type Product } from '../data';
 import { Customers } from './Customers';
 import { Products } from './Products';
+import { ReportScreen } from './ReportScreen';
 import { Sell } from './Sell';
 
-const TABS = ['sell', 'customers', 'products'] as const;
+const TABS = ['sell', 'customers', 'products', 'report'] as const;
 type Tab = (typeof TABS)[number];
-const ICONS: Record<Tab, string> = { sell: '🛒', customers: '👥', products: '🏷️' };
+const ICONS: Record<Tab, string> = { sell: '🛒', customers: '👥', products: '🏷️', report: '📊' };
 
 /** Products and customers are loaded once here, so a change in one tab shows in the others. */
 export function SellerSide() {
@@ -47,6 +48,9 @@ export function SellerSide() {
       </Tabs.Panel>
       <Tabs.Panel value="products">
         <Products products={products} />
+      </Tabs.Panel>
+      <Tabs.Panel value="report">
+        <ReportScreen customers={customers} />
       </Tabs.Panel>
     </Tabs>
   );

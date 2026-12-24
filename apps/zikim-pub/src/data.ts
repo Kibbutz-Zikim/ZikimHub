@@ -35,6 +35,8 @@ export type Purchase = {
   customerId: string;
   /** Keeps the purchase readable if the customer's charge approval ends. Never their number. */
   customerName: string;
+  /** The local day of the sale ("2026-12-24"), so a report can load one day at a time. */
+  day: string;
   lines: PurchaseLine[];
   voided: boolean;
 };
