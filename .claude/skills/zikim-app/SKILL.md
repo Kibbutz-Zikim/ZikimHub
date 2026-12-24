@@ -57,7 +57,8 @@ Full details (manifest fields, validation rules, what the hub does for you):
 4. **Write every text in all four languages** as you go, not at the end:
    `references/translations.md`.
 5. **Save data with `useCollection` / `useRecords`** (no SQL). Put collection names and record
-   types in one module (`src/data.ts`) so the rest of the app stays simple.
+   types in one module (`src/data.ts`) so the rest of the app stays simple. If only your app's admins
+   should write something (prices, purchases, results), start its collection name with `admin-`.
 6. **Check it like a resident would** and run the checks: `references/testing-and-preview.md`.
 7. **Submit:** work on a branch named after your app, open a pull request that says what the app does and how you checked it
    (languages, text sizes, contrast). Only change files inside `apps/<slug>/`. If you need something from the hub, see

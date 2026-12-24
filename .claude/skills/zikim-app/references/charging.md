@@ -2,8 +2,7 @@
 
 Read this if people can sign up for, order or buy something. **The app never charges anyone.** Members
 have a charge number in the kibbutz's own account system. Your app collects who agreed to pay how
-much, and the organizer charges those numbers outside the app (ADR 0018). Needs SDK 0.8.0, and
-0.9.0 for picking people from a list.
+much, and the organizer charges those numbers outside the app (ADR 0018). Needs SDK 0.10.0.
 
 ## Three separate things
 
@@ -24,7 +23,8 @@ pick the person"). An organizer needs both of the last two permissions. Handle a
    The button says what happens ("Yes, charge me ₪40"), and there is a way to cancel.
 3. **Save the agreement as a `private` record**, so only that person and your app's admins see it.
 4. **Don't trust the amount in the record.** People can change or remove their own records. Work out what they owe
-   from the event's price, which only the organizer can change.
+   from the event's price, and keep events in an admin-only collection such as `admin-events`, so
+   that only the organizer can add or change them.
 5. **Decide what happens without charge approval.** Don't just hide the button: say why, and what they
    can do instead, such as paying in cash.
 
@@ -64,7 +64,7 @@ charge approval. Only people with `seesChargeNumbers` get it.
 
 ```tsx
 const { status, people, reload } = useChargeablePeople();
-const orders = useCollection<Order>('orders');
+const orders = useCollection<Order>('admin-orders'); // only your app's admins can write here
 // type Order = { personId: string; personName: string; item: string; price: number }
 
 if (status === 'notAllowed') return <Text>{t('askForPermission')}</Text>;
@@ -79,6 +79,8 @@ await orders.add(
 );
 ```
 
+- **Start the collection's name with `admin-`.** Otherwise anyone signed in could add an order to someone
+  else's tab, even if your app hides the button.
 - **Always save as `private`.** Otherwise everyone signed in can read who drank what.
 - **Save the ID and the name, never the number.** The name keeps the order readable if the person's
   approval ends later. For the final list, look the number up again by `personId`.
@@ -88,8 +90,7 @@ await orders.add(
   Two people can have similar names.
 - **Someone who isn't in the list** has no charge approval. Say so, and offer cash.
 - **The record belongs to the bartender,** not to the person who drinks. So that person can't see their tab in
-  the app, and a bartender sees only what they added unless they are also an app admin. Make every
-  bartender an app admin if they share tabs.
+  the app. **Every bartender must be an app admin** to add orders, and then sees everyone's tabs.
 - **Children:** the list doesn't say how old anyone is. Checking age stays with the bartender.
 
 ## Trying it

@@ -9,6 +9,7 @@ import {
   useRecords,
   type DataBackend,
 } from './data';
+import { UserContext, type HubUser } from './user';
 
 const manifest = { slug: 'probe', roles: ['member'] } as unknown as AppManifest;
 
@@ -63,6 +64,67 @@ describe('record store (local stand-in)', () => {
       /plain object/,
     );
     expect(() => result.current.add({ big: 'x'.repeat(20_000) })).toThrow(/too big/);
+  });
+});
+
+describe('admin-only collections', () => {
+  beforeEach(() => localStorage.clear());
+
+  const person = (over: Partial<HubUser>): HubUser => ({
+    id: 'me',
+    displayName: 'Tester One',
+    avatarUrl: null,
+    avatarEmoji: null,
+    kind: 'member',
+    isHubAdmin: false,
+    appAdminOf: [],
+    ...over,
+  });
+  function open(name: string, user: HubUser | null) {
+    const Data = wrapper(createLocalDataBackend('me'));
+    return renderHook(() => useCollection<{ price: number }>(name), {
+      wrapper: ({ children }) => (
+        <UserContext.Provider value={user}>
+          <Data>{children}</Data>
+        </UserContext.Provider>
+      ),
+    }).result.current;
+  }
+
+  it.each([
+    ['an admin of this app', person({ appAdminOf: ['probe'] })],
+    ['a hub admin', person({ isHubAdmin: true })],
+  ])('lets %s add, change and remove', async (_, user) => {
+    const prices = open('admin-prices', user);
+    const { id } = await prices.add({ price: 10 });
+    await prices.update(id, { price: 12 });
+    expect((await prices.get(id))?.data.price).toBe(12);
+    await prices.remove(id);
+    expect(await prices.list()).toHaveLength(0);
+  });
+
+  it.each([
+    ['a member', person({})],
+    ["another app's admin", person({ appAdminOf: ['other'] })],
+    ['nobody signed in', null],
+  ])('lets %s read but not write, even their own record', async (_, user) => {
+    const { id } = await createLocalDataBackend('me').add(
+      'probe',
+      'admin-prices',
+      { price: 10 },
+      'members',
+    );
+    const prices = open('admin-prices', user);
+    await expect(prices.add({ price: 1 })).rejects.toThrow(/admins/);
+    await expect(prices.update(id, { price: 1 })).rejects.toThrow(/admins/);
+    await expect(prices.remove(id)).rejects.toThrow(/admins/);
+    expect((await prices.list()).map((r) => r.data.price)).toEqual([10]);
+  });
+
+  it('leaves other names alone, even similar ones', async () => {
+    for (const name of ['prices', 'admins', 'my-admin-notes']) {
+      expect((await open(name, person({})).add({ price: 1 })).isMine).toBe(true);
+    }
   });
 });
 

@@ -22,7 +22,9 @@ Ship one web app that is installable as a PWA (home-screen icon, full screen, of
   right-to-left) and a service worker. Icons are made from the kibbutz mark: 192 and 512 px, a
   "maskable" 512 px version with margin for Android's shapes, and a 180 px Apple touch icon.
 - The service worker caches only the app itself (code, styles, fonts, icons, about 1.1 MB), so it
-  opens offline; it never caches data. A new version takes over on the next visit.
+  opens offline; it never caches data. A new version starts within seconds of
+  opening the app. An app left open looks for one when someone comes back to it (at most every 10 minutes)
+  and starts it once they leave, never while they are typing (`hub/src/keepUpToDate.ts`).
 - Settings has "Install on your phone": the browser's install button where offered (Chrome, Edge,
   Android), step-by-step "Add to Home Screen" instructions on iPhone and iPad, nothing once installed.
 - Checked in Edge: no installability errors, service worker in control, opens with the network off.

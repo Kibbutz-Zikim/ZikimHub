@@ -4,6 +4,23 @@ Written for the agents and people who build sub-apps (ADR 0012). Each entry says
 to update your app, and gives an example. Before working on an app, read every entry newer than
 its `manifest.json` `sdkVersion`, then set `sdkVersion` to the newest version.
 
+## 0.10.0 (2026-12-24)
+
+For apps with records people must be able to trust, such as prices or purchases.
+
+- **New: admin-only collections.** Start a collection's name with `admin-`, and only your app's admins
+  (and hub admins) can add, change or remove its records. The database enforces it, so nobody can get
+  around it. Reading works as before.
+
+```tsx
+const prices = useCollection<Price>('admin-prices');
+await prices.add({ item: 'Lemonade', price: 10 }); // fails for anyone who isn't an app admin
+```
+
+How to update: nothing to do, unless your app has records that only its admins should write. Then rename
+that collection to start with `admin-`. Records saved under the old name stay there, so add them again. In
+tests, give the fake `UserContext` user `appAdminOf: ['your-slug']`.
+
 ## 0.9.0 (2026-12-24)
 
 For apps where staff pick who to charge, such as a bartender adding a drink to someone's tab.

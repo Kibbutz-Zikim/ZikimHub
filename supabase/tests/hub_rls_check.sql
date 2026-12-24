@@ -101,6 +101,12 @@ begin
   exception when insufficient_privilege then failed := true;
   end;
   assert failed, 'a record can be moved to another app';
+  begin
+    insert into hub.app_records (app_slug, collection) values ('rls-test', 'admin-things');
+    failed := false;
+  exception when insufficient_privilege then failed := true;
+  end;
+  assert failed, 'a member can add to an admin-only collection';
 
   -- B as app admin of rls-test: sees and manages everything in that app only.
   execute 'reset role';
@@ -113,6 +119,39 @@ begin
   assert n = 2, 'an app admin cannot moderate records in their app';
   assert hub_internal.is_app_admin('rls-test') and not hub_internal.is_app_admin('other-app'),
     'app admin rights leak to other apps';
+
+  -- Admin-only collections (ADR 0019): B may write in their own app, and nowhere else.
+  insert into hub.app_records (app_slug, collection, data)
+    values ('rls-test', 'admin-things', '{"n": 1}'), ('rls-test', 'admin-things', '{"n": 2}');
+  update hub.app_records set data = '{"n": 3}'
+    where app_slug = 'rls-test' and collection = 'admin-things' and data = '{"n": 2}';
+  get diagnostics n = row_count;
+  assert n = 1, 'an app admin cannot change an admin-only record';
+  delete from hub.app_records
+    where app_slug = 'rls-test' and collection = 'admin-things' and data = '{"n": 3}';
+  get diagnostics n = row_count;
+  assert n = 1, 'an app admin cannot remove an admin-only record';
+  begin
+    insert into hub.app_records (app_slug, collection) values ('other-app', 'admin-things');
+    failed := false;
+  exception when insufficient_privilege then failed := true;
+  end;
+  assert failed, 'an app admin can add to another app''s admin-only collection';
+
+  -- A owns one from when they were an admin: they can still read it, but no longer change it.
+  execute 'reset role';
+  insert into hub.app_records (app_slug, collection, owner_id, visibility)
+    values ('rls-test', 'admin-things', a, 'private');
+  execute 'set local role authenticated';
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
+  select count(*) into n from hub.app_records where app_slug = 'rls-test' and collection = 'admin-things';
+  assert n = 2, 'admin-only collections changed who can read';
+  update hub.app_records set data = '{"n": 9}' where app_slug = 'rls-test' and collection = 'admin-things';
+  get diagnostics n = row_count;
+  assert n = 0, 'someone who is no admin can change an admin-only record';
+  delete from hub.app_records where app_slug = 'rls-test' and collection = 'admin-things';
+  get diagnostics n = row_count;
+  assert n = 0, 'someone who is no admin can remove an admin-only record';
 
   -- Back to A for the next section.
   perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
