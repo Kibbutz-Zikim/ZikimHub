@@ -46,9 +46,12 @@
     "reopened": "O pedido voltou à lista.",
     "topicAdded": "O tema foi adicionado.",
     "thanked": "Seu agradecimento foi enviado e o pedido foi apagado.",
-    "backup": "Obrigado! Passa para você se cancelarem.",
+    "backup": "Obrigado! Se cancelarem, vamos perguntar a você aqui.",
     "gaveBack": "Obrigado por avisar. Voltou à lista.",
-    "gaveToBackup": "Obrigado por avisar. Agora está com o reserva."
+    "gaveToBackup": "Obrigado por avisar. Agora falta o reserva confirmar.",
+    "gaveBackLate": "Obrigado por avisar. A data já passou; quem pediu pode escolher outra.",
+    "confirmed": "Obrigado! Quem pediu já vê que você vai.",
+    "justTaken": "Espere, alguém acabou de se oferecer. O pedido não foi apagado."
   },
   "loadError": {
     "title": "Não conseguimos carregar os pedidos",
@@ -64,7 +67,7 @@
   "mine": {
     "title": "Meus pedidos",
     "waiting": "⏳ Esperando um voluntário",
-    "past": "⏳ A data já passou. Você pode apagar e pedir de novo.",
+    "past": "⏳ A data já passou. Ainda precisa de ajuda?",
     "taken": "🤝 Quem vai ajudar: {{name}}",
     "done": "✅ {{name}} marcou como feito. Deu certo?",
     "confirm": "Deu certo, apagar",
@@ -72,14 +75,21 @@
     "cancel": "Apagar pedido",
     "cancelled": "⏳ {{name}} não pode ir. Procurando outra pessoa.",
     "replaced": "🤝 {{previous}} não pode ir. No lugar, vai: {{name}}",
-    "advice": "O tempo é curto. Peça também a alguém que você conhece."
+    "advice": "O tempo é curto. Peça também a alguém que você conhece.",
+    "awaiting": "⏳ Falta o reserva confirmar: {{name}}",
+    "awaitingInstead": "⏳ {{previous}} não pode ir. Falta o reserva confirmar: {{name}}",
+    "newDay": "Escolher outro dia",
+    "deleteYes": "Sim, apagar"
   },
   "tasks": {
     "title": "O que vou fazer",
     "done": "Feito",
     "giveBack": "Não posso, devolver à lista",
-    "promoted": "{{name}} não pode ir. Agora é com você.",
-    "soon": "É muito em breve. Se não puder, devolva agora para dar tempo de achar alguém."
+    "promoted": "{{name}} não pode ir. Você pode ir no lugar?",
+    "soon": "É muito em breve. Se não puder, devolva agora para dar tempo de achar alguém.",
+    "yourTurn": "Você é o reserva e chegou sua vez. Você pode ir?",
+    "confirm": "Sim, eu vou",
+    "cannot": "Não posso"
   },
   "forMe": {
     "title_one": "1 pedido para você",
@@ -136,7 +146,8 @@
     "private": "Só os administradores veem seus horários.",
     "incomplete": "Escolha pelo menos um tema, um dia e um horário.",
     "save": "Salvar",
-    "stop": "Deixar de ser voluntário"
+    "stop": "Deixar de ser voluntário",
+    "loadError": "Não conseguimos carregar suas escolhas"
   },
   "admin": {
     "title": "Administrar",
@@ -156,7 +167,8 @@
       "late": "⚠️ Sem voluntário, e o tempo é curto ou já passou",
       "taken": "🤝 Com {{name}}",
       "done": "✅ Feito por {{name}}. Falta o morador confirmar.",
-      "cancelled": "⚠️ {{name}} cancelou. Precisa de outra pessoa."
+      "cancelled": "⚠️ {{name}} cancelou. Precisa de outra pessoa.",
+      "awaiting": "⏳ {{name}}, o reserva, ainda não confirmou"
     },
     "reopen": "Devolver à lista",
     "delete": "Apagar pedido",
@@ -204,11 +216,15 @@
   },
   "backup": {
     "title": "Ser reserva",
-    "hint": "Alguém já pegou. Se não puder, vai o reserva.",
+    "hint": "Alguém já pegou. Se não puder, perguntamos ao reserva.",
     "takenBy": "🤝 Com {{name}}",
     "be": "Ser reserva",
     "mine": "Sou reserva",
-    "explain": "Se {{name}} não puder ir, passa para você.",
+    "explain": "Se {{name}} não puder ir, vamos perguntar a você aqui.",
     "stop": "Não posso ser reserva"
+  },
+  "newDay": {
+    "title": "Para que dia?",
+    "message": "A data anterior já passou. Ao escolher um dia, o pedido volta à lista."
   }
 }

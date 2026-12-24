@@ -46,9 +46,12 @@
     "reopened": "El pedido volvió a la lista.",
     "topicAdded": "Se añadió el tema.",
     "thanked": "Se envió tu agradecimiento y el pedido se eliminó.",
-    "backup": "¡Gracias! Te tocará a ti si cancelan.",
+    "backup": "¡Gracias! Si cancelan, te preguntaremos aquí.",
     "gaveBack": "Gracias por avisar. Volvió a la lista.",
-    "gaveToBackup": "Gracias por avisar. Ahora la tiene el suplente."
+    "gaveToBackup": "Gracias por avisar. Ahora falta que el suplente confirme.",
+    "gaveBackLate": "Gracias por avisar. La fecha ya pasó; quien lo pidió podrá elegir otra.",
+    "confirmed": "¡Gracias! Quien lo pidió ya ve que vas a ir.",
+    "justTaken": "Espera, alguien acaba de ofrecerse. El pedido no se eliminó."
   },
   "loadError": {
     "title": "No pudimos cargar los pedidos",
@@ -64,7 +67,7 @@
   "mine": {
     "title": "Mis pedidos",
     "waiting": "⏳ Esperando a un voluntario",
-    "past": "⏳ La fecha ya pasó. Puedes eliminarlo y pedir de nuevo.",
+    "past": "⏳ La fecha ya pasó. ¿Aún necesitas ayuda?",
     "taken": "🤝 Te ayudará: {{name}}",
     "done": "✅ {{name}} marcó que ya está hecho. ¿Todo bien?",
     "confirm": "Todo listo, eliminar",
@@ -72,14 +75,21 @@
     "cancel": "Eliminar pedido",
     "cancelled": "⏳ {{name}} no puede ir. Buscamos a otra persona.",
     "replaced": "🤝 {{previous}} no puede ir. Irá en su lugar: {{name}}",
-    "advice": "Queda poco tiempo. Pregunta también a alguien que conozcas."
+    "advice": "Queda poco tiempo. Pregunta también a alguien que conozcas.",
+    "awaiting": "⏳ Falta que el suplente confirme: {{name}}",
+    "awaitingInstead": "⏳ {{previous}} no puede ir. Falta que el suplente confirme: {{name}}",
+    "newDay": "Elegir otro día",
+    "deleteYes": "Sí, eliminar"
   },
   "tasks": {
     "title": "Lo que voy a hacer",
     "done": "Hecho",
     "giveBack": "No puedo, devolver a la lista",
-    "promoted": "{{name}} no puede ir. Ahora te toca a ti.",
-    "soon": "Es muy pronto. Si no puedes, devuélvelo ahora para poder encontrar a alguien."
+    "promoted": "{{name}} no puede ir. ¿Puedes ir tú?",
+    "soon": "Es muy pronto. Si no puedes, devuélvelo ahora para poder encontrar a alguien.",
+    "yourTurn": "Eres el suplente y te toca. ¿Puedes ir?",
+    "confirm": "Sí, voy",
+    "cannot": "No puedo"
   },
   "forMe": {
     "title_one": "1 pedido para ti",
@@ -136,7 +146,8 @@
     "private": "Solo los administradores ven tus horarios.",
     "incomplete": "Elige al menos un tema, un día y un horario.",
     "save": "Guardar",
-    "stop": "Dejar de ser voluntario"
+    "stop": "Dejar de ser voluntario",
+    "loadError": "No pudimos cargar lo que elegiste"
   },
   "admin": {
     "title": "Administrar",
@@ -156,7 +167,8 @@
       "late": "⚠️ Sin voluntario, y queda poco tiempo o ya pasó",
       "taken": "🤝 Lo tiene {{name}}",
       "done": "✅ Hecho por {{name}}. Falta que el residente lo confirme.",
-      "cancelled": "⚠️ {{name}} canceló. Hace falta otra persona."
+      "cancelled": "⚠️ {{name}} canceló. Hace falta otra persona.",
+      "awaiting": "⏳ {{name}}, el suplente, aún no confirmó"
     },
     "reopen": "Devolver a la lista",
     "delete": "Eliminar pedido",
@@ -204,11 +216,15 @@
   },
   "backup": {
     "title": "Ser suplente",
-    "hint": "Alguien ya los tiene. Si no puede, irá el suplente.",
+    "hint": "Alguien ya los tiene. Si no puede, preguntamos al suplente.",
     "takenBy": "🤝 Lo tiene {{name}}",
     "be": "Ser suplente",
     "mine": "Soy suplente",
-    "explain": "Si {{name}} no puede ir, te tocará a ti.",
+    "explain": "Si {{name}} no puede ir, te preguntaremos aquí.",
     "stop": "No puedo ser suplente"
+  },
+  "newDay": {
+    "title": "¿Para qué día?",
+    "message": "La fecha anterior ya pasó. Al elegir un día, el pedido vuelve a la lista."
   }
 }

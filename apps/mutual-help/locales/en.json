@@ -46,9 +46,12 @@
     "reopened": "The request is back on the board.",
     "topicAdded": "The topic was added.",
     "thanked": "Your thanks were sent, and the request was deleted.",
-    "backup": "Thank you! It moves to you if they cancel.",
+    "backup": "Thank you! If they cancel, we'll ask you here.",
     "gaveBack": "Thanks for telling us. It's back on the board.",
-    "gaveToBackup": "Thanks for telling us. The backup has it now."
+    "gaveToBackup": "Thanks for telling us. Now it's up to the backup to confirm.",
+    "gaveBackLate": "Thanks for telling us. The day has passed, so whoever asked can choose a new one.",
+    "confirmed": "Thank you! Whoever asked can see that you're coming.",
+    "justTaken": "Wait, someone has just offered to help. The request wasn't deleted."
   },
   "loadError": {
     "title": "We couldn't load the requests",
@@ -64,7 +67,7 @@
   "mine": {
     "title": "My requests",
     "waiting": "⏳ Waiting for a volunteer",
-    "past": "⏳ The day has passed. You can delete it and ask again.",
+    "past": "⏳ The day has passed. Still need help?",
     "taken": "🤝 Help found: {{name}}",
     "done": "✅ {{name}} marked this as done. All sorted?",
     "confirm": "All sorted, delete it",
@@ -72,14 +75,21 @@
     "cancel": "Delete request",
     "cancelled": "⏳ {{name}} can't make it. Looking for someone else.",
     "replaced": "🤝 {{previous}} can't make it. Coming instead: {{name}}",
-    "advice": "Time is short. It's worth asking someone you know too."
+    "advice": "Time is short. It's worth asking someone you know too.",
+    "awaiting": "⏳ Waiting for the backup to confirm: {{name}}",
+    "awaitingInstead": "⏳ {{previous}} can't make it. Waiting for the backup to confirm: {{name}}",
+    "newDay": "Choose a new day",
+    "deleteYes": "Yes, delete it"
   },
   "tasks": {
     "title": "What I'm helping with",
     "done": "Done",
     "giveBack": "I can't make it, put it back",
-    "promoted": "{{name}} can't make it, so it's yours now.",
-    "soon": "This is very soon. If you can't make it, put it back now so there's time to find someone."
+    "promoted": "{{name}} can't make it. Can you come instead?",
+    "soon": "This is very soon. If you can't make it, put it back now so there's time to find someone.",
+    "yourTurn": "You're the backup, and it's your turn. Can you come?",
+    "confirm": "Yes, I'm coming",
+    "cannot": "I can't make it"
   },
   "forMe": {
     "title_one": "1 request suits you",
@@ -136,7 +146,8 @@
     "private": "Only this app's admins can see your times.",
     "incomplete": "Choose at least one topic, one day and one time.",
     "save": "Save",
-    "stop": "Stop volunteering"
+    "stop": "Stop volunteering",
+    "loadError": "We couldn't load your choices"
   },
   "admin": {
     "title": "Manage",
@@ -156,7 +167,8 @@
       "late": "⚠️ No volunteer, and time is short or has passed",
       "taken": "🤝 Taken by {{name}}",
       "done": "✅ Done by {{name}}. Waiting for the resident to confirm.",
-      "cancelled": "⚠️ {{name}} cancelled. Someone else is needed."
+      "cancelled": "⚠️ {{name}} cancelled. Someone else is needed.",
+      "awaiting": "⏳ The backup, {{name}}, hasn't confirmed yet"
     },
     "reopen": "Put back on the board",
     "delete": "Delete request",
@@ -204,11 +216,15 @@
   },
   "backup": {
     "title": "Be a backup",
-    "hint": "Someone has these. If they can't make it, the backup steps in.",
+    "hint": "Someone has these. If they can't make it, we ask the backup.",
     "takenBy": "🤝 Taken by {{name}}",
     "be": "Be the backup",
     "mine": "I'm the backup",
-    "explain": "If {{name}} can't make it, this moves to you.",
+    "explain": "If {{name}} can't make it, we'll ask you here.",
     "stop": "I can't be the backup"
+  },
+  "newDay": {
+    "title": "Which day now?",
+    "message": "The old date has passed. Choosing a day puts the request back on the board."
   }
 }
