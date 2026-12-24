@@ -118,3 +118,27 @@ it('applies admin changes to the topics', () => {
   expect(topics.map((x) => x.key)).toEqual(['home', 'ride', 'tech', 'other', 't-1']);
   expect(topics.find((x) => x.key === 'ride')?.hidden).toBe(true);
 });
+
+it('waits for a backup who moved up to confirm', () => {
+  const first = offer('a', 'one', '2');
+  const gone = {
+    ...first,
+    updatedAt: '2026-12-20T08:00',
+    data: { ...first.data, cancelled: true },
+  };
+  const second = offer('b', 'two', '2026-12-19T08:00');
+  const backup = (confirmed = false) => ({
+    ...second,
+    data: { ...second.data, backup: true, confirmed },
+  });
+  const entry = (offers: OfferRecord[]) => toEntries([request()], offers, '2026-12-20')[0]!;
+  const at = (day: number, hour: number) => new Date(2026, 11, day, hour);
+  expect(entry([first, backup()]).awaiting).toBe(false); // Not needed yet.
+  expect(entry([gone, backup()]).awaiting).toBe(true);
+  expect(entry([gone, backup(true)]).awaiting).toBe(false);
+  // The request is for Sunday 27 December.
+  expect(needsAttention(entry([gone, backup()]), at(20, 10))).toBe(false); // Days to go.
+  expect(needsAttention(entry([gone, backup()]), at(21, 10))).toBe(true); // No word for a day.
+  expect(needsAttention(entry([gone, backup()]), at(26, 10))).toBe(true); // It's tomorrow.
+  expect(needsAttention(entry([gone, backup(true)]), at(26, 10))).toBe(false);
+});
