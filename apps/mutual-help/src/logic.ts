@@ -12,13 +12,20 @@ import {
 export type RequestRecord = AppRecord<HelpRequest>;
 export type OfferRecord = AppRecord<Offer>;
 
-/** A request together with the volunteer who took it, if anyone did. */
+/** A request together with the volunteers who offered. */
 export type Entry = {
   request: RequestRecord;
+  /** Who is coming, if anyone. */
   offer: OfferRecord | null;
-  /** While open: the last volunteer who took it and then couldn't make it. */
+  /** Who steps in by themselves if that person can't make it. */
+  backup: OfferRecord | null;
+  /** Someone who had it and then couldn't make it, as long as that still matters. */
   cancelled: OfferRecord | null;
+  /** The reader had it and gave it back. */
+  leftByMe: boolean;
   state: 'open' | 'taken' | 'done';
+  /** Marked urgent, or someone cancelled and the day is close. */
+  urgent: boolean;
 };
 
 /** A day as "2026-12-31", in the reader's own time zone. */
@@ -39,35 +46,51 @@ export function addDays(key: string, days: number): string {
   return dayKey(date);
 }
 
-/** The first volunteer to offer gets the request, unless the requester turned them down. */
-export function winningOffer(request: RequestRecord, offers: OfferRecord[]): OfferRecord | null {
-  const valid = offers.filter(
-    (o) =>
-      o.data.requestId === request.id &&
-      !o.data.cancelled &&
-      o.ownerId !== null &&
-      o.ownerId !== request.ownerId &&
-      !request.data.declined.includes(o.id),
-  );
-  valid.sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
-  return valid[0] ?? null;
+/**
+ * Offers that still count, first come first served: the first one has the request and the second is
+ * the backup. When the first cancels or is turned down, the backup moves up without anyone's help.
+ */
+export function standingOffers(request: RequestRecord, offers: OfferRecord[]): OfferRecord[] {
+  return offers
+    .filter(
+      (o) =>
+        o.data.requestId === request.id &&
+        !o.data.cancelled &&
+        o.ownerId !== null &&
+        o.ownerId !== request.ownerId &&
+        !request.data.declined.includes(o.id),
+    )
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
 }
 
-export function toEntries(requests: RequestRecord[], offers: OfferRecord[]): Entry[] {
+export function toEntries(
+  requests: RequestRecord[],
+  offers: OfferRecord[],
+  today: string,
+): Entry[] {
   return requests.map((request) => {
-    const offer = winningOffer(request, offers);
-    const cancelled = offer
-      ? undefined
-      : offers
-          .filter((o) => o.data.requestId === request.id && o.data.cancelled)
-          .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0];
+    const [offer = null, backup = null] = standingOffers(request, offers);
+    const lastCancelled = offers
+      .filter((o) => o.data.requestId === request.id && o.data.cancelled)
+      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0];
+    // Someone who offered after the cancellation isn't replacing anybody.
+    const cancelled =
+      lastCancelled && (!offer || offer.createdAt < lastCancelled.updatedAt) ? lastCancelled : null;
     return {
       request,
       offer,
-      cancelled: cancelled ?? null,
+      backup,
+      cancelled,
+      leftByMe: offers.some((o) => o.isMine && o.data.cancelled && o.data.requestId === request.id),
       state: !offer ? 'open' : offer.data.done ? 'done' : 'taken',
+      urgent: request.data.urgent || (!offer && !!cancelled && isSoon(request.data, today)),
     };
   });
+}
+
+/** Today or tomorrow. */
+export function isSoon(request: HelpRequest, today: string): boolean {
+  return request.date !== null && request.date >= today && request.date <= addDays(today, 1);
 }
 
 export function isPast(request: HelpRequest, today: string): boolean {
@@ -87,20 +110,27 @@ export function suits(request: HelpRequest, volunteer: Volunteer): boolean {
 export function bySoonest(a: Entry, b: Entry): number {
   const [x, y] = [a.request, b.request];
   return (
-    Number(y.data.urgent) - Number(x.data.urgent) ||
+    Number(b.urgent) - Number(a.urgent) ||
     (x.data.date ?? '9999').localeCompare(y.data.date ?? '9999') ||
     x.createdAt.localeCompare(y.createdAt)
   );
 }
 
-const DAY_MS = 24 * 60 * 60 * 1000;
+const HOUR_MS = 60 * 60 * 1000;
 
-/** Open for over a day, or its day has passed: an app admin should look at it. */
+/**
+ * Nobody is coming and time is short, so an app admin should step in: someone cancelled, the day has
+ * passed, it waited two hours for help today or tomorrow, or it waited a whole day.
+ */
 export function needsAttention(entry: Entry, now: Date): boolean {
+  if (entry.state !== 'open') return false;
+  const { data, createdAt } = entry.request;
+  const today = dayKey(now);
+  const waited = now.getTime() - new Date(createdAt).getTime();
   return (
-    entry.state === 'open' &&
-    (isPast(entry.request.data, dayKey(now)) ||
-      now.getTime() - new Date(entry.request.createdAt).getTime() > DAY_MS)
+    entry.cancelled !== null ||
+    isPast(data, today) ||
+    waited > (isSoon(data, today) ? 2 : 24) * HOUR_MS
   );
 }
 

@@ -12,7 +12,7 @@ import {
   type TopicChange,
   type Volunteer,
 } from './data';
-import { dayKey, toEntries, toTopics, winningOffer, type Entry, type Topic } from './logic';
+import { dayKey, toEntries, toTopics, standingOffers, type Entry, type Topic } from './logic';
 
 const REFRESH_MS = 60_000;
 
@@ -82,6 +82,17 @@ export function useHelp() {
     }
   }
 
+  /** Adds my offer and says where it stands: 0 has the request, 1 is the backup, -1 is too late. */
+  async function offer(entry: Entry, note: string, lang: string) {
+    const { id } = await offers.add({ requestId: entry.request.id, note, lang, done: false });
+    const [current, all] = await Promise.all([
+      requests.get(entry.request.id),
+      offers.list({ where: { requestId: entry.request.id }, limit: 500 }),
+    ]);
+    const place = current ? standingOffers(current, all).findIndex((o) => o.id === id) : -1;
+    return { id, place };
+  }
+
   const lists = [requestList, offerList, profileList, topicList];
   const profile = profileList.records[0] ?? null;
 
@@ -91,7 +102,7 @@ export function useHelp() {
       : lists.some((l) => l.status === 'loading')
         ? ('loading' as const)
         : ('ready' as const),
-    entries: toEntries(requestList.records, offerList.records),
+    entries: toEntries(requestList.records, offerList.records, dayKey(now)),
     helpedCount: offerList.records.filter((o) => o.isMine && o.data.done).length,
     /** The latest thanks this person got. */
     thanks: thanksList.records,
@@ -130,14 +141,26 @@ export function useHelp() {
     /** Takes a request, unless someone else was a moment faster or it was removed. */
     take: (entry: Entry, note: string, lang: string) =>
       change(async () => {
-        const mine = await offers.add({ requestId: entry.request.id, note, lang, done: false });
-        const [current, rivals] = await Promise.all([
-          requests.get(entry.request.id),
-          offers.list({ where: { requestId: entry.request.id }, limit: 500 }),
-        ]);
-        if (current && winningOffer(current, rivals)?.id === mine.id) return 'taken' as const;
-        await offers.remove(mine.id);
+        const { place, id } = await offer(entry, note, lang);
+        if (place === 0) return 'taken' as const;
+        await offers.remove(id);
         return 'tooLate' as const;
+      }),
+
+    /** Steps in if the person who took it can't make it. One backup per request. */
+    beBackup: (entry: Entry, lang: string) =>
+      change(async () => {
+        const { place, id } = await offer(entry, '', lang);
+        if (place === 0) return 'taken' as const; // They cancelled just now.
+        if (place === 1) return 'backup' as const;
+        await offers.remove(id);
+        return 'tooLate' as const;
+      }),
+
+    stopBackup: (entry: Entry) =>
+      change(async () => {
+        if (entry.backup) await offers.remove(entry.backup.id);
+        return true;
       }),
 
     // For app admins. The database refuses these for anyone else (ADR 0015).
@@ -146,7 +169,9 @@ export function useHelp() {
     adminDelete: (entry: Entry) =>
       change(async () => {
         await requests.remove(entry.request.id);
-        if (entry.offer && !entry.offer.data.done) await offers.remove(entry.offer.id);
+        for (const o of [entry.offer, entry.backup]) {
+          if (o && !o.data.done) await offers.remove(o.id);
+        }
         return true;
       }),
 
@@ -176,7 +201,7 @@ export function useHelp() {
       change(async () => {
         if (entry.offer)
           await offers.update(entry.offer.id, { ...entry.offer.data, cancelled: true });
-        return true;
+        return entry.backup ? ('gaveToBackup' as const) : ('gaveBack' as const);
       }),
 
     saveVolunteer: (data: Volunteer) =>

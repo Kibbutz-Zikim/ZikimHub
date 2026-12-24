@@ -153,8 +153,19 @@ function Requests({ help, act, onAsk, onQuestion }: Shared & Asks & { onAsk: () 
               ? t(`admin.state.${entry.state === 'done' ? 'done' : 'taken'}`, {
                   name: entry.offer.ownerName ?? t('card.formerMember'),
                 })
-              : t(needsAttention(entry, help.now) ? 'admin.state.late' : 'admin.state.open')}
+              : entry.cancelled
+                ? t('admin.state.cancelled', {
+                    name: entry.cancelled.ownerName ?? t('card.formerMember'),
+                  })
+                : t(needsAttention(entry, help.now) ? 'admin.state.late' : 'admin.state.open')}
           </Text>
+          {entry.state === 'taken' && (
+            <Text c="dimmed">
+              {entry.backup
+                ? t('admin.backup', { name: entry.backup.ownerName ?? t('card.formerMember') })
+                : t('admin.noBackup')}
+            </Text>
+          )}
           {entry.offer && (
             <Button
               variant="light"

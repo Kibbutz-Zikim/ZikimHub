@@ -9,8 +9,8 @@ export const OFFERS = 'offers';
 /** What a volunteer can help with and when. Private: other residents never see it. */
 export const VOLUNTEERS = 'volunteers';
 
-/** Changes app admins made to the topics: new ones, and ones taken off the list. */
-export const TOPICS = 'topics';
+/** Changes to the topics: new ones, and ones taken off the list. `admin-`: only app admins can write. */
+export const TOPICS = 'admin-topics';
 
 /** The topics the app starts with. Their names are in the locale files. */
 export const BUILT_IN = ['home', 'ride', 'tech', 'other'] as const;

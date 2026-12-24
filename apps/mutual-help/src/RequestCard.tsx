@@ -31,7 +31,7 @@ export function RequestCard({
               <Text fw={700} dir="auto">
                 {label}
               </Text>
-              {data.urgent && <Badge color="sunset">{t('card.urgent')}</Badge>}
+              {entry.urgent && <Badge color="sunset">{t('card.urgent')}</Badge>}
             </Group>
             <Text>{when(data)}</Text>
             {showName && (

@@ -17,7 +17,7 @@ import {
 } from '@zikim/ui';
 import type { Notice } from './index';
 import { THANKS_KINDS, type Thanks } from './data';
-import { bySoonest, isPast, suits, type Entry } from './logic';
+import { bySoonest, isPast, isSoon, needsAttention, suits, type Entry } from './logic';
 import { NoticeBar, SaveFailed, useDelay } from './parts';
 import { RequestCard } from './RequestCard';
 import type { Help } from './useHelp';
@@ -43,6 +43,22 @@ export function Home({ help, notice, onNotice, onOpen }: Props) {
 
   const mine = entries.filter((e) => e.request.isMine);
   const myTasks = entries.filter((e) => e.state === 'taken' && e.offer?.isMine).sort(bySoonest);
+  const myBackups = entries.filter((e) => e.state === 'taken' && e.backup?.isMine).sort(bySoonest);
+  // Taken by someone else, with nobody to step in yet.
+  const needBackup = entries
+    .filter(
+      (e) =>
+        e.state === 'taken' &&
+        !e.backup &&
+        !e.offer?.isMine &&
+        !e.leftByMe &&
+        !e.request.isMine &&
+        !isPast(e.request.data, today) &&
+        volunteer !== null &&
+        suits(e.request.data, volunteer),
+    )
+    .sort(bySoonest);
+  const attention = entries.filter((e) => needsAttention(e, help.now)).length;
   const open = entries
     .filter((e) => e.state === 'open' && !e.request.isMine && !isPast(e.request.data, today))
     .sort(bySoonest);
@@ -53,6 +69,12 @@ export function Home({ help, notice, onNotice, onOpen }: Props) {
   const act = async (work: Promise<unknown>, done: Notice | null) => {
     onNotice(null);
     if (await work) onNotice(done);
+  };
+
+  /** For actions that say themselves how it went. */
+  const tell = async (work: Promise<Notice | null>) => {
+    onNotice(null);
+    onNotice(await work);
   };
 
   async function take() {
@@ -112,7 +134,7 @@ export function Home({ help, notice, onNotice, onOpen }: Props) {
 
       {me?.isAppAdmin && (
         <Button variant="default" fullWidth onClick={() => onOpen('admin')}>
-          {t('home.admin')}
+          {attention > 0 ? t('home.adminCount', { count: attention }) : t('home.admin')}
         </Button>
       )}
 
@@ -138,9 +160,17 @@ export function Home({ help, notice, onNotice, onOpen }: Props) {
               <RequestCard key={entry.request.id} entry={entry} help={help} showName={false}>
                 <Text fw={600}>
                   {entry.offer
-                    ? t(entry.state === 'done' ? 'mine.done' : 'mine.taken', {
-                        name: entry.offer.ownerName ?? t('card.formerMember'),
-                      })
+                    ? t(
+                        entry.state === 'done'
+                          ? 'mine.done'
+                          : entry.cancelled
+                            ? 'mine.replaced'
+                            : 'mine.taken',
+                        {
+                          name: entry.offer.ownerName ?? t('card.formerMember'),
+                          previous: entry.cancelled?.ownerName ?? t('card.formerMember'),
+                        },
+                      )
                     : isPast(entry.request.data, today)
                       ? t('mine.past')
                       : entry.cancelled
@@ -149,6 +179,9 @@ export function Home({ help, notice, onNotice, onOpen }: Props) {
                           })
                         : t('mine.waiting')}
                 </Text>
+                {needsAttention(entry, help.now) && !isPast(entry.request.data, today) && (
+                  <Text>{t('mine.advice')}</Text>
+                )}
                 {entry.offer?.data.note && (
                   <UserText lang={entry.offer.data.lang}>{entry.offer.data.note}</UserText>
                 )}
@@ -181,15 +214,46 @@ export function Home({ help, notice, onNotice, onOpen }: Props) {
           <Stack gap="sm">
             {myTasks.map((entry) => (
               <RequestCard key={entry.request.id} entry={entry} help={help}>
+                {entry.cancelled && (
+                  <Text fw={600}>
+                    {t('tasks.promoted', {
+                      name: entry.cancelled.ownerName ?? t('card.formerMember'),
+                    })}
+                  </Text>
+                )}
+                {isSoon(entry.request.data, today) && <Text>{t('tasks.soon')}</Text>}
                 <Button disabled={busy} onClick={() => void act(help.finish(entry), 'finished')}>
                   {t('tasks.done')}
                 </Button>
                 <Button
                   variant="subtle"
                   disabled={busy}
-                  onClick={() => void act(help.giveBack(entry), null)}
+                  onClick={() => void tell(help.giveBack(entry))}
                 >
                   {t('tasks.giveBack')}
+                </Button>
+              </RequestCard>
+            ))}
+          </Stack>
+        </Section>
+      )}
+
+      {myBackups.length > 0 && (
+        <Section title={t('backup.mine')} icon="🛟">
+          <Stack gap="sm">
+            {myBackups.map((entry) => (
+              <RequestCard key={entry.request.id} entry={entry} help={help}>
+                <Text>
+                  {t('backup.explain', {
+                    name: entry.offer?.ownerName ?? t('card.formerMember'),
+                  })}
+                </Text>
+                <Button
+                  variant="subtle"
+                  disabled={busy}
+                  onClick={() => void act(help.stopBackup(entry), null)}
+                >
+                  {t('backup.stop')}
                 </Button>
               </RequestCard>
             ))}
@@ -219,6 +283,27 @@ export function Home({ help, notice, onNotice, onOpen }: Props) {
             )}
           </Section>
         )}
+
+      {needBackup.length > 0 && (
+        <Section title={t('backup.title')} description={t('backup.hint')} icon="🛟">
+          <Stack gap="sm">
+            {needBackup.map((entry) => (
+              <RequestCard key={entry.request.id} entry={entry} help={help}>
+                <Text>
+                  {t('backup.takenBy', { name: entry.offer?.ownerName ?? t('card.formerMember') })}
+                </Text>
+                <Button
+                  variant="light"
+                  disabled={busy}
+                  onClick={() => void tell(help.beBackup(entry, locale))}
+                >
+                  {t('backup.be')}
+                </Button>
+              </RequestCard>
+            ))}
+          </Stack>
+        </Section>
+      )}
 
       {help.thanks.length > 0 && (
         <Section title={t('thanks.title')} icon="💛">
