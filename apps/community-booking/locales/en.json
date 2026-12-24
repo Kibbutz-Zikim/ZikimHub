@@ -1,0 +1,389 @@
+{
+  "home": {
+    "choose": "What would you like to book?",
+    "guest": "Sign in to book.",
+    "emptyTitle": "Nothing to book yet",
+    "emptyMessage": "The community's places will appear here, such as the clubhouse and the sports courts.",
+    "emptyManager": "Add the first service, such as the clubhouse."
+  },
+  "approval": {
+    "manual": "Needs the manager's approval",
+    "auto": "Approved at once if free"
+  },
+  "status": {
+    "pending": "Waiting for approval",
+    "approved": "Approved",
+    "rejected": "Declined",
+    "cancelled": "Cancelled",
+    "expired": "The time has passed"
+  },
+  "when": {
+    "hours": "{{from}} to {{to}}",
+    "hoursNextDay": "{{from}} to {{to}} the next day",
+    "nextDay": "{{time}} the next day",
+    "lengthHours_one": "1 hour",
+    "lengthHours_other": "{{count}} hours",
+    "lengthMinutes_one": "1 minute",
+    "lengthMinutes_other": "{{count}} minutes"
+  },
+  "moved": "The time of this booking changed. It was {{date}}, {{hours}}.",
+  "error": {
+    "title": "We couldn't load this",
+    "message": "Check your internet connection and try again.",
+    "retry": "Try again"
+  },
+  "closed": {
+    "title": "This screen isn't available",
+    "message": "Go back and choose something else"
+  },
+  "calendar": {
+    "previous": "Previous month",
+    "next": "Next month",
+    "today": "today"
+  },
+  "day": {
+    "free": "Free",
+    "full": "Full",
+    "closed": "Closed",
+    "unknown": "Unknown",
+    "plain": "{{state}}",
+    "withPending": "{{state}}, with a request waiting for approval"
+  },
+  "segment": {
+    "free": "Free",
+    "pending": "A request is waiting",
+    "taken": "Taken",
+    "blocked": "Closed"
+  },
+  "service": {
+    "calendar": "When is it free?",
+    "pendingLegend": "⏳ A request is waiting for approval. You can still ask.",
+    "closedDay": "Closed on this day",
+    "closedHint": "Choose another day in the calendar.",
+    "blockReason": "Why it is closed",
+    "ask": {
+      "manual": "Ask to book",
+      "auto": "Book on this day"
+    }
+  },
+  "info": {
+    "title": "Information and rules",
+    "rules": "Rules",
+    "equipment": "Equipment: what is and isn’t allowed",
+    "key": "Getting and returning the key",
+    "cost": "Cost",
+    "more": "Good to know"
+  },
+  "pick": {
+    "date": "Date",
+    "start": "Start time",
+    "end": "End time",
+    "choose": "Choose a time",
+    "startFirst": "Start time first",
+    "slot": "Time",
+    "nothing": "No free times on this day. Choose another date.",
+    "length": "For how long?"
+  },
+  "field": {
+    "eventType": "Type of event",
+    "eventTypeOptional": "Type of event (optional)",
+    "eventTypeHint": "For example: a birthday. Only the service managers can see this.",
+    "participants": "Number of people",
+    "participantsOptional": "Number of people (optional)",
+    "note": "Message from the manager",
+    "noteOptional": "Message to the person (optional)",
+    "noteHint": "It is sent with the action you choose.",
+    "formerMember": "Former member",
+    "phone": "Phone",
+    "phoneNone": "No number in their profile",
+    "phoneFailed": "We couldn’t load the number."
+  },
+  "fieldError": {
+    "time": "Choose a time.",
+    "eventType": "Write what the event is.",
+    "participants": "Write how many people, at least 1.",
+    "agreed": "Read the rules and tick this box."
+  },
+  "request": {
+    "title": {
+      "manual": "Ask to book",
+      "auto": "New booking"
+    },
+    "when": "When?",
+    "details": "About the event",
+    "agree": "I have read the rules",
+    "toSummary": "Continue to summary",
+    "summary": "Before you send",
+    "edit": "Change details",
+    "send": {
+      "manual": "Send request",
+      "auto": "Book"
+    },
+    "needsApproval": "The booking depends on the manager’s approval. The answer will appear in “My bookings”.",
+    "pendingWarning": "Someone else already asked for this time and is waiting for an answer. You can still send yours.",
+    "done": {
+      "pending": {
+        "title": "Your request was sent",
+        "message": "The booking is waiting for the manager’s approval."
+      },
+      "approved": {
+        "title": "Your booking is approved",
+        "message": "The place is yours. See or cancel it in “My bookings”."
+      }
+    },
+    "toHome": "Back to the start",
+    "privacy": {
+      "title": "Who can see this booking?",
+      "name": "In the app’s screens, only the service managers see who booked. But your name is saved with the time, and anyone signed in could find it outside the screens. The kind of event and the number of people are visible only to the managers.",
+      "phone": "The service managers can also see the phone number in your profile.",
+      "noPhone": "So the manager can call you, you can add a phone number in your profile. It’s optional."
+    }
+  },
+  "mine": {
+    "title": "My bookings",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "no_upcoming": "No upcoming bookings.",
+    "no_past": "No past bookings.",
+    "emptyTitle": "No bookings yet",
+    "emptyMessage": "Your bookings and the answers to them will appear here.",
+    "gone": "A service that no longer exists"
+  },
+  "cancel": {
+    "button": "Cancel booking",
+    "title": "Cancel this booking?",
+    "keep": "Keep booking",
+    "message": "A cancelled booking can’t be restored, but you can send a new one."
+  },
+  "manage": {
+    "title": "Manage",
+    "subtitle": "The services you manage",
+    "service": "Manage bookings",
+    "emptyTitle": "You don’t manage any services yet",
+    "emptyMessage": "Whoever creates a service manages it.",
+    "inactive": "Not active",
+    "list": "List",
+    "calendar": "Calendar",
+    "open": "See details",
+    "group": {
+      "pending": "Waiting for approval",
+      "approved": "Approved",
+      "expired": "Requests whose time has passed"
+    },
+    "none": {
+      "pending": "No requests are waiting.",
+      "approved": "No upcoming bookings."
+    },
+    "noBookingsTitle": "No bookings yet",
+    "noBookingsMessage": "New requests will appear here.",
+    "dayEmpty": "No bookings on this day",
+    "dayCounts": "{{pending}}, {{approved}}",
+    "countPending_one": "1 waiting",
+    "countPending_other": "{{count}} waiting",
+    "countApproved_one": "1 approved",
+    "countApproved_other": "{{count}} approved",
+    "legend": "⏳ waiting for approval, ✅ approved",
+    "booking": "Booking details",
+    "actions": "What would you like to do?",
+    "approve": "Approve",
+    "reject": "Decline",
+    "rejectTitle": "Decline this request?",
+    "move": "Change the time",
+    "saveMove": "Save new time",
+    "back": "Leave as is",
+    "cancelMessage": "The person will see that it was cancelled. It can’t be restored.",
+    "alsoPending": "Another request is waiting for the same time.",
+    "done": {
+      "approve": "The booking is approved.",
+      "reject": "The request was declined.",
+      "cancel": "The booking was cancelled.",
+      "move": "The time was changed."
+    },
+    "noteFailed": "The message to the person wasn’t saved.",
+    "others": {
+      "title": "Services others manage",
+      "about": "You can take over a service if you agreed on it, or if its manager left.",
+      "button": "Take over",
+      "question": "Take over {{name}}?",
+      "message": "Whoever manages it now will no longer be able to. All its bookings and settings will move to you."
+    }
+  },
+  "newService": {
+    "title": "New service",
+    "subtitle": "Start from a template and give it a name.",
+    "template": "What kind of service?",
+    "templates": {
+      "hall": {
+        "name": "Clubhouse",
+        "about": "Choose the hours, with approval"
+      },
+      "football": {
+        "name": "Football pitch",
+        "about": "One to three hours, approved at once"
+      },
+      "tennis": {
+        "name": "Tennis court",
+        "about": "One to three hours, approved at once"
+      },
+      "general": {
+        "name": "General service",
+        "about": "Choose the hours, with approval"
+      }
+    },
+    "name": "Service name",
+    "nameLabel": "The name everyone will see",
+    "nameMissing": "Write a name.",
+    "temporaryNotice": "The rules, cost and opening hours start with temporary text. Update them before real use.",
+    "create": "Create service",
+    "temporary": {
+      "rules": "Temporary text, needs updating. The rules of use go here.",
+      "equipment": "Temporary text, needs updating. Which equipment may and may not be used goes here.",
+      "key": "Temporary text, needs updating. How to get and return the key goes here.",
+      "cost": "Temporary text, needs updating. The cost goes here.",
+      "more": "Temporary text, needs updating. The opening hours in the calendar are temporary too."
+    }
+  },
+  "refusal": {
+    "notFound": "We couldn’t find this. It may have been removed.",
+    "notAllowed": "This account can’t do that.",
+    "inactive": "This service isn’t taking new bookings right now.",
+    "tooLate": "This booking can’t be changed: it’s already closed, or its time has passed.",
+    "fields": "Some details are missing. Check the form.",
+    "taken": "An approved booking already has this time. Choose another time.",
+    "tooMany": "There are too many bookings to be sure what is free. Please contact the app team.",
+    "failed": "We couldn’t save. What you wrote is still here. Check your connection and try again.",
+    "unsure": "The connection dropped midway, so we’re not sure what was saved. Check the booking before trying again.",
+    "time": {
+      "invalid": "Choose a date and times.",
+      "past": "This time has passed. Choose another.",
+      "outsideDates": "This date can’t be booked.",
+      "overnight": "This service can’t be booked past midnight.",
+      "tooLong": "The booking is too long. Choose an earlier end time.",
+      "closed": "It’s closed at these hours. Choose others.",
+      "notASlot": "Choose one of the times shown.",
+      "blocked": "The place is closed at this time."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "open": "Open",
+    "openPart": "Open: {{part}}",
+    "save": "Save changes",
+    "saved": "Your changes were saved.",
+    "wrongDates": "The last date must be after the first.",
+    "parts": {
+      "info": {
+        "title": "Name and information",
+        "about": "Name, icon, rules, equipment, key and cost"
+      },
+      "hours": {
+        "title": "Days and hours",
+        "about": "When it’s open, and which dates can be booked"
+      },
+      "booking": {
+        "title": "How people book",
+        "about": "Approval, booking length and what the form asks"
+      },
+      "closures": {
+        "title": "Closures",
+        "about": "Days or hours when the place is closed"
+      }
+    },
+    "affected": {
+      "title": "This change affects bookings",
+      "message": "These bookings don’t fit the change. They won’t be cancelled by themselves. After saving, you can move or cancel them in the list of bookings.",
+      "partial": "There are too many bookings, so this list may be incomplete.",
+      "save": "Save anyway"
+    },
+    "active": {
+      "title": "Taking bookings",
+      "on": "The service is active and can be booked.",
+      "off": "The service is not active, and residents don’t see it. Bookings already made are still kept.",
+      "stop": "Stop the service",
+      "stopTitle": "Stop this service?",
+      "stopMessage": "Nobody will be able to send new bookings. Existing ones stay, and you can start the service again at any time.",
+      "start": "Start the service"
+    },
+    "info": {
+      "look": "Name and icon",
+      "icon": "Icon",
+      "hint": "This is what people see when they book. An empty field isn’t shown. Don’t write phone numbers here.",
+      "lang": "Which language are the texts in?",
+      "langHint": "So people who read another language can be offered a translation."
+    },
+    "hours": {
+      "week": "Opening hours",
+      "open": "Opens",
+      "close": "Closes",
+      "copy": "Copy to every day",
+      "clash": "This day closes after the next one has already opened. Change one of the times.",
+      "dates": "Dates that can be booked",
+      "datesHint": "Leave empty for no limit.",
+      "from": "First date",
+      "until": "Last date",
+      "noLimit": "No limit",
+      "clear": "Remove limit",
+      "clearLabel": "Remove limit: {{field}}"
+    },
+    "booking": {
+      "approval": "Who approves?",
+      "length": "How long is a booking?",
+      "free": {
+        "title": "Free choice of hours",
+        "about": "The person chooses start and end"
+      },
+      "slots": {
+        "title": "Fixed start times",
+        "about": "Start at a set time and choose how long"
+      },
+      "slotMinutes": "Shortest booking",
+      "maxMinutes": "Longest booking",
+      "overnight": "Bookings can run past midnight",
+      "overnightHint": "Only if the place is open at those hours.",
+      "fields": "What does the form ask?",
+      "mode": {
+        "off": "Don’t ask",
+        "optional": "Optional",
+        "required": "Required"
+      }
+    }
+  },
+  "closures": {
+    "add": "New closure",
+    "days": "Whole days",
+    "hours": "Some hours",
+    "from": "First day",
+    "to": "Last day (optional)",
+    "dateMissing": "Choose a date.",
+    "fromTime": "From",
+    "toTime": "Until",
+    "reason": "Reason (optional)",
+    "reasonHint": "Everyone will see this, so don’t write names here.",
+    "save": "Close at this time",
+    "list": "Upcoming closures",
+    "none": "No upcoming closures.",
+    "allDay": "All day",
+    "range": "{{from}} to {{to}}",
+    "remove": "Remove closure",
+    "removeTitle": "Remove this closure?",
+    "removeMessage": "People will be able to book this time again."
+  },
+  "reminders": {
+    "title": "Reminders",
+    "failed": "We couldn’t check for reminders.",
+    "answer": "Answer",
+    "calendar": "Open calendar",
+    "mine": {
+      "today": "Your booking is today, {{hours}}",
+      "tomorrow": "Your booking is tomorrow, {{hours}}"
+    },
+    "waiting_one": "1 request is waiting for an answer",
+    "waiting_other": "{{count}} requests are waiting for an answer",
+    "managed": {
+      "today_one": "1 booking today",
+      "today_other": "{{count}} bookings today",
+      "tomorrow_one": "1 booking tomorrow",
+      "tomorrow_other": "{{count}} bookings tomorrow"
+    }
+  }
+}

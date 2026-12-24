@@ -1,0 +1,394 @@
+{
+  "home": {
+    "choose": "¿Qué quieres reservar?",
+    "guest": "Inicia sesión para reservar.",
+    "emptyTitle": "Todavía no hay nada para reservar",
+    "emptyMessage": "Aquí aparecerán los lugares de la comunidad, como el club y las canchas.",
+    "emptyManager": "Agrega el primer servicio, por ejemplo el club."
+  },
+  "approval": {
+    "manual": "Con aprobación del responsable",
+    "auto": "Aprobación inmediata si está libre"
+  },
+  "status": {
+    "pending": "Esperando aprobación",
+    "approved": "Aprobada",
+    "rejected": "Rechazada",
+    "cancelled": "Cancelada",
+    "expired": "La fecha ya pasó"
+  },
+  "when": {
+    "hours": "de {{from}} a {{to}}",
+    "hoursNextDay": "de {{from}} a {{to}} del día siguiente",
+    "nextDay": "{{time}} del día siguiente",
+    "lengthHours_one": "1 hora",
+    "lengthHours_many": "{{count}} horas",
+    "lengthHours_other": "{{count}} horas",
+    "lengthMinutes_one": "1 minuto",
+    "lengthMinutes_many": "{{count}} minutos",
+    "lengthMinutes_other": "{{count}} minutos"
+  },
+  "moved": "La fecha de esta reserva cambió. Antes era: {{date}}, {{hours}}.",
+  "error": {
+    "title": "No pudimos cargar esto",
+    "message": "Revisa tu conexión a internet e inténtalo de nuevo.",
+    "retry": "Intentar de nuevo"
+  },
+  "closed": {
+    "title": "Esta pantalla no está disponible",
+    "message": "Vuelve atrás y elige otra cosa"
+  },
+  "calendar": {
+    "previous": "Mes anterior",
+    "next": "Mes siguiente",
+    "today": "hoy"
+  },
+  "day": {
+    "free": "Libre",
+    "full": "Lleno",
+    "closed": "Cerrado",
+    "unknown": "Sin datos",
+    "plain": "{{state}}",
+    "withPending": "{{state}}, con una solicitud esperando aprobación"
+  },
+  "segment": {
+    "free": "Libre",
+    "pending": "Hay una solicitud en espera",
+    "taken": "Ocupado",
+    "blocked": "Cerrado"
+  },
+  "service": {
+    "calendar": "¿Cuándo está libre?",
+    "pendingLegend": "⏳ Hay una solicitud esperando aprobación. Aún puedes pedirlo.",
+    "closedDay": "Cerrado este día",
+    "closedHint": "Elige otro día en el calendario.",
+    "blockReason": "Motivo del cierre",
+    "ask": {
+      "manual": "Pedir una reserva",
+      "auto": "Reservar este día"
+    }
+  },
+  "info": {
+    "title": "Detalles y reglas",
+    "rules": "Reglas de uso",
+    "equipment": "Equipo: qué se puede usar y qué no",
+    "key": "Recoger y devolver la llave",
+    "cost": "Costo",
+    "more": "Bueno saber"
+  },
+  "pick": {
+    "date": "Fecha",
+    "start": "Hora de inicio",
+    "end": "Hora de fin",
+    "choose": "Elige una hora",
+    "startFirst": "Primero la hora de inicio",
+    "slot": "Hora",
+    "nothing": "No hay horas libres este día. Elige otra fecha.",
+    "length": "¿Por cuánto tiempo?"
+  },
+  "field": {
+    "eventType": "Tipo de evento",
+    "eventTypeOptional": "Tipo de evento (opcional)",
+    "eventTypeHint": "Por ejemplo: un cumpleaños. Solo pueden verlo los responsables.",
+    "participants": "Número de personas",
+    "participantsOptional": "Número de personas (opcional)",
+    "note": "Mensaje del responsable",
+    "noteOptional": "Mensaje para la persona (opcional)",
+    "noteHint": "Se envía junto con la acción que elijas.",
+    "formerMember": "Antiguo miembro",
+    "phone": "Teléfono",
+    "phoneNone": "No hay número en su perfil",
+    "phoneFailed": "No pudimos cargar el número."
+  },
+  "fieldError": {
+    "time": "Elige una hora.",
+    "eventType": "Escribe qué evento es.",
+    "participants": "Escribe cuántas personas, al menos 1.",
+    "agreed": "Lee las reglas y marca esta casilla."
+  },
+  "request": {
+    "title": {
+      "manual": "Pedir una reserva",
+      "auto": "Nueva reserva"
+    },
+    "when": "¿Cuándo?",
+    "details": "Sobre el evento",
+    "agree": "He leído las reglas",
+    "toSummary": "Ver el resumen",
+    "summary": "Antes de enviar",
+    "edit": "Cambiar datos",
+    "send": {
+      "manual": "Enviar solicitud",
+      "auto": "Reservar"
+    },
+    "needsApproval": "La reserva depende de la aprobación del responsable. La respuesta aparecerá en «Mis reservas».",
+    "pendingWarning": "Otra persona ya pidió esta hora y espera respuesta. Aun así puedes enviar la tuya.",
+    "done": {
+      "pending": {
+        "title": "Tu solicitud se envió",
+        "message": "La reserva espera la aprobación del responsable."
+      },
+      "approved": {
+        "title": "Tu reserva está aprobada",
+        "message": "El lugar es tuyo. Puedes verla o cancelarla en «Mis reservas»."
+      }
+    },
+    "toHome": "Volver al inicio",
+    "privacy": {
+      "title": "¿Quién puede ver esta reserva?",
+      "name": "En las pantallas de la aplicación, solo los responsables ven quién reservó. Pero tu nombre se guarda con el horario, y cualquier persona con sesión iniciada podría encontrarlo fuera de las pantallas. El tipo de evento y el número de participantes solo los ven los responsables.",
+      "phone": "Los responsables también pueden ver el teléfono de tu perfil.",
+      "noPhone": "Para que el responsable pueda llamarte, puedes añadir un teléfono en tu perfil. Es opcional."
+    }
+  },
+  "mine": {
+    "title": "Mis reservas",
+    "upcoming": "Próximas",
+    "past": "Anteriores",
+    "no_upcoming": "No hay reservas próximas.",
+    "no_past": "No hay reservas anteriores.",
+    "emptyTitle": "Todavía no hay reservas",
+    "emptyMessage": "Aquí aparecerán tus reservas y sus respuestas.",
+    "gone": "Un servicio que ya no existe"
+  },
+  "cancel": {
+    "button": "Cancelar reserva",
+    "title": "¿Cancelar esta reserva?",
+    "keep": "Mantener la reserva",
+    "message": "Una reserva cancelada no se puede recuperar, pero puedes hacer otra."
+  },
+  "manage": {
+    "title": "Administrar",
+    "subtitle": "Los servicios que administras",
+    "service": "Administrar reservas",
+    "emptyTitle": "Todavía no administras servicios",
+    "emptyMessage": "Quien crea un servicio lo administra.",
+    "inactive": "Inactivo",
+    "list": "Lista",
+    "calendar": "Calendario",
+    "open": "Ver detalles",
+    "group": {
+      "pending": "Esperando aprobación",
+      "approved": "Aprobadas",
+      "expired": "Solicitudes con fecha pasada"
+    },
+    "none": {
+      "pending": "No hay solicitudes en espera.",
+      "approved": "No hay reservas próximas."
+    },
+    "noBookingsTitle": "Todavía no hay reservas",
+    "noBookingsMessage": "Las nuevas solicitudes aparecerán aquí.",
+    "dayEmpty": "No hay reservas este día",
+    "dayCounts": "{{pending}}, {{approved}}",
+    "countPending_one": "1 en espera",
+    "countPending_other": "{{count}} en espera",
+    "countApproved_one": "1 aprobada",
+    "countApproved_other": "{{count}} aprobadas",
+    "legend": "⏳ esperando aprobación, ✅ aprobadas",
+    "booking": "Detalles de la reserva",
+    "actions": "¿Qué quieres hacer?",
+    "approve": "Aprobar",
+    "reject": "Rechazar",
+    "rejectTitle": "¿Rechazar esta solicitud?",
+    "move": "Cambiar la fecha",
+    "saveMove": "Guardar nueva fecha",
+    "back": "Dejar como está",
+    "cancelMessage": "La persona verá que se canceló. No se puede recuperar.",
+    "alsoPending": "Otra solicitud espera para la misma hora.",
+    "done": {
+      "approve": "La reserva está aprobada.",
+      "reject": "La solicitud se rechazó.",
+      "cancel": "La reserva se canceló.",
+      "move": "La fecha se cambió."
+    },
+    "noteFailed": "El mensaje para la persona no se guardó.",
+    "others": {
+      "title": "Otros servicios",
+      "about": "Puedes hacerte cargo de un servicio si lo han acordado o si su responsable se fue.",
+      "button": "Hacerme cargo",
+      "question": "¿Hacerte cargo de {{name}}?",
+      "message": "Quien lo administra ahora ya no podrá hacerlo. Todas sus reservas y ajustes pasarán a ti."
+    }
+  },
+  "newService": {
+    "title": "Nuevo servicio",
+    "subtitle": "Empieza con una plantilla y ponle un nombre.",
+    "template": "¿Qué tipo de servicio?",
+    "templates": {
+      "hall": {
+        "name": "Club",
+        "about": "Horas a elegir, con aprobación"
+      },
+      "football": {
+        "name": "Cancha de fútbol",
+        "about": "De una a tres horas, aprobación inmediata"
+      },
+      "tennis": {
+        "name": "Cancha de tenis",
+        "about": "De una a tres horas, aprobación inmediata"
+      },
+      "general": {
+        "name": "Servicio general",
+        "about": "Horas a elegir, con aprobación"
+      }
+    },
+    "name": "Nombre del servicio",
+    "nameLabel": "El nombre que verán todos",
+    "nameMissing": "Escribe un nombre.",
+    "temporaryNotice": "Las reglas, el costo y el horario empiezan con texto provisional. Actualízalos antes del uso real.",
+    "create": "Crear servicio",
+    "temporary": {
+      "rules": "Texto provisional, hay que actualizarlo. Aquí van las reglas de uso.",
+      "equipment": "Texto provisional, hay que actualizarlo. Aquí va qué equipo se puede usar y cuál no.",
+      "key": "Texto provisional, hay que actualizarlo. Aquí va cómo recoger y devolver la llave.",
+      "cost": "Texto provisional, hay que actualizarlo. Aquí va el costo.",
+      "more": "Texto provisional, hay que actualizarlo. El horario del calendario también es provisional."
+    }
+  },
+  "refusal": {
+    "notFound": "No lo encontramos. Quizás se eliminó.",
+    "notAllowed": "Esta cuenta no puede hacer eso.",
+    "inactive": "Este servicio no acepta reservas nuevas por ahora.",
+    "tooLate": "Esta reserva no se puede cambiar: ya se cerró o su fecha pasó.",
+    "fields": "Faltan datos. Revisa el formulario.",
+    "taken": "Una reserva aprobada ya ocupa esta hora. Elige otra.",
+    "tooMany": "Hay demasiadas reservas para saber qué está libre. Avisa al equipo de la app.",
+    "failed": "No pudimos guardar. Lo que escribiste sigue aquí. Revisa tu conexión e inténtalo de nuevo.",
+    "unsure": "La conexión se cortó y no sabemos qué se guardó. Revisa la reserva antes de intentarlo de nuevo.",
+    "time": {
+      "invalid": "Elige una fecha y horas.",
+      "past": "Esta hora ya pasó. Elige otra.",
+      "outsideDates": "No se puede reservar en esta fecha.",
+      "overnight": "Este servicio no se puede reservar pasada la medianoche.",
+      "tooLong": "La reserva es demasiado larga. Elige una hora de fin más temprana.",
+      "closed": "Está cerrado a esas horas. Elige otras.",
+      "notASlot": "Elige una de las horas que aparecen.",
+      "blocked": "El lugar está cerrado a esa hora."
+    }
+  },
+  "settings": {
+    "title": "Ajustes",
+    "open": "Abrir",
+    "openPart": "Abrir: {{part}}",
+    "save": "Guardar cambios",
+    "saved": "Los cambios se guardaron.",
+    "wrongDates": "La última fecha debe ser posterior a la primera.",
+    "parts": {
+      "info": {
+        "title": "Nombre e información",
+        "about": "Nombre, icono, reglas, equipo, llave y coste"
+      },
+      "hours": {
+        "title": "Días y horas",
+        "about": "Cuándo abre y qué fechas se pueden reservar"
+      },
+      "booking": {
+        "title": "Cómo se reserva",
+        "about": "Aprobación, duración y qué pide el formulario"
+      },
+      "closures": {
+        "title": "Cierres",
+        "about": "Días u horas en que el lugar está cerrado"
+      }
+    },
+    "affected": {
+      "title": "Este cambio afecta a reservas",
+      "message": "Estas reservas no encajan con el cambio. No se cancelarán solas. Después de guardar, puedes moverlas o cancelarlas en la lista de reservas.",
+      "partial": "Hay demasiadas reservas, así que esta lista puede estar incompleta.",
+      "save": "Guardar de todos modos"
+    },
+    "active": {
+      "title": "Recibir reservas",
+      "on": "El servicio está activo y se puede reservar.",
+      "off": "El servicio no está activo y los residentes no lo ven. Las reservas ya hechas se conservan.",
+      "stop": "Desactivar servicio",
+      "stopTitle": "¿Desactivar este servicio?",
+      "stopMessage": "Nadie podrá enviar reservas nuevas. Las existentes se mantienen y puedes activarlo de nuevo cuando quieras.",
+      "start": "Activar servicio"
+    },
+    "info": {
+      "look": "Nombre e icono",
+      "icon": "Icono",
+      "hint": "Esto es lo que se ve al reservar. Un campo vacío no se muestra. No escribas teléfonos aquí.",
+      "lang": "¿En qué idioma están los textos?",
+      "langHint": "Así se puede ofrecer una traducción a quien lee en otro idioma."
+    },
+    "hours": {
+      "week": "Horario",
+      "open": "Abre",
+      "close": "Cierra",
+      "copy": "Copiar a todos los días",
+      "clash": "Este día cierra cuando el siguiente ya ha abierto. Cambia una de las horas.",
+      "dates": "Fechas para reservar",
+      "datesHint": "Déjalo vacío para no poner límite.",
+      "from": "Primera fecha",
+      "until": "Última fecha",
+      "noLimit": "Sin límite",
+      "clear": "Quitar límite",
+      "clearLabel": "Quitar límite: {{field}}"
+    },
+    "booking": {
+      "approval": "¿Quién aprueba?",
+      "length": "¿Cuánto dura una reserva?",
+      "free": {
+        "title": "Horas a elegir",
+        "about": "La persona elige inicio y fin"
+      },
+      "slots": {
+        "title": "Horas de inicio fijas",
+        "about": "Se empieza a una hora fija y se elige la duración"
+      },
+      "slotMinutes": "Reserva más corta",
+      "maxMinutes": "Reserva más larga",
+      "overnight": "Se puede reservar pasada la medianoche",
+      "overnightHint": "Solo si el lugar está abierto a esas horas.",
+      "fields": "¿Qué pide el formulario?",
+      "mode": {
+        "off": "No preguntar",
+        "optional": "Opcional",
+        "required": "Obligatorio"
+      }
+    }
+  },
+  "closures": {
+    "add": "Nuevo cierre",
+    "days": "Días completos",
+    "hours": "Solo unas horas",
+    "from": "Primer día",
+    "to": "Último día (opcional)",
+    "dateMissing": "Elige una fecha.",
+    "fromTime": "Desde",
+    "toTime": "Hasta",
+    "reason": "Motivo (opcional)",
+    "reasonHint": "Todos lo verán, así que no escribas nombres.",
+    "save": "Cerrar en este horario",
+    "list": "Próximos cierres",
+    "none": "No hay cierres próximos.",
+    "allDay": "Todo el día",
+    "range": "{{from}} a {{to}}",
+    "remove": "Quitar cierre",
+    "removeTitle": "¿Quitar este cierre?",
+    "removeMessage": "Se podrá volver a reservar en este horario."
+  },
+  "reminders": {
+    "title": "Recordatorios",
+    "failed": "No pudimos comprobar si hay recordatorios.",
+    "answer": "Responder",
+    "calendar": "Abrir calendario",
+    "mine": {
+      "today": "Tu reserva es hoy, {{hours}}",
+      "tomorrow": "Tu reserva es mañana, {{hours}}"
+    },
+    "waiting_one": "1 solicitud espera respuesta",
+    "waiting_many": "{{count}} solicitudes esperan respuesta",
+    "waiting_other": "{{count}} solicitudes esperan respuesta",
+    "managed": {
+      "today_one": "1 reserva hoy",
+      "today_many": "{{count}} reservas hoy",
+      "today_other": "{{count}} reservas hoy",
+      "tomorrow_one": "1 reserva mañana",
+      "tomorrow_many": "{{count}} reservas mañana",
+      "tomorrow_other": "{{count}} reservas mañana"
+    }
+  }
+}
