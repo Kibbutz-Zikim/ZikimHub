@@ -201,6 +201,9 @@
     "sharedNo": "Change the number",
     "apps": "Apps they manage",
     "appsHint": "They can use the admin tools of these apps only.",
-    "appsLater": "You can choose the apps they manage after they sign in for the first time."
+    "appsLater": "You can choose the apps they manage after they sign in for the first time.",
+    "phone": "Phone number (optional)",
+    "phoneHint": "They can change or remove it in their profile. Admins of apps they have used can see it too.",
+    "phoneLater": "You can add a phone number after they sign in for the first time."
   }
 }

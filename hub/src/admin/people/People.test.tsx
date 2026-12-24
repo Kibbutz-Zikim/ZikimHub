@@ -35,6 +35,8 @@ function fakeClient(options: { admin: boolean; developer?: boolean; insertError?
     user_id: userId,
     profile: userId
       ? {
+          kind: userId === 'kid' ? 'child' : 'member',
+          phone: userId === 'u2' ? { phone: '0500000001' } : null,
           avatar_emoji: null,
           admin: level ? { level } : null,
           apps: userId === 'u2' ? [{ app_slug: 'gym' }] : [],
@@ -56,6 +58,7 @@ function fakeClient(options: { admin: boolean; developer?: boolean; insertError?
       entry('owner@example.test', 'Owner Tester', 'me', 'owner'),
       entry('joined@example.test', 'Joined Tester', 'u2', null, '12'),
       entry('new@example.test', 'New Tester', null, null),
+      entry('kid@example.test', 'Kid Tester', 'kid', null),
     ],
   };
   const from = (table: string) => {
@@ -286,6 +289,57 @@ describe('people admin', () => {
     expect(await screen.findByText('Joined Tester was updated.')).toBeVisible();
     expect(calls).toMatchObject([{ table: 'allowed_identities', action: 'update' }]);
     expect(calls).toHaveLength(1);
+  });
+
+  it('changes a phone number, and checks it first', async () => {
+    const user = userEvent.setup();
+    const { client, calls } = fakeClient({ admin: true });
+    await renderHub(client);
+    await user.click(await screen.findByRole('button', { name: 'Edit Joined Tester' }));
+    const phone = screen.getByRole('textbox', { name: /Phone number/ });
+    expect(phone).toHaveValue('0500000001');
+    await user.clear(phone);
+    await user.type(phone, '1234');
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    expect(screen.getByText(/doesn't look like a full phone number/)).toBeVisible();
+    expect(calls).toEqual([]);
+    await user.clear(phone);
+    await user.type(phone, '050-000-0002');
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    expect(await screen.findByText('Joined Tester was updated.')).toBeVisible();
+    expect(calls).toMatchObject([
+      { table: 'allowed_identities', action: 'update' },
+      {
+        table: 'contact_phones',
+        action: 'upsert',
+        value: { user_id: 'u2', phone: '0500000002' },
+      },
+    ]);
+  });
+
+  it('removes a phone number when the field is emptied', async () => {
+    const user = userEvent.setup();
+    const { client, calls } = fakeClient({ admin: true });
+    await renderHub(client);
+    await user.click(await screen.findByRole('button', { name: 'Edit Joined Tester' }));
+    await user.clear(screen.getByRole('textbox', { name: /Phone number/ }));
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    expect(await screen.findByText('Joined Tester was updated.')).toBeVisible();
+    expect(calls).toMatchObject([
+      { table: 'allowed_identities', action: 'update' },
+      { table: 'contact_phones', action: 'delete' },
+    ]);
+  });
+
+  it("doesn't offer a phone number for children, or before the first sign-in", async () => {
+    const user = userEvent.setup();
+    await renderHub(fakeClient({ admin: true }).client);
+    await user.click(await screen.findByRole('button', { name: 'Edit Kid Tester' }));
+    expect(screen.queryByRole('textbox', { name: /Phone number/ })).not.toBeInTheDocument();
+    await user.click(screen.getAllByRole('button', { name: 'Cancel' }).at(-1)!);
+    await user.click(screen.getByRole('button', { name: 'Edit New Tester' }));
+    expect(screen.queryByRole('textbox', { name: /Phone number/ })).not.toBeInTheDocument();
+    expect(screen.getByText(/add a phone number after they sign in/)).toBeVisible();
   });
 
   it('asks again before removing someone', async () => {

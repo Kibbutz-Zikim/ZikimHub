@@ -45,7 +45,8 @@ Emails (and, if WhatsApp is ever added, phone numbers) are personal data and mus
 
 ## As built (2026-12-24): phone numbers
 
-- An adult can add their phone number in their profile, and change or remove it. It is optional.
+- An adult can add their phone number in their profile, and change or remove it. It is optional. Hub
+  admins can set it too.
 - It is the second exception to point 2: hub admins see it, and so do the admins of an app the person
   has used ([ADR 0020](0020-optional-phone-numbers.md)). Emails still never reach sub-apps.
 

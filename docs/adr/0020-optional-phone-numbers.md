@@ -8,7 +8,7 @@ Some apps need a person to call another: whoever manages the clubhouse has to re
 
 ## Decision
 
-- **Adults may add their phone number in their hub profile.** It is optional. They can change or remove it at any time, and nobody can set it for them. Children can't add one.
+- **Adults may add their phone number in their hub profile.** It is optional. They can change or remove it at any time. Hub admins can also add, change or remove it in the People app, once the person has signed in for the first time. Children can't have one.
 - **Who can read it:** the person, hub admins, and admins of an app **in which that person created a record**. Other residents can't. The profile page says so where the number is entered.
 - **Apps get it only through `usePhoneNumbers(userIds)`**, which works for the app's admins. For everyone else, an app knows only whether the signed-in person has added one (`me.hasPhone`).
 - **Apps never ask people to type a number and never save one in a record.** They look it up when they show it, so there is one copy.

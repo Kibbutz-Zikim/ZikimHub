@@ -339,11 +339,12 @@ begin
   assert n = 1, 'a hub admin cannot set or see charge numbers';
 
   -- Phone numbers: hub admins see them all; children can't add one; they go with the profile.
-  execute 'reset role';
-  insert into hub.contact_phones (user_id, phone) values (b, '0500000002');
-  execute 'set local role authenticated';
-  select count(*) into n from hub.contact_phones where user_id = b;
-  assert n = 1, 'a hub admin cannot see phone numbers';
+  insert into hub.contact_phones (user_id, phone) values (b, '0500000002')
+    on conflict (user_id) do update set phone = excluded.phone;
+  insert into hub.contact_phones (user_id, phone) values (b, '0500000003')
+    on conflict (user_id) do update set user_id = excluded.user_id, phone = excluded.phone;
+  select count(*) into n from hub.contact_phones where user_id = b and phone = '0500000003';
+  assert n = 1, 'a hub admin cannot set or see someone''s phone number';
   delete from hub.contact_phones where user_id = a;
   get diagnostics n = row_count;
   assert n = 1, 'a person cannot remove their own phone number';
@@ -356,6 +357,25 @@ begin
   exception when insufficient_privilege then failed := true;
   end;
   assert failed, 'a child can add a phone number';
+  execute 'reset role';
+  update hub.profiles set kind = 'member' where id = a;
+  delete from hub.contact_phones where user_id = b;
+  update hub.profiles set avatar_path = null, kind = 'child' where id = b;
+  execute 'set local role authenticated';
+  begin
+    insert into hub.contact_phones (user_id, phone) values (b, '0500000002');
+    failed := false;
+  exception when insufficient_privilege then failed := true;
+  end;
+  assert failed, 'a hub admin can add a phone number for a child';
+  execute 'reset role';
+  update hub.profiles set kind = 'member' where id = b;
+  execute 'set local role authenticated';
+  insert into hub.contact_phones (user_id, phone) values (b, '0500000002');
+  delete from hub.contact_phones where user_id = b;
+  get diagnostics n = row_count;
+  assert n = 1, 'a hub admin cannot remove someone''s phone number';
+  insert into hub.contact_phones (user_id, phone) values (b, '0500000002');
   execute 'reset role';
   update hub.profiles set kind = 'member' where id = a;
   execute 'set local role authenticated';

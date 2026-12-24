@@ -19,6 +19,10 @@ export interface Person extends PersonDetails {
   email: string;
   /** Null until their first sign-in. */
   userId: string | null;
+  /** Children can't have a phone number. False until their first sign-in. */
+  isChild: boolean;
+  /** Optional (ADR 0020). Can be set after their first sign-in. */
+  phone: string | null;
   avatarEmoji: string | null;
   level: 'owner' | 'admin' | null;
   /** Slugs of the apps they are the admin of. */
@@ -44,7 +48,9 @@ interface Row {
   sees_charge_numbers: boolean;
   user_id: string | null;
   profile: {
+    kind: string;
     avatar_emoji: string | null;
+    phone: { phone: string } | null;
     admin: { level: 'owner' | 'admin' } | null;
     apps: { app_slug: string }[];
   } | null;
@@ -52,7 +58,7 @@ interface Row {
 
 const COLUMNS =
   'email, display_name, is_developer, charge_approved, charge_number, sees_charge_numbers, user_id, ' +
-  'profile:profiles(avatar_emoji, admin:hub_admins!hub_admins_user_id_fkey(level), ' +
+  'profile:profiles(kind, avatar_emoji, phone:contact_phones(phone), admin:hub_admins!hub_admins_user_id_fkey(level), ' +
   'apps:app_admins!app_admins_user_id_fkey(app_slug))';
 
 function toColumns(person: PersonDetails) {
@@ -95,6 +101,8 @@ export function createPeopleApi(client: SupabaseClient, myId: string) {
         chargeNumber: row.charge_number,
         seesChargeNumbers: row.sees_charge_numbers,
         userId: row.user_id,
+        isChild: row.profile?.kind === 'child',
+        phone: row.profile?.phone?.phone ?? null,
         avatarEmoji: row.profile?.avatar_emoji ?? null,
         level: row.profile?.admin?.level ?? null,
         appAdminOf: (row.profile?.apps ?? []).map((app) => app.app_slug).sort(),
@@ -145,6 +153,14 @@ export function createPeopleApi(client: SupabaseClient, myId: string) {
           .in('app_slug', removed);
         check(error);
       }
+    },
+    /** Null removes the number. */
+    async setPhone(userId: string, phone: string | null): Promise<void> {
+      const phones = hub.from('contact_phones');
+      const { error } = phone
+        ? await phones.upsert({ user_id: userId, phone })
+        : await phones.delete().eq('user_id', userId);
+      check(error);
     },
     async setAdmin(userId: string, admin: boolean): Promise<void> {
       if (admin) {

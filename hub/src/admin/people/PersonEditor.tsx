@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Button, Modal, Stack, Switch, Text, TextInput } from '@zikim/ui';
+import { cleanPhone } from '../../profile/cleanPhone';
 import {
   ChargeFields,
   isBadNumber,
@@ -33,6 +34,7 @@ export function PersonEditor({
 }: PersonEditorProps) {
   const { t } = useTranslation('hub');
   const [name, setName] = useState(person.name);
+  const [phone, setPhone] = useState(person.phone ?? '');
   const [isDeveloper, setIsDeveloper] = useState(person.isDeveloper);
   const [isAdmin, setIsAdmin] = useState(person.level !== null);
   const [charge, setCharge] = useState<ChargeDraft>({
@@ -52,6 +54,8 @@ export function PersonEditor({
   const canSetAdmin = iAmOwner && !isMe && person.userId !== null && person.level !== 'owner';
   const canRemove = !isMe && person.level !== 'owner' && (person.level !== 'admin' || iAmOwner);
   const cleanName = name.trim();
+  const newPhone = phone.trim() ? cleanPhone(phone) : null;
+  const badPhone = phone.trim() !== '' && newPhone === null;
 
   /** `work` may return false to stop without finishing, for example to ask a question first. */
   async function run(work: () => Promise<void | false>, done: () => void) {
@@ -70,7 +74,7 @@ export function PersonEditor({
 
   function save(shareConfirmed: boolean) {
     setChecked(true);
-    if (!cleanName || isBadNumber(charge)) return;
+    if (!cleanName || badPhone || isBadNumber(charge)) return;
     const details = toDetails(charge);
     void run(
       async () => {
@@ -83,6 +87,9 @@ export function PersonEditor({
           }
         }
         await api.update(person.email, { name: cleanName, isDeveloper, ...details });
+        if (person.userId && newPhone !== person.phone) {
+          await api.setPhone(person.userId, newPhone);
+        }
         if (person.userId) await api.setManagedApps(person.userId, person.appAdminOf, apps);
         if (canSetAdmin && person.userId && isAdmin !== (person.level !== null)) {
           await api.setAdmin(person.userId, isAdmin);
@@ -165,6 +172,25 @@ export function PersonEditor({
               error={cleanName ? undefined : t('people.nameMissing')}
               required
             />
+            {!person.userId ? (
+              <Text c="dimmed" fz="sm">
+                {t('people.phoneLater')}
+              </Text>
+            ) : (
+              !person.isChild && (
+                <TextInput
+                  label={t('people.phone')}
+                  description={t('people.phoneHint')}
+                  type="tel"
+                  autoComplete="off"
+                  dir="ltr"
+                  maxLength={25}
+                  value={phone}
+                  onChange={(e) => setPhone(e.currentTarget.value)}
+                  error={checked && badPhone ? t('profile.phoneBad') : undefined}
+                />
+              )
+            )}
             <Switch
               label={t('people.developer')}
               description={t('people.developerHint')}

@@ -95,8 +95,9 @@ need one of them to have this permission.
 
 ## Phone numbers
 
-Optional, and only the person can add, change or remove theirs, in their profile (ADR 0020). Hub admins
-can see them, and so can the admins of an app the person has used. **In the dev project, use made-up
+Optional (ADR 0020). The person sets theirs in their profile, or a hub admin does it in the People app
+after the person's first sign-in. Hub admins can see them, and so can the admins of an app the person has
+used. **In the dev project, use made-up
 numbers only**, for the same reason as above. Removing someone deletes their number too.
 
 ## Remove someone

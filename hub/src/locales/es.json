@@ -201,6 +201,9 @@
     "sharedNo": "Cambiar el número",
     "apps": "Apps que administra",
     "appsHint": "Podrá usar las herramientas de administración solo de estas apps.",
-    "appsLater": "Podrás elegir las apps que administra después de que entre por primera vez."
+    "appsLater": "Podrás elegir las apps que administra después de que entre por primera vez.",
+    "phone": "Número de teléfono (opcional)",
+    "phoneHint": "La persona puede cambiarlo o quitarlo en su perfil. También lo ven los admins de las apps que ha usado.",
+    "phoneLater": "Puedes añadir un número de teléfono después de que entre por primera vez."
   }
 }
