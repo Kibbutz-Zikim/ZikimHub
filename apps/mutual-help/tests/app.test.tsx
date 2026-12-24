@@ -17,7 +17,7 @@ import { ZikimProvider, uiResources } from '@zikim/ui';
 import manifest from '../manifest.json';
 import App from '../src/index';
 
-const NAMES = { u1: 'Tester One', u2: 'Tester Two', admin: 'Tester Admin' };
+const NAMES = { u1: 'Tester One', u2: 'Tester Two', u3: 'Tester Three', admin: 'Tester Admin' };
 
 /** Opens the app as a made-up person. Records are shared between people within one test. */
 async function openAs(
@@ -192,4 +192,48 @@ it('tells the requester when the volunteer cannot make it', async () => {
   await press("Yes, I'll help");
   await openAs('u1');
   expect(await screen.findByText(/Help found: Tester Two/)).toBeVisible();
+});
+
+it('hands the request to the backup when the first volunteer cancels', async () => {
+  const volunteer = async () => {
+    await press(/^Volunteer/);
+    await press(/Phone and computer/);
+    await press('Save');
+  };
+  await openAs('u1');
+  await askForTechHelp();
+  await openAs('u2');
+  await volunteer();
+  await press('I can help');
+  await press("Yes, I'll help");
+
+  await openAs('u3');
+  await volunteer();
+  await press('Be the backup');
+  expect(await screen.findByText(/If Tester Two can't make it/)).toBeVisible();
+
+  await openAs('u2');
+  await press("I can't make it, put it back");
+  expect(await screen.findByText(/The backup has it now/)).toBeVisible();
+  // Whoever just cancelled isn't asked to be the backup.
+  expect(screen.queryByRole('button', { name: 'Be the backup' })).toBeNull();
+
+  await openAs('u3');
+  expect(await screen.findByText(/Tester Two can't make it, so it's yours now/)).toBeVisible();
+  await openAs('u1');
+  expect(await screen.findByText(/Coming instead: Tester Three/)).toBeVisible();
+});
+
+it('tells the admin at once when someone cancels and there is no backup', async () => {
+  await openAs('u1');
+  await askForTechHelp();
+  await openAs('u2');
+  await press('See open requests (1)');
+  await press('I can help');
+  await press("Yes, I'll help");
+  await press("I can't make it, put it back");
+  await openAs('admin');
+  await press(/Manage \(1 needs attention\)/);
+  expect(await screen.findByText(/Tester Two cancelled/)).toBeVisible();
+  expect(screen.getByText('Urgent')).toBeVisible();
 });

@@ -6,7 +6,8 @@ import {
   needsAttention,
   suits,
   toTopics,
-  winningOffer,
+  standingOffers,
+  toEntries,
   type OfferRecord,
   type RequestRecord,
 } from '../src/logic';
@@ -50,9 +51,9 @@ it('matches kind, day and time of day', () => {
 
 it('gives the request to the first volunteer who was not turned down', () => {
   const offers = [offer('b', 'two', '3'), offer('a', 'one', '2'), offer('z', 'asker', '1')];
-  expect(winningOffer(request(), offers)?.id).toBe('a');
-  expect(winningOffer(request(['a']), offers)?.id).toBe('b');
-  expect(winningOffer(request(['a', 'b']), offers)).toBeNull();
+  expect(standingOffers(request(), offers)[0]?.id).toBe('a');
+  expect(standingOffers(request(['a']), offers)[0]?.id).toBe('b');
+  expect(standingOffers(request(['a', 'b']), offers)).toEqual([]);
 });
 
 it('knows which days have passed', () => {
@@ -62,16 +63,43 @@ it('knows which days have passed', () => {
   expect(isPast({ ...data, date: null }, '2026-12-28')).toBe(false);
 });
 
-it('flags requests nobody took within a day', () => {
-  const at = (createdAt: string) => ({
-    request: { ...request(), createdAt },
-    offer: null,
-    cancelled: null,
-    state: 'open' as const,
-  });
-  const now = new Date(2026, 11, 27, 12);
-  expect(needsAttention(at(new Date(2026, 11, 27, 9).toISOString()), now)).toBe(false);
-  expect(needsAttention(at(new Date(2026, 11, 26, 9).toISOString()), now)).toBe(true);
+it('moves the backup up when the first volunteer cancels', () => {
+  const first = offer('a', 'one', '2');
+  const second = offer('b', 'two', '3');
+  const before = toEntries([request()], [first, second], '2026-12-26')[0]!;
+  expect([before.offer?.id, before.backup?.id, before.cancelled]).toEqual(['a', 'b', null]);
+
+  const gone = { ...first, updatedAt: '4', data: { ...first.data, cancelled: true } };
+  const after = toEntries([request()], [gone, second], '2026-12-26')[0]!;
+  expect([after.offer?.id, after.backup, after.cancelled?.id]).toEqual(['b', null, 'a']);
+
+  // Someone who offers only later isn't a replacement.
+  const later = toEntries([request()], [gone, offer('c', 'three', '5')], '2026-12-26')[0]!;
+  expect([later.offer?.id, later.cancelled]).toEqual(['c', null]);
+});
+
+it('makes a cancelled request urgent only when its day is close', () => {
+  const first = offer('a', 'one', '2');
+  const gone = { ...first, updatedAt: '4', data: { ...first.data, cancelled: true } };
+  expect(toEntries([request()], [gone], '2026-12-26')[0]?.urgent).toBe(true);
+  expect(toEntries([request()], [gone], '2026-12-20')[0]?.urgent).toBe(false);
+  expect(toEntries([request()], [], '2026-12-26')[0]?.urgent).toBe(false);
+});
+
+it('flags requests that need an admin', () => {
+  // The request is for Sunday 27 December.
+  const entry = (created: Date, offers: OfferRecord[] = []) =>
+    toEntries([{ ...request(), createdAt: created.toISOString() }], offers, '2026-12-24')[0]!;
+  const at = (day: number, hour: number) => new Date(2026, 11, day, hour);
+  expect(needsAttention(entry(at(24, 9)), at(24, 18))).toBe(false); // Days to go.
+  expect(needsAttention(entry(at(24, 9)), at(25, 10))).toBe(true); // Waited over a day.
+  expect(needsAttention(entry(at(26, 9)), at(26, 10))).toBe(false); // For tomorrow, just asked.
+  expect(needsAttention(entry(at(26, 9)), at(26, 12))).toBe(true); // For tomorrow, still nobody.
+  expect(needsAttention(entry(at(27, 9)), at(28, 8))).toBe(true); // The day has passed.
+  const first = offer('a', 'one', '2');
+  const gone = { ...first, updatedAt: '4', data: { ...first.data, cancelled: true } };
+  expect(needsAttention(entry(at(24, 9), [gone]), at(24, 10))).toBe(true); // Someone cancelled.
+  expect(needsAttention(entry(at(24, 9), [first]), at(28, 9))).toBe(false); // Someone is coming.
 });
 
 it('applies admin changes to the topics', () => {
