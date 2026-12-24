@@ -21,14 +21,19 @@ Done once per Supabase project (dev now, prod later):
    signup** and **Magic link**, make the body show the code, for example:
 
    ```html
-   <h2>קוד הכניסה שלך לזיקים שלנו · Your Our Zikim sign-in code</h2>
-   <p style="font-size: 28px; letter-spacing: 4px"><strong>{{ .Token }}</strong></p>
-   <p>הקוד תקף לזמן קצר. אם לא ביקשת אותו, אפשר להתעלם מההודעה.</p>
-   <p>The code expires soon. If you didn't ask for it, you can ignore this email.</p>
+   <div dir="rtl">
+     <h2>קוד הכניסה שלך לזיקים שלנו</h2>
+     <p style="font-size: 28px; letter-spacing: 4px"><strong dir="ltr">{{ .Token }}</strong></p>
+     <p>הקוד תקף לזמן קצר. אם לא ביקשת אותו, אפשר להתעלם מההודעה.</p>
+   </div>
+   <p>Your Our Zikim sign-in code. It expires soon. If you didn't ask for it, ignore this email.</p>
    ```
 
-3. **Sender (before the hackathon):** Authentication → Emails → SMTP settings, using the dedicated
-   Gmail account and its app password (ADR 0004). Supabase's built-in sender only allows a few
+3. **Sender** (working on dev since 2026-12-24): Authentication → Emails → SMTP settings. Host
+   `smtp.gmail.com`, port `465`, username and sender email both the full mailbox address, and the
+   mailbox's Google app password without spaces (ADR 0004). Changing the mailbox's normal password
+   cancels the app password, and codes stop until a new one is entered here. The app says "code
+   sent" even when sending fails, on purpose: look for the real error in Logs → Auth. Supabase's built-in sender only allows a few
    emails per hour: fine for testing, not for an event.
 
 ## Let someone sign in
