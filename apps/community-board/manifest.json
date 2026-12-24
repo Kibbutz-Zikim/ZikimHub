@@ -2,10 +2,10 @@
   "slug": "community-board",
   "kind": "internal",
   "name": {
-    "he": "לוח קהילתי",
-    "en": "Community board",
-    "es": "Tablón comunitario",
-    "pt": "Mural da comunidade"
+    "he": "לוח אירועים ופעילויות קהילתי",
+    "en": "Community events and activities board",
+    "es": "Tablón comunitario de eventos y actividades",
+    "pt": "Mural comunitário de eventos e atividades"
   },
   "description": {
     "he": "מה פתוח, מה קורה ומה חדש",

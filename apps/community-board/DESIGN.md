@@ -1,4 +1,4 @@
-# Community board: design
+# Community events and activities board: design
 
 **Agreed 2026-12-24. Managers added 2026-12-25.**
 

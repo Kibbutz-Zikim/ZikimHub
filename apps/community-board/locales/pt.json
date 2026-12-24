@@ -439,8 +439,8 @@
   },
   "share": {
     "button": "Compartilhar o evento",
-    "signup": "Detalhes e inscrição no mural da comunidade:",
-    "details": "Detalhes no mural da comunidade:",
+    "signup": "Detalhes e inscrição no mural comunitário de eventos e atividades:",
+    "details": "Detalhes no mural comunitário de eventos e atividades:",
     "copied": "Copiado. Agora cole em uma mensagem.",
     "failed": "Não foi possível copiar. Tente de novo."
   }

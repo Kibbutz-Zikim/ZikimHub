@@ -438,8 +438,8 @@
   },
   "share": {
     "button": "Share the event",
-    "signup": "Details and sign-up on the community board:",
-    "details": "Details on the community board:",
+    "signup": "Details and sign-up on the community events and activities board:",
+    "details": "Details on the community events and activities board:",
     "copied": "Copied. Now paste it into a message.",
     "failed": "Copying didn't work. Try again."
   }

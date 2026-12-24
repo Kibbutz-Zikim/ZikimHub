@@ -439,8 +439,8 @@
   },
   "share": {
     "button": "Compartir el evento",
-    "signup": "Detalles e inscripción en el tablón comunitario:",
-    "details": "Detalles en el tablón comunitario:",
+    "signup": "Detalles e inscripción en el tablón comunitario de eventos y actividades:",
+    "details": "Detalles en el tablón comunitario de eventos y actividades:",
     "copied": "Copiado. Ahora pégalo en un mensaje.",
     "failed": "No se pudo copiar. Inténtalo de nuevo."
   }
