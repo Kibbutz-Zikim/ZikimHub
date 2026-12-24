@@ -1,0 +1,20 @@
+{
+  "slug": "community-booking",
+  "kind": "internal",
+  "name": {
+    "he": "הזמנת מקומות",
+    "en": "Book a place",
+    "es": "Reservar un lugar",
+    "pt": "Reservar um espaço"
+  },
+  "description": {
+    "he": "לבדוק מתי פנוי ולהזמין",
+    "en": "Check what's free and book it",
+    "es": "Mira qué está libre y resérvalo",
+    "pt": "Veja o que está livre e reserve"
+  },
+  "icon": "📅",
+  "sdkVersion": "0.9.0",
+  "environments": ["dev"],
+  "roles": ["member"]
+}
