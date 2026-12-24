@@ -4,7 +4,7 @@ Everything a sub-app can use, with an example. **Check here before building anyt
 (ADR 0012). If something you need is missing, see "Needing something the SDK doesn't have" in the
 `zikim-app` skill.
 
-Current version: **SDK 0.8.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
+Current version: **SDK 0.9.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## `@zikim/sdk`
 
@@ -16,7 +16,7 @@ Current version: **SDK 0.8.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
 | `AppManifest`    | Type of `manifest.json`.                             | `manifest as AppManifest`                     |
 | `HubRole`        | `'member' \| 'child'`.                               | `manifest.roles.includes('child')`            |
 | `HubEnvironment` | `'dev' \| 'prod'`.                                   |                                               |
-| `SDK_VERSION`    | The SDK version string, for `manifest.sdkVersion`.   | `SDK_VERSION // "0.8.0"`                      |
+| `SDK_VERSION`    | The SDK version string, for `manifest.sdkVersion`.   | `SDK_VERSION // "0.9.0"`                      |
 | `AppContext`     | For tests only: provides `useApp()` outside the hub. | See the `zikim-app` skill, testing reference. |
 
 ### The signed-in person
@@ -32,11 +32,12 @@ Current version: **SDK 0.8.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
 The app never charges anyone. It collects who agreed to pay, and someone with permission charges them
 outside the app, using their charge numbers.
 
-| Export                      | What it does                                                                                                                                                                                                              |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `me?.canBeCharged`          | From `useCurrentUser()`: whether this person has charge approval. Your app decides what happens without it; say what the alternative is, such as paying in cash.                                                          |
-| `me?.seesChargeNumbers`     | Whether this person may see charge numbers. Not the same as `isAppAdmin`: a hub admin gives each one separately.                                                                                                          |
-| `useChargeNumbers(userIds)` | `{ status, numbers, reload }`. `numbers` maps a person's ID (a record's `ownerId`) to their number, as text. `status` is `loading`, `ready`, `error` or `notAllowed`. People without approval are missing from `numbers`. |
+| Export                      | What it does                                                                                                                                                                                                                                                                    |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `me?.canBeCharged`          | From `useCurrentUser()`: whether this person has charge approval. Your app decides what happens without it; say what the alternative is, such as paying in cash.                                                                                                                |
+| `me?.seesChargeNumbers`     | Whether this person may see charge numbers. Not the same as `isAppAdmin`: a hub admin gives each one separately.                                                                                                                                                                |
+| `useChargeNumbers(userIds)` | `{ status, numbers, reload }`. `numbers` maps a person's ID (a record's `ownerId`) to their number, as text. `status` is `loading`, `ready`, `error` or `notAllowed`. People without approval are missing from `numbers`.                                                       |
+| `useChargeablePeople()`     | `{ status, people, reload }`: everyone with charge approval, sorted by name, for staff who pick a person. Each is a `ChargeablePerson`: `{ id, displayName, avatarEmoji, chargeNumber }`. Same `status` and same permission as `useChargeNumbers`. Not a list of all residents. |
 
 ```tsx
 const { numbers, status } = useChargeNumbers(signups.map((s) => s.ownerId ?? ''));
@@ -46,7 +47,7 @@ const { numbers, status } = useChargeNumbers(signups.map((s) => s.ownerId ?? '')
 - **Ask before anyone commits to paying:** show what it is and how much, with a clear "Yes" button.
 - A full example is in the `zikim-app` skill, `references/charging.md`.
 - **In tests**, set `canBeCharged` or `seesChargeNumbers` on the fake `UserContext` user. The local data
-  backend returns made-up numbers.
+  backend returns made-up numbers and five made-up people.
 
 ### Saving and sharing data (ADR 0015)
 
@@ -153,7 +154,7 @@ Example: `<StateMessage icon="🍋" title={t('empty.title')} action={{ label: t(
 Layout: `Box`, `Container`, `Stack`, `Group`, `Grid`, `SimpleGrid`, `Center`, `Divider`, `Paper`, `Card`.
 Text: `Title`, `Text`, `Anchor`, `List`, `Badge`.
 Actions and inputs: `Button`, `TextInput`, `Textarea`, `NumberInput`, `Select`, `Checkbox`,
-`Radio`, `Switch`, `SegmentedControl` (short labels only).
+`Radio`, `Switch`, `SegmentedControl` (for a few short choices).
 `NumberInput` gives `''` or `'-'` while someone types: keep that value in state
 (`useState<number | string>`) and convert it where you use it (`Number(value) || 0`).
 Feedback and structure: `Alert`, `Loader`, `Skeleton`, `Modal` (its × already says "Close", translated; about 620 px wide on a computer, `size` changes it), `Tabs`, `Table`, `Image`.

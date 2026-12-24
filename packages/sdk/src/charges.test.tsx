@@ -7,6 +7,7 @@ import {
   UserContext,
   createLocalDataBackend,
   useChargeNumbers,
+  useChargeablePeople,
   useCurrentUser,
   type AppManifest,
   type DataBackend,
@@ -23,8 +24,12 @@ const USER: HubUser = {
   appAdminOf: ['pub'],
 };
 
-function setup(user: HubUser | null, chargeNumbers: DataBackend['chargeNumbers']) {
-  const backend = { ...createLocalDataBackend('u1'), chargeNumbers };
+function setup(
+  user: HubUser | null,
+  chargeNumbers: DataBackend['chargeNumbers'],
+  chargeablePeople?: DataBackend['chargeablePeople'],
+) {
+  const backend = { ...createLocalDataBackend('u1'), chargeNumbers, chargeablePeople };
   return ({ children }: { children: ReactNode }) => (
     <AppContext.Provider
       value={{ manifest: { slug: 'pub' } as AppManifest, basePath: '/apps/pub' }}
@@ -81,5 +86,58 @@ describe('charge numbers', () => {
     });
     expect(result.current).toMatchObject({ canBeCharged: true, seesChargeNumbers: false });
     expect(JSON.stringify(result.current)).not.toMatch(/chargeNumber"/);
+  });
+});
+
+describe('the list of people who can be charged', () => {
+  const person = (id: string, displayName: string) => ({
+    id,
+    displayName,
+    avatarEmoji: null,
+    chargeNumber: '12',
+  });
+
+  it('is never requested for someone without permission, even an app admin', () => {
+    const load = vi.fn(async () => [person('u2', 'Example')]);
+    const { result } = renderHook(() => useChargeablePeople(), {
+      wrapper: setup(USER, undefined, load),
+    });
+    expect(result.current).toMatchObject({ status: 'notAllowed', people: [] });
+    expect(load).not.toHaveBeenCalled();
+  });
+
+  it('is empty again as soon as the permission is gone', async () => {
+    let user = { ...USER, seesChargeNumbers: true };
+    const backend = {
+      ...createLocalDataBackend('u1'),
+      chargeablePeople: async () => [person('u2', 'Example')],
+    };
+    const { result, rerender } = renderHook(() => useChargeablePeople(), {
+      wrapper: ({ children }) => (
+        <UserContext.Provider value={user}>
+          <DataContext.Provider value={backend}>{children}</DataContext.Provider>
+        </UserContext.Provider>
+      ),
+    });
+    await waitFor(() => expect(result.current.people).toHaveLength(1));
+    user = { ...user, seesChargeNumbers: false };
+    rerender();
+    expect(result.current).toMatchObject({ status: 'notAllowed', people: [] });
+  });
+
+  it('is sorted by name, and can be retried after a failure', async () => {
+    const load = vi
+      .fn<NonNullable<DataBackend['chargeablePeople']>>()
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockResolvedValue([person('u2', 'גיל'), person('u3', 'אבי'), person('u4', 'בר')]);
+    const { result } = renderHook(() => useChargeablePeople(), {
+      wrapper: setup({ ...USER, seesChargeNumbers: true }, undefined, load),
+    });
+    expect(result.current.status).toBe('loading');
+    await waitFor(() => expect(result.current.status).toBe('error'));
+    expect(result.current.people).toEqual([]);
+    act(() => result.current.reload());
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    expect(result.current.people.map((p) => p.displayName)).toEqual(['אבי', 'בר', 'גיל']);
   });
 });

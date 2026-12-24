@@ -4,6 +4,29 @@ Written for the agents and people who build sub-apps (ADR 0012). Each entry says
 to update your app, and gives an example. Before working on an app, read every entry newer than
 its `manifest.json` `sdkVersion`, then set `sdkVersion` to the newest version.
 
+## 0.9.0 (2026-12-24)
+
+For apps where staff pick who to charge, such as a bartender adding a drink to someone's tab.
+
+- **New: `useChargeablePeople()`** lists everyone with charge approval: `id`, `displayName`,
+  `avatarEmoji` and `chargeNumber`. Only hub admins and people allowed to see charge numbers get it;
+  everyone else gets `status: 'notAllowed'`. It isn't a list of all residents.
+
+How to update: nothing to do, unless your staff choose people. Then see "When staff pick the person" in
+the `zikim-app` skill, `references/charging.md`.
+
+## 0.8.1 (2026-12-24)
+
+Fixes in the kit. Your app gets them without any change:
+
+- **`SegmentedControl`** no longer cuts off long labels: options that don't fit in one row move to the
+  next. Each option is now at least 48 px high.
+- **`OptionCard`** labels stay clear of the edge in two columns on a phone at extra-large text.
+- **High contrast:** `Alert`, `Skeleton`, `SegmentedControl` and a switched-off or disabled `Switch` are
+  now clearly visible.
+
+How to update: nothing to do. If you added your own workaround for one of these, you can remove it.
+
 ## 0.8.0 (2026-12-24)
 
 For apps where something costs money. The app still never charges anyone: it makes a list, and someone

@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { AppRecord, DataBackend, RecordData, Visibility } from '@zikim/sdk';
+import type { AppRecord, ChargeablePerson, DataBackend, RecordData, Visibility } from '@zikim/sdk';
 
 /** A row of hub.app_records with the owner's display name embedded. */
 interface Row {
@@ -11,6 +11,16 @@ interface Row {
   updated_at: string;
   owner: { display_name: string } | null;
 }
+
+/** A row of hub.charge_numbers with the person's name embedded. */
+interface PersonRow {
+  user_id: string;
+  charge_number: string;
+  person: { display_name: string; avatar_emoji: string | null };
+}
+
+/** At most the row limit of one API request. */
+const PAGE = 500;
 
 const COLUMNS =
   'id, data, owner_id, visibility, created_at, updated_at, owner:profiles(display_name)';
@@ -104,6 +114,29 @@ export function createSupabaseDataBackend(client: SupabaseClient, userId: string
         for (const row of data ?? []) numbers[row.user_id as string] = row.charge_number as string;
       }
       return numbers;
+    },
+    async chargeablePeople() {
+      const people: ChargeablePerson[] = [];
+      // One request returns at most PAGE rows, so ask until a page isn't full.
+      for (let from = 0; ; from += PAGE) {
+        const { data, error } = await client
+          .schema('hub')
+          .from('charge_numbers')
+          .select('user_id, charge_number, person:profiles(display_name, avatar_emoji)')
+          .order('user_id')
+          .range(from, from + PAGE - 1);
+        fail(error);
+        const rows = (data ?? []) as unknown as PersonRow[];
+        for (const row of rows) {
+          people.push({
+            id: row.user_id,
+            displayName: row.person.display_name,
+            avatarEmoji: row.person.avatar_emoji,
+            chargeNumber: row.charge_number,
+          });
+        }
+        if (rows.length < PAGE) return people;
+      }
     },
   };
 }

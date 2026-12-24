@@ -2,7 +2,8 @@
 
 Read this if people can sign up for, order or buy something. **The app never charges anyone.** Members
 have a charge number in the kibbutz's own account system. Your app collects who agreed to pay how
-much, and the organizer charges those numbers outside the app (ADR 0018). Needs SDK 0.8.0.
+much, and the organizer charges those numbers outside the app (ADR 0018). Needs SDK 0.8.0, and
+0.9.0 for picking people from a list.
 
 ## Three separate things
 
@@ -12,7 +13,8 @@ much, and the organizer charges those numbers outside the app (ADR 0018). Needs 
 | `me?.isAppAdmin`        | Manages your app, so they can read its `private` records           | A hub admin |
 | `me?.seesChargeNumbers` | May see charge numbers. The pub's admin may; the library's may not | A hub admin |
 
-An organizer needs both of the last two. Handle an admin who has only one of them.
+Two ways to do it: people sign up themselves ("Signing up"), or staff choose a person ("When staff
+pick the person"). An organizer needs both of the last two permissions. Handle an admin who has only one of them.
 
 ## Rules
 
@@ -54,6 +56,41 @@ if (charges.status === 'notAllowed') return <Text>{t('askForPermission')}</Text>
 - A missing number means their approval ended after they signed up. Show the row and say so.
 - Two people with the same number are normal: a household can share one.
 - Numbers are text. `012` and `12` differ, so don't turn them into a `number`.
+
+## When staff pick the person
+
+For example a bartender who adds a drink to someone's tab. `useChargeablePeople()` lists everyone with
+charge approval. Only people with `seesChargeNumbers` get it.
+
+```tsx
+const { status, people, reload } = useChargeablePeople();
+const orders = useCollection<Order>('orders');
+// type Order = { personId: string; personName: string; item: string; price: number }
+
+if (status === 'notAllowed') return <Text>{t('askForPermission')}</Text>;
+// Also handle 'loading', 'error' (with a button that calls reload) and an empty list.
+
+const found = people.filter((p) => p.displayName.includes(search.trim())); // a search box, not a long list
+
+// After the bartender chose a person, an item, and pressed "Add to Dana's tab":
+await orders.add(
+  { personId: person.id, personName: person.displayName, item: item.name, price: item.price },
+  { visibility: 'private' },
+);
+```
+
+- **Always save as `private`.** Otherwise everyone signed in can read who drank what.
+- **Save the ID and the name, never the number.** The name keeps the order readable if the person's
+  approval ends later. For the final list, look the number up again by `personId`.
+- **Don't show numbers while picking.** Other people can see the bartender's screen. Show them only in the
+  organizer's list.
+- **Show who was picked** (name and `Avatar` with their emoji) before adding, and offer a way to undo.
+  Two people can have similar names.
+- **Someone who isn't in the list** has no charge approval. Say so, and offer cash.
+- **The record belongs to the bartender,** not to the person who drinks. So that person can't see their tab in
+  the app, and a bartender sees only what they added unless they are also an app admin. Make every
+  bartender an app admin if they share tabs.
+- **Children:** the list doesn't say how old anyone is. Checking age stays with the bartender.
 
 ## Trying it
 

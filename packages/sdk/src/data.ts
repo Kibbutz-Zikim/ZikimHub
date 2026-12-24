@@ -39,6 +39,17 @@ export interface ListOptions {
   limit?: number;
 }
 
+/** Someone with charge approval (ADR 0018). Only people who may see charge numbers get these. */
+export interface ChargeablePerson {
+  /** Save this in a record to say who it is about. */
+  id: string;
+  displayName: string;
+  /** An emoji they chose instead of initials, or null. Photos are left out to save traffic. */
+  avatarEmoji: string | null;
+  /** Text: keep leading zeros. Never save it in a record. */
+  chargeNumber: string;
+}
+
 /** What the hub (or the local stand-in) implements. Sub-apps use `useCollection` instead. */
 export interface DataBackend {
   list(app: string, collection: string, options: ListOptions): Promise<AppRecord[]>;
@@ -53,6 +64,8 @@ export interface DataBackend {
   remove(app: string, collection: string, id: string): Promise<void>;
   /** For `useChargeNumbers`. Optional, so stand-ins written for tests keep working. */
   chargeNumbers?(userIds: string[]): Promise<Record<string, string>>;
+  /** For `useChargeablePeople`. Optional for the same reason. */
+  chargeablePeople?(): Promise<ChargeablePerson[]>;
 }
 
 export interface Collection<T extends RecordData = RecordData> {
@@ -125,6 +138,9 @@ export function createLocalDataBackend(
     }
     return have === want;
   };
+  // Made-up numbers, the same every time for the same person.
+  const madeUpNumber = (id: string) =>
+    String([...id].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) % 9000, 0) + 1000);
   const matches = (data: RecordData, where: RecordData) => contains(data, where);
 
   return {
@@ -173,11 +189,20 @@ export function createLocalDataBackend(
       if (kept.length === rows.length) throw new Error('Record not found.');
       save(app, kept);
     },
-    // Made-up numbers, the same every time for the same person.
     async chargeNumbers(userIds) {
-      const madeUp = (id: string) =>
-        String([...id].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) % 9000, 0) + 1000);
-      return Object.fromEntries(userIds.map((id) => [id, madeUp(id)]));
+      return Object.fromEntries(userIds.map((id) => [id, madeUpNumber(id)]));
+    },
+    // Made-up people.
+    async chargeablePeople() {
+      return ['🐢', null, '🌻', null, '🐟'].map((avatarEmoji, i) => {
+        const id = `example-person-${i + 1}`;
+        return {
+          id,
+          displayName: `Example ${i + 1}`,
+          avatarEmoji,
+          chargeNumber: madeUpNumber(id),
+        };
+      });
     },
   };
 }
