@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { useAppT, useFormat, useSettings } from '@zikim/sdk';
-import { Alert, Box, Text } from '@zikim/ui';
+import { Alert, Box, Button, Modal, Stack, Text } from '@zikim/ui';
 import type { Notice } from './index';
 import { ICONS, isBuiltIn, type HelpRequest } from './data';
 import { addDays, dayDate, type Topic } from './logic';
+import type { Help } from './useHelp';
 
 export function SaveFailed({ show }: { show: boolean }) {
   const { t } = useAppT();
@@ -70,12 +71,45 @@ export function ScrollHere() {
   return <Box ref={ref} pos="absolute" />; // Out of the flow, so it adds no gap.
 }
 
+/** Asks for a new day for a request whose day has passed. Otherwise nobody would see it. */
+export function NewDay({
+  opened,
+  help,
+  onPick,
+  onClose,
+}: {
+  opened: boolean;
+  help: Help;
+  onPick: (date: string | null) => void;
+  onClose: () => void;
+}) {
+  const { t } = useAppT();
+  const days = { today: help.today, tomorrow: addDays(help.today, 1), flexible: null };
+  return (
+    <Modal opened={opened} onClose={onClose} title={t('newDay.title')}>
+      <Stack gap="sm">
+        <Text>{t('newDay.message')}</Text>
+        <SaveFailed show={help.failed} />
+        {(['today', 'tomorrow', 'flexible'] as const).map((day) => (
+          <Button key={day} variant="light" disabled={help.busy} onClick={() => onPick(days[day])}>
+            {t(`when.${day}`)}
+          </Button>
+        ))}
+      </Stack>
+    </Modal>
+  );
+}
+
 /** Says how the last action went. */
 export function NoticeBar({ notice }: { notice: Notice | null }) {
   const { t } = useAppT();
   if (!notice) return null;
   return (
-    <Alert variant="light" color={notice === 'tooLate' ? 'sunset' : 'zikim'} role="status">
+    <Alert
+      variant="light"
+      color={notice === 'tooLate' || notice === 'justTaken' ? 'sunset' : 'zikim'}
+      role="status"
+    >
       <ScrollHere key={notice} />
       <Text>{t(`notice.${notice}`)}</Text>
     </Alert>

@@ -1,18 +1,36 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useCollection, useCurrentUser, useRecords } from '@zikim/sdk';
 import {
+  HELPED,
   OFFERS,
   REQUESTS,
   THANKS,
   TOPICS,
   VOLUNTEERS,
+  isHelped,
+  isOffer,
+  isRequest,
+  isThanks,
+  isTopicChange,
+  isVolunteer,
   type HelpRequest,
+  type Helped,
   type Offer,
   type Thanks,
   type TopicChange,
   type Volunteer,
 } from './data';
-import { dayKey, toEntries, toTopics, standingOffers, type Entry, type Topic } from './logic';
+import {
+  dayKey,
+  isPast,
+  standingOffers,
+  toEntries,
+  toTopics,
+  type Entry,
+  type OfferRecord,
+  type Topic,
+} from './logic';
+import { useLoaded } from './useLoaded';
 
 const REFRESH_MS = 60_000;
 
@@ -23,15 +41,22 @@ export function useHelp() {
   const volunteers = useCollection<Volunteer>(VOLUNTEERS);
   const topics = useCollection<TopicChange>(TOPICS);
   const thanks = useCollection<Thanks>(THANKS);
+  const helped = useCollection<Helped>(HELPED);
   const me = useCurrentUser();
 
   const requestList = useRecords<HelpRequest>(REQUESTS, { limit: 500 });
   const offerList = useRecords<Offer>(OFFERS, { limit: 500 });
-  const profileList = useRecords<Volunteer>(VOLUNTEERS, { mine: true, limit: 1 });
-
+  const profileList = useRecords<Volunteer>(VOLUNTEERS, { mine: true });
   const topicList = useRecords<TopicChange>(TOPICS, { order: 'oldest', limit: 500 });
+  const thanksList = useRecords<Thanks>(THANKS, { where: { to: me?.id ?? '' }, limit: 500 });
+  const helpedList = useRecords<Helped>(HELPED, { mine: true, limit: 500 });
 
-  const thanksList = useRecords<Thanks>(THANKS, { where: { to: me?.id ?? '' }, limit: 3 });
+  const loadedRequests = useLoaded(requestList, isRequest);
+  const loadedOffers = useLoaded(offerList, isOffer);
+  const loadedProfile = useLoaded(profileList, isVolunteer);
+  const loadedTopics = useLoaded(topicList, isTopicChange);
+  const loadedThanks = useLoaded(thanksList, isThanks);
+  const loadedHelped = useLoaded(helpedList, isHelped);
 
   const [now, setNow] = useState(() => new Date());
   const [busy, setBusy] = useState(false);
@@ -42,22 +67,21 @@ export function useHelp() {
   const { reload: reloadProfile } = profileList;
   const { reload: reloadTopics } = topicList;
   const { reload: reloadThanks } = thanksList;
-  const refresh = useCallback(() => {
+  const { reload: reloadHelped } = helpedList;
+  const reload = useCallback(() => {
     setNow(new Date());
     reloadRequests();
     reloadOffers();
+    reloadProfile();
     reloadTopics();
     reloadThanks();
-  }, [reloadRequests, reloadOffers, reloadTopics, reloadThanks]);
-  const reload = useCallback(() => {
-    refresh();
-    reloadProfile();
-  }, [refresh, reloadProfile]);
+    reloadHelped();
+  }, [reloadRequests, reloadOffers, reloadProfile, reloadTopics, reloadThanks, reloadHelped]);
 
   // There are no notifications yet, so look for news once a minute and on returning to the app.
   useEffect(() => {
     const look = () => {
-      if (document.visibilityState === 'visible') refresh();
+      if (document.visibilityState === 'visible') reload();
     };
     const timer = setInterval(look, REFRESH_MS);
     document.addEventListener('visibilitychange', look);
@@ -65,7 +89,24 @@ export function useHelp() {
       clearInterval(timer);
       document.removeEventListener('visibilitychange', look);
     };
-  }, [refresh]);
+  }, [reload]);
+
+  // Only the volunteer or an admin may remove an offer, so each volunteer's app tidies its own once
+  // the request is gone. Otherwise they pile up past the 500 that load.
+  const tidied = useRef(new Set<string>());
+  useEffect(() => {
+    if (!loadedRequests || !loadedOffers) return;
+    const known = new Set(loadedRequests.map((r) => r.id));
+    for (const { id, isMine, data } of loadedOffers) {
+      if (!isMine || known.has(data.requestId) || tidied.current.has(id)) continue;
+      tidied.current.add(id);
+      // The list may be older than the offer, so ask before removing.
+      requests
+        .get(data.requestId)
+        .then((request) => (request ? undefined : offers.remove(id)))
+        .catch(() => undefined); // It gets another chance when the app next opens.
+    }
+  }, [loadedRequests, loadedOffers, requests, offers]);
 
   /** Runs a change and reloads. Returns its result, or null if it failed. */
   async function change<T>(work: () => Promise<T>): Promise<T | null> {
@@ -82,19 +123,53 @@ export function useHelp() {
     }
   }
 
-  /** Adds my offer and says where it stands: 0 has the request, 1 is the backup, -1 is too late. */
-  async function offer(entry: Entry, note: string, lang: string) {
-    const { id } = await offers.add({ requestId: entry.request.id, note, lang, done: false });
-    const [current, all] = await Promise.all([
-      requests.get(entry.request.id),
-      offers.list({ where: { requestId: entry.request.id }, limit: 500 }),
+  /** The offers that count for a request right now, or none if it is gone. */
+  async function standingNow(requestId: string): Promise<OfferRecord[]> {
+    const [request, all] = await Promise.all([
+      requests.get(requestId),
+      offers.list({ where: { requestId }, limit: 500 }),
     ]);
-    const place = current ? standingOffers(current, all).findIndex((o) => o.id === id) : -1;
-    return { id, place };
+    if (!request || !isRequest(request.data)) return [];
+    return standingOffers(
+      request,
+      all.filter((o) => isOffer(o.data)),
+    );
+  }
+
+  /**
+   * Saves my offer and says where it stands: 0 has the request, 1 is the backup. Any other place is
+   * too late, and the offer is removed again.
+   */
+  async function offer(entry: Entry, data: Pick<Offer, 'note' | 'lang' | 'backup'>, last: 0 | 1) {
+    const requestId = entry.request.id;
+    // An earlier try may have been saved even though it looked as if it failed.
+    const earlier = (await standingNow(requestId)).find((o) => o.isMine);
+    const mine = earlier
+      ? await offers.update(earlier.id, { ...earlier.data, ...data })
+      : await offers.add({ requestId, done: false, ...data });
+    try {
+      const place = (await standingNow(requestId)).findIndex((o) => o.id === mine.id);
+      if (place < 0 || place > last) {
+        await offers.remove(mine.id);
+        return -1;
+      }
+      // The volunteer they were backing up cancelled a moment ago. This person is here and willing.
+      if (place === 0 && data.backup) {
+        await offers.update(mine.id, { ...mine.data, confirmed: true });
+      }
+      return place;
+    } catch (error) {
+      // Don't leave the requester waiting for someone who was told it didn't save.
+      await offers.remove(mine.id).catch(() => undefined);
+      throw error;
+    }
   }
 
   const lists = [requestList, offerList, profileList, topicList];
-  const profile = profileList.records[0] ?? null;
+  const profile = loadedProfile?.[0] ?? null;
+  // Without the offers, a request that is taken would look open.
+  const ready = loadedRequests !== null && loadedOffers !== null;
+  const thanked = [...new Map((loadedThanks ?? []).map((r) => [r.data.requestId, r])).values()];
 
   return {
     status: lists.some((l) => l.status === 'error')
@@ -102,38 +177,52 @@ export function useHelp() {
       : lists.some((l) => l.status === 'loading')
         ? ('loading' as const)
         : ('ready' as const),
-    entries: toEntries(requestList.records, offerList.records, dayKey(now)),
-    helpedCount: offerList.records.filter((o) => o.isMine && o.data.done).length,
+    entries: ready ? toEntries(loadedRequests, loadedOffers, dayKey(now)) : [],
+    /** Counted once per request, whether the volunteer, the requester or both said it was done. */
+    helpedCount: new Set(
+      [...(loadedHelped ?? []), ...(loadedThanks ?? [])].map((r) => r.data.requestId),
+    ).size,
     /** The latest thanks this person got. */
-    thanks: thanksList.records,
+    thanks: thanked.filter((r) => r.data.kind !== 'quiet').slice(0, 3),
     volunteer: profile?.data ?? null,
+    /** False while we don't know yet whether this person volunteers. */
+    profileLoaded: loadedProfile !== null,
     now,
     today: dayKey(now),
-    topics: toTopics(topicList.records),
+    topics: toTopics(loadedTopics ?? []),
     busy,
     failed,
     reload,
 
     ask: (data: HelpRequest) => change(() => requests.add(data)),
 
-    /** Removes the request for everyone, with thanks to the volunteer if chosen. */
-    close: (entry: Entry, kind: Thanks['kind'] | null = null) =>
+    /** Deletes a request nobody took, unless someone offered since the screen last refreshed. */
+    withdraw: (entry: Entry) =>
+      change(async () => {
+        if ((await standingNow(entry.request.id)).length > 0) return 'justTaken' as const;
+        await requests.remove(entry.request.id);
+        return 'closed' as const;
+      }),
+
+    /** Sorted: removes the request for everyone and lets the volunteer know. */
+    close: (entry: Entry, kind: Thanks['kind']) =>
       change(async () => {
         await requests.remove(entry.request.id);
         const to = entry.offer?.ownerId;
-        if (!kind || !to) return 'closed' as const;
+        if (!to) return 'closed' as const;
         // The request is gone by now, so a failure here must not look like a failed delete.
-        return thanks.add({ to, kind }).then(
-          () => 'thanked' as const,
+        return thanks.add({ to, kind, requestId: entry.request.id }).then(
+          () => (kind === 'quiet' ? ('closed' as const) : ('thanked' as const)),
           () => 'closed' as const,
         );
       }),
 
-    /** The requester puts the request back on the board. */
-    reopen: (entry: Entry) =>
+    /** Puts the request back on the board, on another day if its own has passed. */
+    reopen: (entry: Entry, date: string | null = entry.request.data.date) =>
       change(() =>
         requests.update(entry.request.id, {
           ...entry.request.data,
+          date,
           declined: [...entry.request.data.declined, ...(entry.offer ? [entry.offer.id] : [])],
         }),
       ),
@@ -141,20 +230,28 @@ export function useHelp() {
     /** Takes a request, unless someone else was a moment faster or it was removed. */
     take: (entry: Entry, note: string, lang: string) =>
       change(async () => {
-        const { place, id } = await offer(entry, note, lang);
-        if (place === 0) return 'taken' as const;
-        await offers.remove(id);
-        return 'tooLate' as const;
+        const place = await offer(entry, { note, lang, backup: false }, 0);
+        return place === 0 ? ('taken' as const) : ('tooLate' as const);
       }),
 
-    /** Steps in if the person who took it can't make it. One backup per request. */
+    /** Offers to step in if the person who took it can't make it. One backup per request. */
     beBackup: (entry: Entry, lang: string) =>
       change(async () => {
-        const { place, id } = await offer(entry, '', lang);
-        if (place === 0) return 'taken' as const; // They cancelled just now.
-        if (place === 1) return 'backup' as const;
-        await offers.remove(id);
-        return 'tooLate' as const;
+        const place = await offer(entry, { note: '', lang, backup: true }, 1);
+        return place === 0
+          ? ('taken' as const)
+          : place === 1
+            ? ('backup' as const)
+            : ('tooLate' as const);
+      }),
+
+    /** The backup says they're coming after all. */
+    confirm: (entry: Entry) =>
+      change(async () => {
+        const mine = (await standingNow(entry.request.id))[0];
+        if (!mine?.isMine) return 'tooLate' as const;
+        await offers.update(mine.id, { ...mine.data, confirmed: true });
+        return 'confirmed' as const;
       }),
 
     stopBackup: (entry: Entry) =>
@@ -165,13 +262,16 @@ export function useHelp() {
 
     // For app admins. The database refuses these for anyone else (ADR 0015).
 
-    /** Removes a request with the offer of whoever took it. Finished help still counts. */
+    /** Removes a request and everyone's offers for it. */
     adminDelete: (entry: Entry) =>
       change(async () => {
-        await requests.remove(entry.request.id);
-        for (const o of [entry.offer, entry.backup]) {
-          if (o && !o.data.done) await offers.remove(o.id);
-        }
+        const requestId = entry.request.id;
+        await requests.remove(requestId);
+        // The request is gone by now, so a failure here must not look like a failed delete.
+        await offers
+          .list({ where: { requestId }, limit: 500 })
+          .then((all) => Promise.allSettled(all.map((o) => offers.remove(o.id))))
+          .catch(() => undefined);
         return true;
       }),
 
@@ -187,13 +287,19 @@ export function useHelp() {
     setTopicHidden: ({ key, icon, names }: Topic, hidden: boolean) =>
       change(() => {
         const data: TopicChange = names ? { key, hidden, icon, names } : { key, hidden };
-        const record = [...topicList.records].reverse().find((r) => r.data.key === key);
+        const record = [...(loadedTopics ?? [])].reverse().find((r) => r.data.key === key);
         return record ? topics.update(record.id, data) : topics.add(data);
       }),
 
     finish: (entry: Entry) =>
       change(async () => {
-        if (entry.offer) await offers.update(entry.offer.id, { ...entry.offer.data, done: true });
+        if (!entry.offer) return true;
+        const requestId = entry.request.id;
+        // Counted apart from the offer, which is tidied away once the request is gone.
+        if (!loadedHelped?.some((r) => r.data.requestId === requestId)) {
+          await helped.add({ requestId }, { visibility: 'private' });
+        }
+        await offers.update(entry.offer.id, { ...entry.offer.data, done: true });
         return true;
       }),
 
@@ -201,19 +307,27 @@ export function useHelp() {
       change(async () => {
         if (entry.offer)
           await offers.update(entry.offer.id, { ...entry.offer.data, cancelled: true });
-        return entry.backup ? ('gaveToBackup' as const) : ('gaveBack' as const);
+        if (entry.backup) return 'gaveToBackup' as const;
+        return isPast(entry.request.data, dayKey(now))
+          ? ('gaveBackLate' as const)
+          : ('gaveBack' as const);
       }),
 
     saveVolunteer: (data: Volunteer) =>
-      change(() =>
-        profile
-          ? volunteers.update(profile.id, data)
-          : volunteers.add(data, { visibility: 'private' }),
-      ),
+      change(async () => {
+        // Look again: a second record would show this person twice to the admins.
+        const [current, ...extra] = await volunteers.list({ mine: true });
+        await (current
+          ? volunteers.update(current.id, data)
+          : volunteers.add(data, { visibility: 'private' }));
+        await Promise.allSettled(extra.map((r) => volunteers.remove(r.id)));
+        return true;
+      }),
 
     stopVolunteering: () =>
       change(async () => {
-        if (profile) await volunteers.remove(profile.id);
+        const all = await volunteers.list({ mine: true });
+        await Promise.all(all.map((r) => volunteers.remove(r.id)));
         return true;
       }),
   };

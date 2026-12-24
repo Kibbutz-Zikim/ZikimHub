@@ -1,9 +1,21 @@
 import { useState } from 'react';
 import { useAppT, useFormat, useSettings } from '@zikim/sdk';
-import { Alert, Button, OptionCard, Page, PageHeader, Section, SimpleGrid, Text } from '@zikim/ui';
+import {
+  Alert,
+  Button,
+  OptionCard,
+  Page,
+  PageHeader,
+  Section,
+  SimpleGrid,
+  Skeleton,
+  Stack,
+  StateMessage,
+  Text,
+} from '@zikim/ui';
 import type { Notice } from './index';
 import { DAYS, PARTS, PART_ICONS, type Volunteer } from './data';
-import { SaveFailed, ScrollHere, useTopicLook } from './parts';
+import { SaveFailed, ScrollHere, useDelay, useTopicLook } from './parts';
 import type { Help } from './useHelp';
 
 const toggle = <T,>(list: T[], item: T) =>
@@ -14,9 +26,10 @@ export function VolunteerForm({ help, onDone }: { help: Help; onDone: (n?: Notic
   const { t } = useAppT();
   const format = useFormat();
   const { textSize } = useSettings();
-  const [choice, setChoice] = useState<Volunteer>(
-    help.volunteer ?? { kinds: [], days: [...DAYS], parts: [...PARTS] },
-  );
+  // Until something is changed here, show what is saved.
+  const [changed, setChoice] = useState<Volunteer | null>(null);
+  const choice = changed ?? help.volunteer ?? { kinds: [], days: [...DAYS], parts: [...PARTS] };
+  const showSkeleton = useDelay(!help.profileLoaded);
   const [incomplete, setIncomplete] = useState(false);
   const look = useTopicLook(help.topics);
   const topics = help.topics.filter((x) => !x.hidden);
@@ -31,8 +44,8 @@ export function VolunteerForm({ help, onDone }: { help: Help; onDone: (n?: Notic
     if (!missing && (await help.saveVolunteer(choice))) onDone('volunteerSaved');
   }
 
-  return (
-    <Page>
+  const header = (
+    <>
       <ScrollHere />
       <PageHeader
         title={t('volunteer.title')}
@@ -40,6 +53,36 @@ export function VolunteerForm({ help, onDone }: { help: Help; onDone: (n?: Notic
         onBack={() => onDone()}
         backLabel={t('back')}
       />
+    </>
+  );
+
+  // An empty form here could replace choices that just haven't loaded yet.
+  if (!help.profileLoaded) {
+    return (
+      <Page>
+        {header}
+        {help.status === 'error' ? (
+          <StateMessage
+            icon="⚠️"
+            title={t('volunteer.loadError')}
+            message={t('loadError.message')}
+            action={{ label: t('loadError.retry'), onClick: help.reload }}
+          />
+        ) : (
+          showSkeleton && (
+            <Stack gap="sm">
+              <Skeleton h={120} />
+              <Skeleton h={120} />
+            </Stack>
+          )
+        )}
+      </Page>
+    );
+  }
+
+  return (
+    <Page>
+      {header}
       <Section title={t('volunteer.kinds')}>
         <SimpleGrid cols={cols} spacing="sm">
           {topics.map(({ key: k, icon }) => (

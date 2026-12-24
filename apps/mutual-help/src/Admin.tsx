@@ -24,11 +24,12 @@ import {
   TextInput,
 } from '@zikim/ui';
 import type { Notice } from './index';
-import { PARTS, VOLUNTEERS, type Volunteer } from './data';
-import { bySoonest, needsAttention, type Entry } from './logic';
-import { NoticeBar, SaveFailed, ScrollHere, useDelay, useTopicLook } from './parts';
+import { PARTS, VOLUNTEERS, isVolunteer, type Volunteer } from './data';
+import { bySoonest, isPast, needsAttention, type Entry } from './logic';
+import { NewDay, NoticeBar, SaveFailed, ScrollHere, useDelay, useTopicLook } from './parts';
 import { RequestCard } from './RequestCard';
 import type { Help } from './useHelp';
+import { useLoaded } from './useLoaded';
 
 type Tab = 'requests' | 'volunteers' | 'topics';
 const TABS: Tab[] = ['requests', 'volunteers', 'topics'];
@@ -57,6 +58,7 @@ export function Admin({
   const { t } = useAppT();
   const [tab, setTab] = useState<Tab>('requests');
   const [question, setQuestion] = useState<Question | null>(null);
+  const [newDay, setNewDay] = useState<Entry | null>(null);
 
   const act: Shared['act'] = async (work, done) => {
     onNotice(null);
@@ -75,7 +77,7 @@ export function Admin({
         backLabel={t('back')}
       />
       <NoticeBar notice={notice} />
-      <SaveFailed show={help.failed && !question} />
+      <SaveFailed show={help.failed && !question && !newDay} />
 
       <Tabs value={tab} onChange={(v) => v && setTab(v as Tab)} keepMounted={false}>
         <Tabs.List>
@@ -86,7 +88,13 @@ export function Admin({
           ))}
         </Tabs.List>
         <Tabs.Panel value="requests" pt="lg">
-          <Requests help={help} act={act} onAsk={onAsk} onQuestion={setQuestion} />
+          <Requests
+            help={help}
+            act={act}
+            onAsk={onAsk}
+            onQuestion={setQuestion}
+            onNewDay={setNewDay}
+          />
         </Tabs.Panel>
         <Tabs.Panel value="volunteers" pt="lg">
           <Volunteers help={help} act={act} onQuestion={setQuestion} />
@@ -95,6 +103,16 @@ export function Admin({
           <Topics help={help} act={act} />
         </Tabs.Panel>
       </Tabs>
+
+      <NewDay
+        opened={newDay !== null}
+        help={help}
+        onPick={(date) =>
+          newDay &&
+          void act(help.reopen(newDay, date), 'reopened').then((ok) => ok && setNewDay(null))
+        }
+        onClose={() => setNewDay(null)}
+      />
 
       <Modal
         opened={question !== null}
@@ -122,7 +140,13 @@ export function Admin({
 
 type Asks = { onQuestion: (question: Question) => void };
 
-function Requests({ help, act, onAsk, onQuestion }: Shared & Asks & { onAsk: () => void }) {
+function Requests({
+  help,
+  act,
+  onAsk,
+  onQuestion,
+  onNewDay,
+}: Shared & Asks & { onAsk: () => void; onNewDay: (entry: Entry) => void }) {
   const { t } = useAppT();
   const urgentFirst = (a: Entry, b: Entry) =>
     Number(needsAttention(b, help.now)) - Number(needsAttention(a, help.now)) || bySoonest(a, b);
@@ -150,9 +174,12 @@ function Requests({ help, act, onAsk, onQuestion }: Shared & Asks & { onAsk: () 
         <RequestCard key={entry.request.id} entry={entry} help={help}>
           <Text fw={600}>
             {entry.offer
-              ? t(`admin.state.${entry.state === 'done' ? 'done' : 'taken'}`, {
-                  name: entry.offer.ownerName ?? t('card.formerMember'),
-                })
+              ? t(
+                  `admin.state.${entry.awaiting ? 'awaiting' : entry.state === 'done' ? 'done' : 'taken'}`,
+                  {
+                    name: entry.offer.ownerName ?? t('card.formerMember'),
+                  },
+                )
               : entry.cancelled
                 ? t('admin.state.cancelled', {
                     name: entry.cancelled.ownerName ?? t('card.formerMember'),
@@ -166,11 +193,15 @@ function Requests({ help, act, onAsk, onQuestion }: Shared & Asks & { onAsk: () 
                 : t('admin.noBackup')}
             </Text>
           )}
-          {entry.offer && (
+          {(entry.offer || isPast(entry.request.data, help.today)) && (
             <Button
               variant="light"
               disabled={help.busy}
-              onClick={() => void act(help.reopen(entry), 'reopened')}
+              onClick={() =>
+                isPast(entry.request.data, help.today)
+                  ? onNewDay(entry)
+                  : void act(help.reopen(entry), 'reopened')
+              }
             >
               {t('admin.reopen')}
             </Button>
@@ -201,7 +232,9 @@ function Volunteers({ help, act, onQuestion }: Shared & Asks) {
   const format = useFormat();
   const look = useTopicLook(help.topics);
   // Volunteers' records are private: only they and the app's admins can load them.
-  const { status, records, reload } = useRecords<Volunteer>(VOLUNTEERS, { limit: 500 });
+  const list = useRecords<Volunteer>(VOLUNTEERS, { limit: 500 });
+  const { status, reload } = list;
+  const records = useLoaded(list, isVolunteer) ?? [];
   const showSkeleton = useDelay(status === 'loading' && records.length === 0);
 
   if (status === 'error') {

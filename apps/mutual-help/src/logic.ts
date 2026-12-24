@@ -17,13 +17,15 @@ export type Entry = {
   request: RequestRecord;
   /** Who is coming, if anyone. */
   offer: OfferRecord | null;
-  /** Who steps in by themselves if that person can't make it. */
+  /** Who is asked to step in if that person can't make it. */
   backup: OfferRecord | null;
   /** Someone who had it and then couldn't make it, as long as that still matters. */
   cancelled: OfferRecord | null;
   /** The reader had it and gave it back. */
   leftByMe: boolean;
   state: 'open' | 'taken' | 'done';
+  /** The backup moved up but hasn't said they're coming. They may not know yet. */
+  awaiting: boolean;
   /** Marked urgent, or someone cancelled and the day is close. */
   urgent: boolean;
 };
@@ -48,7 +50,7 @@ export function addDays(key: string, days: number): string {
 
 /**
  * Offers that still count, first come first served: the first one has the request and the second is
- * the backup. When the first cancels or is turned down, the backup moves up without anyone's help.
+ * the backup. When the first cancels or is turned down, the backup moves up and has to confirm.
  */
 export function standingOffers(request: RequestRecord, offers: OfferRecord[]): OfferRecord[] {
   return offers
@@ -76,6 +78,7 @@ export function toEntries(
     // Someone who offered after the cancellation isn't replacing anybody.
     const cancelled =
       lastCancelled && (!offer || offer.createdAt < lastCancelled.updatedAt) ? lastCancelled : null;
+    const awaiting = !!offer?.data.backup && !offer.data.confirmed && !offer.data.done;
     return {
       request,
       offer,
@@ -83,7 +86,9 @@ export function toEntries(
       cancelled,
       leftByMe: offers.some((o) => o.isMine && o.data.cancelled && o.data.requestId === request.id),
       state: !offer ? 'open' : offer.data.done ? 'done' : 'taken',
-      urgent: request.data.urgent || (!offer && !!cancelled && isSoon(request.data, today)),
+      awaiting,
+      urgent:
+        request.data.urgent || ((!offer || awaiting) && !!cancelled && isSoon(request.data, today)),
     };
   });
 }
@@ -120,13 +125,22 @@ const HOUR_MS = 60 * 60 * 1000;
 
 /**
  * Nobody is coming and time is short, so an app admin should step in: someone cancelled, the day has
- * passed, it waited two hours for help today or tomorrow, or it waited a whole day.
+ * passed, it waited two hours for help today or tomorrow, or it waited a whole day. A backup who
+ * hasn't confirmed counts as nobody: at once when the day is close, otherwise after a day.
  */
 export function needsAttention(entry: Entry, now: Date): boolean {
-  if (entry.state !== 'open') return false;
-  const { data, createdAt } = entry.request;
+  const { data, createdAt, updatedAt } = entry.request;
   const today = dayKey(now);
-  const waited = now.getTime() - new Date(createdAt).getTime();
+  const since = (time: string) => now.getTime() - new Date(time).getTime();
+  if (entry.awaiting) {
+    return (
+      isSoon(data, today) ||
+      isPast(data, today) ||
+      since(entry.cancelled?.updatedAt ?? updatedAt) > 24 * HOUR_MS
+    );
+  }
+  if (entry.state !== 'open') return false;
+  const waited = since(createdAt);
   return (
     entry.cancelled !== null ||
     isPast(data, today) ||

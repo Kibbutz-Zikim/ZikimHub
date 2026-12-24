@@ -18,7 +18,7 @@ import {
 import type { Notice } from './index';
 import { THANKS_KINDS, type Thanks } from './data';
 import { bySoonest, isPast, isSoon, needsAttention, suits, type Entry } from './logic';
-import { NoticeBar, SaveFailed, useDelay } from './parts';
+import { NewDay, NoticeBar, SaveFailed, useDelay } from './parts';
 import { RequestCard } from './RequestCard';
 import type { Help } from './useHelp';
 
@@ -36,6 +36,8 @@ export function Home({ help, notice, onNotice, onOpen }: Props) {
   const [taking, setTaking] = useState<Entry | null>(null);
   const [note, setNote] = useState('');
   const [thanking, setThanking] = useState<Entry | null>(null);
+  const [deleting, setDeleting] = useState<Entry | null>(null);
+  const [newDay, setNewDay] = useState<Entry | null>(null);
   const [showBoard, setShowBoard] = useState(false);
   const { entries, today, volunteer, busy } = help;
   const firstLoad = help.status === 'loading' && entries.length === 0;
@@ -86,7 +88,24 @@ export function Home({ help, notice, onNotice, onOpen }: Props) {
     onNotice(result);
   }
 
-  async function confirmDone(kind: Thanks['kind'] | null) {
+  async function confirmDelete() {
+    if (!deleting) return;
+    onNotice(null);
+    const result = await help.withdraw(deleting);
+    if (!result) return;
+    setDeleting(null);
+    onNotice(result);
+  }
+
+  async function pickDay(date: string | null) {
+    if (!newDay) return;
+    onNotice(null);
+    if (!(await help.reopen(newDay, date))) return;
+    setNewDay(null);
+    onNotice('sent');
+  }
+
+  async function confirmDone(kind: Thanks['kind']) {
     if (!thanking) return;
     onNotice(null);
     const result = await help.close(thanking, kind);
@@ -115,7 +134,7 @@ export function Home({ help, notice, onNotice, onOpen }: Props) {
       <Hero title={t('home.title')} subtitle={t('home.subtitle')} />
 
       <NoticeBar notice={notice} />
-      <SaveFailed show={help.failed && !taking && !thanking} />
+      <SaveFailed show={help.failed && !taking && !thanking && !deleting && !newDay} />
 
       <SimpleGrid cols={textSize === 'xlarge' ? 1 : 2} spacing="md">
         <AppTile
@@ -128,7 +147,7 @@ export function Home({ help, notice, onNotice, onOpen }: Props) {
           icon="🤝"
           label={volunteer ? t('home.volunteerEdit') : t('home.volunteer')}
           description={volunteer ? t('home.volunteerEditHint') : t('home.volunteerHint')}
-          onClick={() => !firstLoad && onOpen('volunteer')}
+          onClick={() => onOpen('volunteer')}
         />
       </SimpleGrid>
 
@@ -163,9 +182,13 @@ export function Home({ help, notice, onNotice, onOpen }: Props) {
                     ? t(
                         entry.state === 'done'
                           ? 'mine.done'
-                          : entry.cancelled
-                            ? 'mine.replaced'
-                            : 'mine.taken',
+                          : entry.awaiting
+                            ? entry.cancelled
+                              ? 'mine.awaitingInstead'
+                              : 'mine.awaiting'
+                            : entry.cancelled
+                              ? 'mine.replaced'
+                              : 'mine.taken',
                         {
                           name: entry.offer.ownerName ?? t('card.formerMember'),
                           previous: entry.cancelled?.ownerName ?? t('card.formerMember'),
@@ -185,12 +208,15 @@ export function Home({ help, notice, onNotice, onOpen }: Props) {
                 {entry.offer?.data.note && (
                   <UserText lang={entry.offer.data.lang}>{entry.offer.data.note}</UserText>
                 )}
+                {!entry.offer && isPast(entry.request.data, today) && (
+                  <Button disabled={busy} onClick={() => setNewDay(entry)}>
+                    {t('mine.newDay')}
+                  </Button>
+                )}
                 <Button
                   variant={entry.state === 'done' ? 'filled' : 'light'}
                   disabled={busy}
-                  onClick={() =>
-                    entry.offer ? setThanking(entry) : void act(help.close(entry), 'closed')
-                  }
+                  onClick={() => (entry.offer ? setThanking(entry) : setDeleting(entry))}
                 >
                   {t(entry.state === 'open' ? 'mine.cancel' : 'mine.confirm')}
                 </Button>
@@ -198,7 +224,11 @@ export function Home({ help, notice, onNotice, onOpen }: Props) {
                   <Button
                     variant="subtle"
                     disabled={busy}
-                    onClick={() => void act(help.reopen(entry), 'sent')}
+                    onClick={() =>
+                      isPast(entry.request.data, today)
+                        ? setNewDay(entry)
+                        : void act(help.reopen(entry), 'sent')
+                    }
                   >
                     {t('mine.reopen')}
                   </Button>
@@ -214,23 +244,32 @@ export function Home({ help, notice, onNotice, onOpen }: Props) {
           <Stack gap="sm">
             {myTasks.map((entry) => (
               <RequestCard key={entry.request.id} entry={entry} help={help}>
-                {entry.cancelled && (
+                {entry.awaiting ? (
                   <Text fw={600}>
-                    {t('tasks.promoted', {
-                      name: entry.cancelled.ownerName ?? t('card.formerMember'),
-                    })}
+                    {entry.cancelled
+                      ? t('tasks.promoted', {
+                          name: entry.cancelled.ownerName ?? t('card.formerMember'),
+                        })
+                      : t('tasks.yourTurn')}
                   </Text>
+                ) : (
+                  isSoon(entry.request.data, today) && <Text>{t('tasks.soon')}</Text>
                 )}
-                {isSoon(entry.request.data, today) && <Text>{t('tasks.soon')}</Text>}
-                <Button disabled={busy} onClick={() => void act(help.finish(entry), 'finished')}>
-                  {t('tasks.done')}
-                </Button>
+                {entry.awaiting ? (
+                  <Button disabled={busy} onClick={() => void tell(help.confirm(entry))}>
+                    {t('tasks.confirm')}
+                  </Button>
+                ) : (
+                  <Button disabled={busy} onClick={() => void act(help.finish(entry), 'finished')}>
+                    {t('tasks.done')}
+                  </Button>
+                )}
                 <Button
                   variant="subtle"
                   disabled={busy}
                   onClick={() => void tell(help.giveBack(entry))}
                 >
-                  {t('tasks.giveBack')}
+                  {t(entry.awaiting ? 'tasks.cannot' : 'tasks.giveBack')}
                 </Button>
               </RequestCard>
             ))}
@@ -346,6 +385,30 @@ export function Home({ help, notice, onNotice, onOpen }: Props) {
       </Modal>
 
       <Modal
+        opened={deleting !== null}
+        onClose={() => setDeleting(null)}
+        title={t('admin.deleteTitle')}
+      >
+        <Stack gap="md">
+          <Text>{t('admin.deleteMessage', { text: deleting?.request.data.text })}</Text>
+          <SaveFailed show={help.failed} />
+          <Button color="red" loading={busy} onClick={() => void confirmDelete()}>
+            {t('mine.deleteYes')}
+          </Button>
+          <Button variant="default" onClick={() => setDeleting(null)}>
+            {t('admin.keep')}
+          </Button>
+        </Stack>
+      </Modal>
+
+      <NewDay
+        opened={newDay !== null}
+        help={help}
+        onPick={(date) => void pickDay(date)}
+        onClose={() => setNewDay(null)}
+      />
+
+      <Modal
         opened={thanking !== null}
         onClose={() => setThanking(null)}
         title={t('thanks.ask', { name: thanking?.offer?.ownerName ?? t('card.formerMember') })}
@@ -363,7 +426,7 @@ export function Home({ help, notice, onNotice, onOpen }: Props) {
               {t(`thanks.${kind}`)}
             </Button>
           ))}
-          <Button variant="subtle" disabled={busy} onClick={() => void confirmDone(null)}>
+          <Button variant="subtle" disabled={busy} onClick={() => void confirmDone('quiet')}>
             {t('thanks.skip')}
           </Button>
         </Stack>
