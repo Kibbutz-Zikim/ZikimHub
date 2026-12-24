@@ -1,0 +1,33 @@
+# Keeps the free database awake and warns before it fills up (docs/cost-watch.md).
+# GitHub turns off schedules after 60 days without any activity in a public repo. If that happens:
+# Actions → "Database watch" → Enable workflow.
+name: Database watch
+
+on:
+  schedule:
+    - cron: '23 1,7,13,19 * * *' # four times a day, away from the busy full hour
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: database-watch
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      # No install step: the script uses only what comes with Node, and GitHub's own `gh`.
+      - run: node scripts/watch-database.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTIFY: '@FluffyBunnyO'

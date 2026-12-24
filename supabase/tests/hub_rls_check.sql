@@ -227,6 +227,11 @@ begin
   exception when insufficient_privilege then failed := true;
   end;
   assert failed, 'anonymous visitors can read profiles';
+  -- The free-plan reading is open to visitors, so it must hold two totals and nothing else.
+  select count(*) into n from jsonb_each(public.hub_usage())
+    where key in ('database_bytes', 'files_bytes') and jsonb_typeof(value) = 'number';
+  assert n = 2 and (select count(*) from jsonb_object_keys(public.hub_usage())) = 2,
+    'the usage reading contains something other than the two totals';
 
   -- Cleanup.
   execute 'reset role';

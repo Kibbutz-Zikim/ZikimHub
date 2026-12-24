@@ -50,8 +50,10 @@
 
 ### E. Supabase project paused (free-tier inactivity)
 
-1. Supabase dashboard → the project → **Restore**.
-2. Check why the keep-alive workflow failed, and fix it.
+1. Supabase dashboard → the project → **Resume project**. Possible for up to a year after it was
+   paused, and the data comes back with it.
+2. Check why the **Database watch** workflow didn't keep it awake (GitHub → Actions), and fix it:
+   GitHub may have turned it off ([cost watch](../cost-watch.md#automation)).
 
 ### F. Lost access to the Supabase or GitHub account
 

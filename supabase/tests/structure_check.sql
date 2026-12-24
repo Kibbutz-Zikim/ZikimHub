@@ -7,6 +7,8 @@ declare
   not_ours text[] := array['information_schema', 'auth', 'storage', 'extensions', 'realtime',
     'vault', 'graphql', 'graphql_public', 'net', 'cron', 'pgbouncer', 'supabase_functions',
     'supabase_migrations'];
+  -- Functions visitors may call on purpose. Each one takes no input and returns nothing personal.
+  open_on_purpose text[] := array['public.hub_usage()'];
   problems text;
 begin
   with our_schemas as (
@@ -23,7 +25,8 @@ begin
         where d.classid = 'pg_class'::regclass and d.objid = c.oid and d.deptype = 'e')
   ),
   functions as (
-    select p.oid, p.proconfig, p.prosecdef, s.nspname, p.oid::regprocedure::text as name
+    select p.oid, p.proconfig, s.nspname,
+      format('%I.%I(%s)', s.nspname, p.proname, pg_get_function_identity_arguments(p.oid)) as name
     from pg_proc p join our_schemas s on s.oid = p.pronamespace
     where p.prosecdef
       and not exists (select 1 from pg_depend d
@@ -80,12 +83,14 @@ begin
 
     union all
     select format('function %s: runs with full rights and can be called without signing in. Revoke it from public and anon', name)
-    from functions where has_function_privilege('anon', oid, 'execute')
+    from functions
+    where has_function_privilege('anon', oid, 'execute') and name <> all (open_on_purpose)
 
     union all
     select format('function %s: runs with full rights and can be called from the app. Move it to "hub_internal"', name)
     from functions
     where nspname <> 'hub_internal' and has_function_privilege('authenticated', oid, 'execute')
+      and name <> all (open_on_purpose)
   )
   select string_agg('  - ' || problem, E'\n' order by problem) into problems from found;
 

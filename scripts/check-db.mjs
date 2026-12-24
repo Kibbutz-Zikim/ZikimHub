@@ -35,8 +35,13 @@ for (const step of steps) {
   } catch (error) {
     console.error(`✗ supabase/${step}\n${error.message}`);
     if (error.where) console.error(`  (${error.where.split('\n')[0]})`);
-    process.exit(1);
+    process.exitCode = 1;
+    break; // later steps build on this one
   }
 }
 await db.close();
-console.log(`✓ Database: ${migrations.length} migrations apply cleanly and the access rules hold.`);
+if (!process.exitCode) {
+  console.log(
+    `✓ Database: ${migrations.length} migrations apply cleanly and the access rules hold.`,
+  );
+}
