@@ -46,7 +46,16 @@ export type Store = {
 };
 
 /** What the caller is, and the clock. `now` is asked again for every check. */
-export type Context = { store: Store; me: CurrentUser | null; now: () => string };
+export type Context = {
+  store: Store;
+  me: CurrentUser | null;
+  now: () => string;
+  /** How long to wait before the second look for a clash. Tests shorten it. */
+  settleMs?: number;
+};
+
+/** Long enough for a booking someone else sent at the same moment to be saved and seen. */
+const SETTLE_MS = 800;
 
 export type Loaded<T> = { records: T[]; complete: boolean };
 
@@ -156,7 +165,7 @@ async function patchBooking(store: Store, id: string, patch: Partial<Booking>): 
 // ---- Residents ----
 
 export function requestBooking(
-  { store, me, now }: Context,
+  { store, me, now, settleMs = SETTLE_MS }: Context,
   serviceId: string,
   form: BookingForm,
   lang: Lang,
@@ -211,19 +220,28 @@ export function requestBooking(
       return refuse('failed');
     }
     if (booking.data.status === 'pending') return { ok: true, booking };
-    return settleAutoApproval(store, booking);
+    return settleAutoApproval(store, booking, settleMs);
   });
 }
 
-/** Two people may have booked together. The earlier booking stays; the later one gives way. */
+/**
+ * Two people may have booked together. The earlier booking stays; the later one gives way. It looks
+ * twice: a slow connection can save an earlier booking just after the first look.
+ */
 async function settleAutoApproval(
   store: Store,
   booking: BookingRecord,
+  settleMs: number,
 ): Promise<Outcome<{ booking: BookingRecord }>> {
   let conflicts: BookingRecord[] | null = null;
   let checked = false;
   try {
-    conflicts = await findConflicts(store, booking.data.serviceId, booking.data, booking.id);
+    const look = () => findConflicts(store, booking.data.serviceId, booking.data, booking.id);
+    conflicts = await look();
+    if (conflicts && !conflicts.some((other) => isEarlier(other, booking))) {
+      await new Promise((resolve) => setTimeout(resolve, settleMs));
+      conflicts = await look();
+    }
     checked = true;
   } catch {
     // Handled below: a booking we couldn't check doesn't stay approved.

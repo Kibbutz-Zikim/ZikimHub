@@ -20,7 +20,13 @@
   "when": {
     "hours": "מ־{{from}} עד {{to}}",
     "hoursNextDay": "מ־{{from}} עד {{to}} למחרת",
-    "nextDay": "{{time}} למחרת"
+    "nextDay": "{{time}} למחרת",
+    "lengthHours_one": "שעה אחת",
+    "lengthHours_two": "שעתיים",
+    "lengthHours_other": "{{count}} שעות",
+    "lengthMinutes_one": "דקה אחת",
+    "lengthMinutes_two": "שתי דקות",
+    "lengthMinutes_other": "{{count}} דקות"
   },
   "moved": "מועד ההזמנה השתנה. המועד הקודם: {{date}}, {{hours}}.",
   "error": {
@@ -77,7 +83,8 @@
     "choose": "לבחור שעה",
     "startFirst": "קודם שעת התחלה",
     "slot": "שעה",
-    "nothing": "אין שעות פנויות ביום הזה. אפשר לבחור תאריך אחר."
+    "nothing": "אין שעות פנויות ביום הזה. אפשר לבחור תאריך אחר.",
+    "length": "לכמה זמן?"
   },
   "field": {
     "eventType": "סוג האירוע",
@@ -204,11 +211,11 @@
       },
       "football": {
         "name": "מגרש כדורגל",
-        "about": "הזמנה לשעה, אישור מיידי"
+        "about": "משעה עד שלוש שעות, אישור מיידי"
       },
       "tennis": {
         "name": "מגרש טניס",
-        "about": "הזמנה לשעה, אישור מיידי"
+        "about": "משעה עד שלוש שעות, אישור מיידי"
       },
       "general": {
         "name": "שירות כללי",
@@ -318,17 +325,11 @@
         "about": "המזמין בוחר התחלה וסיום"
       },
       "slots": {
-        "title": "זמנים קבועים",
-        "about": "כל ההזמנות באותו אורך"
+        "title": "שעות קבועות",
+        "about": "מתחילים בשעה קבועה ובוחרים לכמה זמן"
       },
-      "slotMinutes": "אורך כל הזמנה",
+      "slotMinutes": "הזמנה קצרה ביותר",
       "maxMinutes": "הזמנה ארוכה ביותר",
-      "hours_one": "שעה אחת",
-      "hours_two": "שעתיים",
-      "hours_other": "{{count}} שעות",
-      "minutes_one": "דקה אחת",
-      "minutes_two": "שתי דקות",
-      "minutes_other": "{{count}} דקות",
       "overnight": "אפשר להזמין גם אחרי חצות",
       "overnightHint": "רק אם המקום פתוח בשעות האלה.",
       "fields": "מה שואלים בטופס?",

@@ -10,6 +10,7 @@ import {
 } from '../src/actions';
 import type { Service } from '../src/data';
 import type { BookingForm } from '../src/rules';
+import { TEMPLATES } from '../src/templates';
 import { COURT, HALL, booking, person } from './fixtures';
 
 const PARTY: BookingForm = {
@@ -394,4 +395,89 @@ it('keeps a phone number for the person and the managers only', async () => {
   // stand-in used here doesn't, so check how it was saved, and that nothing shared has the number.
   expect((await resident.store.details.get(detailsId))?.visibility).toBe('private');
   expect(JSON.stringify(await person('u2').store.bookings.list())).not.toContain(phone);
+});
+
+describe('the two sports courts', () => {
+  const COURT_3H: Service = { ...COURT, managerId: 'manager-1', maxMinutes: 180 };
+  const from9 = (hours: number): BookingForm => ({ ...GAME, end: `2026-12-25T${9 + hours}:00` });
+
+  it('come from templates that allow one to three hours, approved at once', async () => {
+    for (const id of ['football', 'tennis'] as const) {
+      const court = await open({ ...COURT, ...TEMPLATES[id] });
+      const booked = await requestBooking(resident, court, from9(3), 'en');
+      expect(booked).toMatchObject({ ok: true, booking: { data: { status: 'approved' } } });
+      const start = '2026-12-26T09:00';
+      expect(
+        await requestBooking(resident, court, { ...GAME, start, end: '2026-12-26T13:00' }, 'en'),
+      ).toEqual({ ok: false, reason: 'time', problem: 'tooLong' });
+    }
+  });
+
+  it('have separate calendars', async () => {
+    const football = await open(COURT_3H);
+    const tennis = await open(COURT_3H);
+    await book(resident, football, from9(3));
+    await book(neighbour, tennis, from9(3));
+    expect(await statuses()).toEqual(['approved', 'approved']);
+  });
+
+  it('refuse a time that touches part of a longer booking, and allow the hour after it', async () => {
+    const court = await open(COURT_3H);
+    await book(resident, court, from9(3));
+    const at = (start: number, end: number) =>
+      requestBooking(
+        neighbour,
+        court,
+        { ...GAME, start: `2026-12-25T${start}:00`, end: `2026-12-25T${end}:00` },
+        'en',
+      );
+    expect(await at(11, 13)).toEqual({ ok: false, reason: 'taken' });
+    expect(await at(12, 14)).toMatchObject({ ok: true });
+  });
+
+  it('keep one booking when different lengths are booked together', async () => {
+    const court = await open(COURT_3H);
+    const results = await Promise.all([
+      requestBooking(resident, court, from9(3), 'en'),
+      requestBooking(neighbour, court, from9(1), 'en'),
+    ]);
+    expect(results.filter((r) => r.ok)).toHaveLength(1);
+    expect(results.find((r) => !r.ok)).toMatchObject({ reason: 'taken' });
+    expect((await statuses()).filter((status) => status === 'approved')).toHaveLength(1);
+  });
+
+  it('keep the earlier booking even when it is saved more slowly', async () => {
+    const court = await open(COURT_3H);
+    // The database stamps a booking when saving begins; others see it only once saving ends.
+    let isSaved = false;
+    const { bookings } = neighbour.store;
+    const early = await resident.store.bookings.add({
+      serviceId: court,
+      detailsId: 'd1',
+      start: GAME.start,
+      end: GAME.end,
+      month: '2026-12',
+      status: 'approved',
+    });
+    // In the same millisecond the ID would decide, not the order.
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    neighbour.store.bookings = {
+      ...bookings,
+      list: async (options) =>
+        (await bookings.list(options)).filter((b) => isSaved || b.id !== early.id),
+    };
+    setTimeout(() => (isSaved = true), 30);
+    expect(await requestBooking({ ...neighbour, settleMs: 80 }, court, from9(2), 'en')).toEqual({
+      ok: false,
+      reason: 'taken',
+    });
+    expect(await statusOf(early.id)).toBe('approved');
+  });
+
+  it('are free again after a cancellation', async () => {
+    const court = await open(COURT_3H);
+    const id = await book(resident, court, from9(2));
+    expect(await cancelMyBooking(resident, id)).toEqual({ ok: true });
+    await book(neighbour, court, from9(2));
+  });
 });

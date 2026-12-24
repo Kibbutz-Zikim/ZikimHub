@@ -52,6 +52,7 @@ export const COURT: Service = {
   name: 'Test court',
   approval: 'auto',
   timeMode: 'slots',
+  maxMinutes: 60,
   allowOvernight: false,
   weekly: everyDay('08:00', '22:00'),
   eventTypeField: 'off',
@@ -109,6 +110,7 @@ export function person(id: string, isAppAdmin = false, now = NOW): Context & { s
   const backend = createLocalDataBackend(id, `Tester ${id}`);
   return {
     now: () => now,
+    settleMs: 0,
     me: {
       id,
       displayName: `Tester ${id}`,

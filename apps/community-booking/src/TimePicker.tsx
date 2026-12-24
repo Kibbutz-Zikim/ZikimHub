@@ -2,8 +2,17 @@ import { useAppT } from '@zikim/sdk';
 import { Alert, OptionCard, Select, SimpleGrid, Stack, Text, TextInput } from '@zikim/ui';
 import type { Service } from './data';
 import { useWhen, type ServiceTimes } from './hooks';
-import { endOptions, freeSlots, overlapping, startOptions, type DayContext } from './rules';
-import { dateOf, isDate, nowInIsrael, type TimeRange } from './time';
+import { REVEAL } from './parts';
+import {
+  endOptions,
+  freeSlots,
+  longestBooking,
+  overlapping,
+  slotEnds,
+  startOptions,
+  type DayContext,
+} from './rules';
+import { dateOf, isDate, minutesBetween, nowInIsrael, type TimeRange } from './time';
 
 /** What was picked so far. Empty text means not yet. */
 export type Picked = { date: string; start: string; end: string };
@@ -82,28 +91,54 @@ function Hours({
   if (service.timeMode === 'slots') {
     const slots = freeSlots(service, date, day);
     if (slots.length === 0) return nothing;
+    const several = longestBooking(service) >= 2 * service.slotMinutes;
+    const ends = several && start ? slotEnds(service, date, start, day) : [];
+    const title = t(several ? 'pick.start' : 'pick.slot');
     return (
-      <div role="group" aria-label={t('pick.slot')}>
-        <Text fw={600} mb="xs">
-          {t('pick.slot')}
-        </Text>
-        <SimpleGrid cols={{ base: 2, sm: 4 }} spacing="sm">
-          {slots.map((slot) => (
-            <OptionCard
-              key={slot.start}
-              selected={slot.start === start}
-              onClick={() => onPick({ date, ...slot })}
-            >
-              {when.hours(slot)}
-            </OptionCard>
-          ))}
-        </SimpleGrid>
-        {error && !start && (
-          <Text c="red.8" mt="xs" role="alert">
-            {error}
+      <>
+        <div role="group" aria-label={title}>
+          <Text fw={600} mb="xs">
+            {title}
           </Text>
+          <SimpleGrid cols={{ base: several ? 3 : 2, sm: several ? 6 : 4 }} spacing="sm">
+            {slots.map((slot) => (
+              <OptionCard
+                key={slot.start}
+                selected={slot.start === start}
+                onClick={() => onPick({ date, ...slot })}
+              >
+                {several ? when.option(slot.start, date) : when.hours(slot)}
+              </OptionCard>
+            ))}
+          </SimpleGrid>
+          {error && !start && (
+            <Text c="red.8" mt="xs" role="alert">
+              {error}
+            </Text>
+          )}
+        </div>
+        {ends.length > 0 && (
+          <div role="group" aria-label={t('pick.length')} key={start} {...REVEAL}>
+            <Text fw={600} mb="xs">
+              {t('pick.length')}
+            </Text>
+            <SimpleGrid cols={{ base: 1, sm: 3 }} spacing="sm">
+              {ends.map((time) => (
+                <OptionCard
+                  key={time}
+                  selected={time === end}
+                  onClick={() => onPick({ date, start, end: time })}
+                >
+                  <span>{when.length(minutesBetween(start, time))}</span>
+                  <Text c="dimmed" fz="sm" span>
+                    {when.hours({ start, end: time })}
+                  </Text>
+                </OptionCard>
+              ))}
+            </SimpleGrid>
+          </div>
         )}
-      </div>
+      </>
     );
   }
 

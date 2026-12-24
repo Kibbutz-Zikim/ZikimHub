@@ -131,5 +131,10 @@ export function useWhen() {
   /** A time to choose from a day's list; past midnight it says so. */
   const option = (time: string, date: string) =>
     dateOf(time) > date ? t('when.nextDay', { time: clock(time) }) : clock(time);
-  return { day, clock, hours, option };
+  /** "2 hours", or "90 minutes" */
+  const length = (minutes: number) =>
+    minutes % 60 === 0
+      ? t('when.lengthHours', { count: minutes / 60 })
+      : t('when.lengthMinutes', { count: minutes });
+  return { day, clock, hours, option, length };
 }

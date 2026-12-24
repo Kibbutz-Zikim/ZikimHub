@@ -20,7 +20,11 @@
   "when": {
     "hours": "{{from}} to {{to}}",
     "hoursNextDay": "{{from}} to {{to}} the next day",
-    "nextDay": "{{time}} the next day"
+    "nextDay": "{{time}} the next day",
+    "lengthHours_one": "1 hour",
+    "lengthHours_other": "{{count}} hours",
+    "lengthMinutes_one": "1 minute",
+    "lengthMinutes_other": "{{count}} minutes"
   },
   "moved": "The time of this booking changed. It was {{date}}, {{hours}}.",
   "error": {
@@ -77,7 +81,8 @@
     "choose": "Choose a time",
     "startFirst": "Start time first",
     "slot": "Time",
-    "nothing": "No free times on this day. Choose another date."
+    "nothing": "No free times on this day. Choose another date.",
+    "length": "For how long?"
   },
   "field": {
     "eventType": "Type of event",
@@ -202,11 +207,11 @@
       },
       "football": {
         "name": "Football pitch",
-        "about": "One hour at a time, approved at once"
+        "about": "One to three hours, approved at once"
       },
       "tennis": {
         "name": "Tennis court",
-        "about": "One hour at a time, approved at once"
+        "about": "One to three hours, approved at once"
       },
       "general": {
         "name": "General service",
@@ -316,15 +321,11 @@
         "about": "The person chooses start and end"
       },
       "slots": {
-        "title": "Fixed times",
-        "about": "Every booking is the same length"
+        "title": "Fixed start times",
+        "about": "Start at a set time and choose how long"
       },
-      "slotMinutes": "Length of each booking",
+      "slotMinutes": "Shortest booking",
       "maxMinutes": "Longest booking",
-      "hours_one": "1 hour",
-      "hours_other": "{{count}} hours",
-      "minutes_one": "1 minute",
-      "minutes_other": "{{count}} minutes",
       "overnight": "Bookings can run past midnight",
       "overnightHint": "Only if the place is open at those hours.",
       "fields": "What does the form ask?",

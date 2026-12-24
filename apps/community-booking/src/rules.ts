@@ -62,11 +62,22 @@ export function slotsOn(service: Service, date: string): TimeRange[] {
   }
 }
 
-function isSlot(service: Service, range: TimeRange): boolean {
+/** One slot, or several in a row from the same day's opening hours. */
+function isSlotRun(service: Service, range: TimeRange): boolean {
   const date = dateOf(range.start);
-  return [addDays(date, -1), date]
-    .flatMap((day) => slotsOn(service, day))
-    .some((slot) => slot.start === range.start && slot.end === range.end);
+  return [addDays(date, -1), date].some((day) => {
+    const slots = slotsOn(service, day);
+    return (
+      slots.some((slot) => slot.start === range.start) &&
+      slots.some((slot) => slot.end === range.end)
+    );
+  });
+}
+
+/** The longest booking. At least one slot, whatever the settings say. */
+export function longestBooking(service: Service): number {
+  const { timeMode, slotMinutes, maxMinutes } = service;
+  return timeMode === 'slots' ? Math.max(slotMinutes, maxMinutes) : maxMinutes;
 }
 
 function isInDateRange(service: Service, date: string): boolean {
@@ -130,9 +141,9 @@ export function timeProblem(
   if (!service.allowOvernight && crossesMidnight(range)) return 'overnight';
   const minutes = minutesBetween(range.start, range.end);
   if (minutes > DAY_MINUTES) return 'tooLong';
-  if (service.timeMode === 'free' && minutes > service.maxMinutes) return 'tooLong';
+  if (minutes > longestBooking(service)) return 'tooLong';
   if (!isOpenDuring(service, range)) return 'closed';
-  if (service.timeMode === 'slots' && !isSlot(service, range)) return 'notASlot';
+  if (service.timeMode === 'slots' && !isSlotRun(service, range)) return 'notASlot';
   if (blocks.some((block) => overlaps(block, range))) return 'blocked';
   return null;
 }
@@ -365,6 +376,17 @@ export function endOptions(
   for (let end = start; end < open.end;) {
     const next = addMinutes(end, step);
     end = next < open.end ? next : open.end;
+    if (!canBook(service, { start, end }, day)) break;
+    ends.push(end);
+  }
+  return ends;
+}
+
+/** When a booking that starts on this slot can end: after it, or after more free slots in a row. */
+export function slotEnds(service: Service, date: string, start: string, day: DayContext): string[] {
+  const ends: string[] = [];
+  for (const { end } of slotsOn(service, date)) {
+    if (end <= start) continue;
     if (!canBook(service, { start, end }, day)) break;
     ends.push(end);
   }

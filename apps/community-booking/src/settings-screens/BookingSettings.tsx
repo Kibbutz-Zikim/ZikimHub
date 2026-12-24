@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { useAppT } from '@zikim/sdk';
 import { Button, OptionCard, Section, Select, SimpleGrid, Stack, Switch, Text } from '@zikim/ui';
 import { FIELD_MODES, type FieldMode } from '../data';
+import { useWhen } from '../hooks';
 import { updateService } from '../settings';
 import type { SettingsProps } from './SettingsScreen';
 import { useSave } from './useSave';
@@ -17,6 +18,7 @@ const FIELDS = [
 /** How residents book: with or without approval, for which lengths, and what they are asked. */
 export function BookingSettings({ context, service, onChanged }: SettingsProps) {
   const { t } = useAppT();
+  const when = useWhen();
   const { data } = service;
   const [form, setForm] = useState({
     approval: data.approval,
@@ -33,14 +35,19 @@ export function BookingSettings({ context, service, onChanged }: SettingsProps) 
     setForm((old) => ({ ...old, ...patch }));
     clear();
   };
-  const length = (minutes: number) =>
-    minutes % 60 === 0
-      ? t('settings.booking.hours', { count: minutes / 60 })
-      : t('settings.booking.minutes', { count: minutes });
+  const isSlots = form.timeMode === 'slots';
+  // Whole slots only, so the longest booking is always one that can be chosen.
+  const longest = isSlots
+    ? [1, 2, 3, 4, 5, 6, 8, 12].map((n) => n * form.slotMinutes).filter((n) => n <= 24 * 60)
+    : LONGEST;
   const lengths = (list: number[], current: number) =>
     [...new Set([...list, current])]
       .sort((a, b) => a - b)
-      .map((minutes) => ({ value: String(minutes), label: length(minutes) }));
+      .map((minutes) => ({ value: String(minutes), label: when.length(minutes) }));
+  function setSlots(slotMinutes: number) {
+    const slots = Math.max(1, Math.floor(form.maxMinutes / slotMinutes));
+    set({ timeMode: 'slots', slotMinutes, maxMinutes: slots * slotMinutes });
+  }
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -69,7 +76,9 @@ export function BookingSettings({ context, service, onChanged }: SettingsProps) 
               <OptionCard
                 key={timeMode}
                 selected={timeMode === form.timeMode}
-                onClick={() => set({ timeMode })}
+                onClick={() =>
+                  timeMode === 'slots' ? setSlots(form.slotMinutes) : set({ timeMode })
+                }
               >
                 <span>{t(`settings.booking.${timeMode}.title`)}</span>
                 <Text c="dimmed" fz="sm" span>
@@ -78,23 +87,22 @@ export function BookingSettings({ context, service, onChanged }: SettingsProps) 
               </OptionCard>
             ))}
           </SimpleGrid>
-          {form.timeMode === 'slots' ? (
+          {isSlots && (
             <Select
               label={t('settings.booking.slotMinutes')}
-              data={lengths(SLOTS, data.slotMinutes)}
+              data={lengths(SLOTS, form.slotMinutes)}
               value={String(form.slotMinutes)}
               allowDeselect={false}
-              onChange={(value) => value && set({ slotMinutes: Number(value) })}
-            />
-          ) : (
-            <Select
-              label={t('settings.booking.maxMinutes')}
-              data={lengths(LONGEST, data.maxMinutes)}
-              value={String(form.maxMinutes)}
-              allowDeselect={false}
-              onChange={(value) => value && set({ maxMinutes: Number(value) })}
+              onChange={(value) => value && setSlots(Number(value))}
             />
           )}
+          <Select
+            label={t('settings.booking.maxMinutes')}
+            data={lengths(longest, form.maxMinutes)}
+            value={String(form.maxMinutes)}
+            allowDeselect={false}
+            onChange={(value) => value && set({ maxMinutes: Number(value) })}
+          />
           <Switch
             size="md"
             label={t('settings.booking.overnight')}

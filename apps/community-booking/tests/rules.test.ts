@@ -12,8 +12,10 @@ import {
   isEarlier,
   isExpired,
   overlaps,
+  slotEnds,
   slotsOn,
   timeProblem,
+  type DayContext,
 } from '../src/rules';
 import {
   addMonths,
@@ -134,7 +136,36 @@ describe('slots', () => {
   it('accepts exactly one slot', () => {
     expect(check(COURT, '2026-12-25T09:00', '2026-12-25T10:00')).toBeNull();
     expect(check(COURT, '2026-12-25T09:30', '2026-12-25T10:30')).toBe('notASlot');
-    expect(check(COURT, '2026-12-25T09:00', '2026-12-25T11:00')).toBe('notASlot');
+    expect(check(COURT, '2026-12-25T09:00', '2026-12-25T11:00')).toBe('tooLong');
+  });
+
+  it('takes one to three slots in a row when the longest booking is three hours', () => {
+    const court: Service = { ...COURT, maxMinutes: 180 };
+    const on = (from: string, to: string) => check(court, `2026-12-25T${from}`, `2026-12-25T${to}`);
+    expect(on('09:00', '10:00')).toBeNull();
+    expect(on('09:00', '11:00')).toBeNull();
+    expect(on('09:00', '12:00')).toBeNull();
+    expect(on('09:00', '13:00')).toBe('tooLong');
+    expect(on('09:00', '10:30')).toBe('notASlot');
+    expect(on('09:30', '11:30')).toBe('notASlot');
+    expect(on('20:00', '23:00')).toBe('closed');
+  });
+
+  it('offers only lengths that are free, until closing time', () => {
+    const court: Service = { ...COURT, maxMinutes: 180 };
+    const date = '2026-12-25';
+    const taken = booking(`${date}T11:00`, `${date}T12:00`);
+    const day = { bookings: [taken], blocks: [], now: NOW };
+    const ends = (from: string, context: DayContext = day) =>
+      slotEnds(court, date, `${date}T${from}`, context).map((end) => end.slice(11));
+    expect(ends('09:00')).toEqual(['10:00', '11:00']);
+    expect(ends('10:00')).toEqual(['11:00']);
+    expect(ends('11:00')).toEqual([]);
+    expect(ends('12:00')).toEqual(['13:00', '14:00', '15:00']);
+    expect(ends('21:00')).toEqual(['22:00']);
+    // Moving that booking: its own time doesn't stand in its way.
+    expect(ends('10:00', { ...day, ignoreId: taken.id })).toEqual(['11:00', '12:00', '13:00']);
+    expect(slotEnds(COURT, date, `${date}T12:00`, day)).toHaveLength(1);
   });
 });
 

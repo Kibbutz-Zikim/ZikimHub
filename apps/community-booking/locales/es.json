@@ -20,7 +20,13 @@
   "when": {
     "hours": "de {{from}} a {{to}}",
     "hoursNextDay": "de {{from}} a {{to}} del día siguiente",
-    "nextDay": "{{time}} del día siguiente"
+    "nextDay": "{{time}} del día siguiente",
+    "lengthHours_one": "1 hora",
+    "lengthHours_many": "{{count}} horas",
+    "lengthHours_other": "{{count}} horas",
+    "lengthMinutes_one": "1 minuto",
+    "lengthMinutes_many": "{{count}} minutos",
+    "lengthMinutes_other": "{{count}} minutos"
   },
   "moved": "La fecha de esta reserva cambió. Antes era: {{date}}, {{hours}}.",
   "error": {
@@ -77,7 +83,8 @@
     "choose": "Elige una hora",
     "startFirst": "Primero la hora de inicio",
     "slot": "Hora",
-    "nothing": "No hay horas libres este día. Elige otra fecha."
+    "nothing": "No hay horas libres este día. Elige otra fecha.",
+    "length": "¿Por cuánto tiempo?"
   },
   "field": {
     "eventType": "Tipo de evento",
@@ -202,11 +209,11 @@
       },
       "football": {
         "name": "Cancha de fútbol",
-        "about": "Una hora por reserva, aprobación inmediata"
+        "about": "De una a tres horas, aprobación inmediata"
       },
       "tennis": {
         "name": "Cancha de tenis",
-        "about": "Una hora por reserva, aprobación inmediata"
+        "about": "De una a tres horas, aprobación inmediata"
       },
       "general": {
         "name": "Servicio general",
@@ -316,17 +323,11 @@
         "about": "La persona elige inicio y fin"
       },
       "slots": {
-        "title": "Horas fijas",
-        "about": "Todas las reservas duran lo mismo"
+        "title": "Horas de inicio fijas",
+        "about": "Se empieza a una hora fija y se elige la duración"
       },
-      "slotMinutes": "Duración de cada reserva",
+      "slotMinutes": "Reserva más corta",
       "maxMinutes": "Reserva más larga",
-      "hours_one": "1 hora",
-      "hours_many": "{{count}} horas",
-      "hours_other": "{{count}} horas",
-      "minutes_one": "1 minuto",
-      "minutes_many": "{{count}} minutos",
-      "minutes_other": "{{count}} minutos",
       "overnight": "Se puede reservar pasada la medianoche",
       "overnightHint": "Solo si el lugar está abierto a esas horas.",
       "fields": "¿Qué pide el formulario?",

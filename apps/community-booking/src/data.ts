@@ -31,6 +31,7 @@ export type Service = {
   active: boolean;
   approval: 'manual' | 'auto';
   timeMode: 'free' | 'slots';
+  /** With `slots`: bookings start on a slot and take one or more in a row, up to `maxMinutes`. */
   slotMinutes: number;
   maxMinutes: number;
   allowOvernight: boolean;

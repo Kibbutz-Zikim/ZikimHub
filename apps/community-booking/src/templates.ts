@@ -25,7 +25,7 @@ const court: Omit<Settings, 'icon'> = {
   approval: 'auto',
   timeMode: 'slots',
   slotMinutes: 60,
-  maxMinutes: 60,
+  maxMinutes: 3 * 60,
   allowOvernight: false,
   weekly: daily('08:00', '22:00'),
   bookableFrom: null,
