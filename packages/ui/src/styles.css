@@ -14,6 +14,33 @@ html body {
   color: var(--mantine-color-text);
 }
 
+/*
+ * Options that don't fit in one row move to the next, and a label too long for a row wraps.
+ * Without this they are cut off, or can't be seen at all, on a phone.
+ */
+.mantine-SegmentedControl-root {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.mantine-SegmentedControl-control {
+  flex: 1 1 auto;
+  max-width: 100%;
+}
+.mantine-SegmentedControl-label {
+  min-height: var(--zikim-touch-target);
+  align-content: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+@media (max-width: 30em) {
+  .mantine-SegmentedControl-label {
+    padding-inline: 0.75rem;
+  }
+  .mantine-SegmentedControl-control::before {
+    display: none; /* the divider would also show at the start of the second row */
+  }
+}
+
 /* Strong, always-visible keyboard focus. */
 :focus-visible {
   outline: 3px solid var(--mantine-color-zikim-9);
@@ -127,6 +154,26 @@ html body {
     box-shadow 150ms ease;
 }
 
+/*
+ * Two cards side by side on a phone leave little room for large text. Labels may come closer to the
+ * edge, and at extra-large text they get slightly smaller (never smaller than at large text).
+ */
+@media (max-width: 30em) {
+  .zikim-option {
+    padding-inline: 0.125rem;
+  }
+  html[data-text-size='xlarge'] .zikim-option > * {
+    --mantine-font-size-lg: 1rem;
+  }
+}
+
+/* A longer word breaks inside the card. */
+.zikim-option > :not(.zikim-option__check) {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
 @media (hover: hover) {
   .zikim-option:hover:not([data-selected]) {
     background: var(--mantine-color-sand-0);
@@ -177,8 +224,66 @@ html[data-contrast='high'] .zikim-option {
 }
 
 html[data-contrast='high'] .zikim-option[data-selected] {
-  border-width: 4px;
-  box-shadow: none;
+  box-shadow: 0 0 0 2px #000; /* outside, so it doesn't squeeze the label */
+}
+
+/* Messages: black on white, with the message's colour kept as a thick edge. */
+html[data-contrast='high'] .mantine-Alert-root {
+  border: 2px solid #000;
+}
+html[data-contrast='high'] .mantine-Alert-root:not([data-variant='filled']) {
+  background-color: #fff;
+  border-inline-start: 10px solid var(--alert-color);
+}
+html[data-contrast='high'] .mantine-Alert-root:not([data-variant='filled']) .mantine-Alert-title {
+  color: #000;
+}
+
+/* Loading placeholders: an outline that stays while the inside pulses. */
+html[data-contrast='high'] .mantine-Skeleton-root[data-visible] {
+  border: 2px solid #000;
+}
+html[data-contrast='high'] .mantine-Skeleton-root[data-visible]::after {
+  background-color: #8c8c8c;
+}
+
+/* A switch that is off: a black outline and a black knob. */
+html[data-contrast='high'] .mantine-Switch-input:not(:checked) + .mantine-Switch-track {
+  --switch-bg: #fff;
+  box-shadow: inset 0 0 0 2px #000;
+}
+html[data-contrast='high']
+  .mantine-Switch-input:not(:checked)
+  + .mantine-Switch-track
+  .mantine-Switch-thumb {
+  --switch-thumb-bg: #000;
+}
+
+/* A switch that can't be changed: grey, but still visible. */
+html[data-contrast='high'] .mantine-Switch-input:disabled + .mantine-Switch-track {
+  box-shadow: inset 0 0 0 2px #767676;
+}
+html[data-contrast='high'] .mantine-Switch-input:disabled:checked + .mantine-Switch-track {
+  --switch-bg: #767676;
+}
+html[data-contrast='high']
+  .mantine-Switch-input:disabled:not(:checked)
+  + .mantine-Switch-track
+  .mantine-Switch-thumb {
+  --switch-thumb-bg: #767676;
+}
+html[data-contrast='high'] .mantine-Switch-label[data-disabled] {
+  color: #595959;
+}
+
+/* Segmented control: the chosen option is filled, the rest is outlined. */
+html[data-contrast='high'] .mantine-SegmentedControl-root {
+  --sc-color: var(--mantine-color-zikim-9) !important; /* also over an app's own colour */
+  background-color: #fff;
+  border: 2px solid #000;
+}
+html[data-contrast='high'] .mantine-SegmentedControl-label[data-active] {
+  color: #fff;
 }
 
 /*
