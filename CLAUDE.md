@@ -6,6 +6,7 @@ These notes are for work on the **hub platform**. Hackathon participants buildin
 
 - Decisions: `docs/adr/`. Follow them. To change one, propose a new ADR rather than silently deviating.
 - Open questions: `docs/open-topics.md`. Don't decide these on your own.
+- Bugs and open work: GitHub issues (public, so no personal data in them).
 - Budget is **$0**: anything that could add cost or approach a free-tier limit must be flagged (`docs/cost-watch.md`).
 
 ## Non-negotiables

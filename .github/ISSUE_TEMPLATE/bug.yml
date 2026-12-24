@@ -1,0 +1,50 @@
+name: 🐞 Bug · תקלה
+description: Something doesn't work or looks wrong · משהו לא עובד או נראה לא נכון
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Please leave out names, phones, emails, passwords and photos of people, also in screenshots.
+        If the problem lets someone see private information, don't write it here: tell the hub team in person.
+
+        **העמוד הזה פומבי.** בבקשה בלי שמות, טלפונים, אימיילים, סיסמאות או תמונות של אנשים, גם לא בצילומי מסך.
+        אם התקלה חושפת מידע פרטי, לא כותבים אותה כאן: פונים לצוות פנים אל פנים.
+  - type: input
+    id: where
+    attributes:
+      label: Where? · איפה?
+      description: Which app or screen · באיזו אפליקציה או מסך
+      placeholder: Settings / apps/my-app / pnpm new-app
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? · מה קרה?
+      description: Paste an error message if there is one · אם יש הודעת שגיאה, להדביק אותה
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect? · מה היה אמור לקרות?
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it too? · איך נוכל לראות את זה?
+      placeholder: |
+        1.
+        2.
+  - type: input
+    id: device
+    attributes:
+      label: Device, language and text size · מכשיר, שפה וגודל טקסט
+      placeholder: Android phone, Chrome, Hebrew, large text
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before sending · לפני השליחה
+      options:
+        - label: There are no real people's details here · אין כאן פרטים של אנשים אמיתיים
+          required: true

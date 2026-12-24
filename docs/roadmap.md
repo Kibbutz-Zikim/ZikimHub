@@ -22,7 +22,7 @@ The goal for the hackathon is not a finished hub. It's a hub that participants' 
 
 **Done 12-23:** `pnpm new-app` (new apps no longer need a `package.json`), the People app, developer mode, kit fixes from the rehearsals (SDK 0.7.0), the participant quick start ([he](quick-start.he.md), [en](quick-start.en.md)).
 
-**Not started:** migration/RLS and Playwright + axe gates, fake seed data, inviting collaborators (needs participant GitHub usernames, organizer question B1). Still open from the rehearsals: `SegmentedControl` and `OptionCard` at extra-large text, and a key check for translations used in code.
+**Not started:** see [Open work](#open-work).
 
 ## Before the hackathon (P0)
 
@@ -37,47 +37,14 @@ The goal for the hackathon is not a finished hub. It's a hub that participants' 
 
 **Minimal admin for the hackathon:** allowlist and roles can be managed in the Supabase dashboard. The full admin UI comes later.
 
-## After the hackathon, before real residents (P1, the gate to production)
+## Open work
 
-- [ ] Nightly encrypted backups, plus the **first restore drill** passing (ADR 0011).
-- [ ] Admin UI: ~~allowlist, hub admins~~ (done 12-23, the People app); app admins, revoke sessions, turn apps on or off.
-- [ ] Guardian and child profiles, QR device pairing, child-to-adult conversion (ADR 0006).
-- [ ] Privacy notice in 4 languages; account deletion.
-- [ ] Hebrew review of hub strings.
-- [ ] Keep-alive workflow and the cost-watch usage automation.
-- [ ] Review the hackathon sub-apps for prod readiness, one by one.
+Bugs, ideas and everything left to do are tracked as [GitHub issues](https://github.com/Kibbutz-Zikim/ZikimHub/issues) (since 2026-12-24), so this
+page no longer lists them:
 
-## Later (P2)
-
-- Web push notifications (SDK service).
-- Opt-in resident directory.
-- Wallet gateway to the kibbutz account system (ADR 0014).
-- WhatsApp sign-in codes (when the budget allows).
-
-## Feature backlog (added 2026-12-21, not yet scheduled)
-
-1. **Dark/light theme in Settings.** A third setting next to text size and contrast (light, dark,
-   follow the device). The kit provides both palettes; a sub-app can optionally supply its own
-   light and dark colour overrides through the SDK, checked for 4.5:1 contrast in both.
-2. **"Report a bug / suggest a feature" button** in the hub (and offered to every app). It opens a
-   short form and creates a GitHub issue through a small server function holding a GitHub token, so
-   residents need no GitHub account. No email account is needed for this. Issues are public: the form
-   must warn people not to include personal details, and the function must never attach the
-   reporter's email.
-3. **Charge approvals (wallet groundwork).** The kibbutz keeps a list of residents who allowed
-   charges to their account, plus a lookup by kibbutz member number. Open questions first (open
-   topics 5, organizer D1/D2): who owns that data, can we read it online, and may we store member
-   numbers at all. Until decided, the XML must never enter the repo or a shared chat; any import
-   would go straight into an admin-only table, with only an "approved: yes/no" flag visible to apps.
-4. **Fake users on demand for the hackathon.** A dev-only tool (admin page or script) where a
-   participant creates test users for their app: adult, child, app admin, different languages and
-   text sizes, without touching real email. Extends today's fixed `tester1..3` accounts.
-5. **Notification controls in Settings** (added 2026-12-23). One "Notifications" menu, collapsible,
-   where each person chooses what they get: a switch for the hub as a whole, and one per app. Turning
-   the hub switch off silences every app. Goes together with web push (P2 above); apps send only
-   through the SDK, so the hub can enforce these choices.
-6. ✅ **User registration by hub admins, in the app** (added and built 2026-12-23, ADR 0016). A hub-admin screen to add,
-   approve and remove the people who may sign in. Deliberately manual for now, with no open
-   self-registration, so the community keeps close control over who is in. This is the allowlist part
-   of the P1 "Admin UI" item. The screen shows emails, so only hub admins may open it, and it must
-   never be reachable with a shared test account once real addresses are on the list.
+- [Needed before real residents join](https://github.com/Kibbutz-Zikim/ZikimHub/issues?q=is%3Aissue+is%3Aopen+label%3Abefore-launch): the gate to
+  production.
+- [Someone needs to decide](https://github.com/Kibbutz-Zikim/ZikimHub/issues?q=is%3Aissue+is%3Aopen+label%3Adecision). The background and current
+  assumptions stay in [open-topics.md](open-topics.md).
+- [Bugs](https://github.com/Kibbutz-Zikim/ZikimHub/issues?q=is%3Aissue+is%3Aopen+label%3Abug)
+- [Later](https://github.com/Kibbutz-Zikim/ZikimHub/issues?q=is%3Aissue+is%3Aopen+label%3Alater)

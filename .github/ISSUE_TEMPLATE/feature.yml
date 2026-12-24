@@ -1,0 +1,37 @@
+name: 💡 Idea or feature · רעיון או תוספת
+description: Something the app should be able to do · משהו שכדאי שהאפליקציה תדע לעשות
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Please leave out real people's details.
+        Need something in the SDK for your app? Use the **SDK proposal** form instead.
+
+        **העמוד הזה פומבי.** בבקשה בלי פרטים של אנשים אמיתיים.
+  - type: textarea
+    id: need
+    attributes:
+      label: Who needs it, and what for? · מי צריך את זה, ולמה?
+      placeholder: Parents want to see all the week's activities in one place
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea · הרעיון
+      description: How could it work? · איך זה יכול לעבוד?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Which app is it for? · לאיזו אפליקציה?
+      placeholder: The hub itself / apps/my-app / a new app
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before sending · לפני השליחה
+      options:
+        - label: There are no real people's details here · אין כאן פרטים של אנשים אמיתיים
+          required: true

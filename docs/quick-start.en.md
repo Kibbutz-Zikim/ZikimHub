@@ -87,3 +87,6 @@ shared app comes later, after a review and a short contributor agreement.
 | GitHub refuses your push                    | Check that you accepted the invitation, and that you're on your own branch: `git switch my-app` |
 
 Stuck for more than ten minutes? Come and ask us.
+
+**Found a bug in the hub, or have an idea for it?** [Tell us here](https://github.com/Kibbutz-Zikim/ZikimHub/issues/new/choose). The page is public, so
+leave out real people's details.

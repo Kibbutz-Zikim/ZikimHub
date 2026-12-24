@@ -98,4 +98,6 @@ git push -u origin my-app
 
 תקועים יותר מעשר דקות? בואו לשאול אותנו.
 
+**מצאתם תקלה או שיש לכם רעיון?** [כותבים לנו כאן](https://github.com/Kibbutz-Zikim/ZikimHub/issues/new/choose). העמוד פומבי, אז בלי פרטים של אנשים אמיתיים.
+
 </div>
