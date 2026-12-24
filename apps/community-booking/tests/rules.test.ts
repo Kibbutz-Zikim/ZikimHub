@@ -12,6 +12,7 @@ import {
   isEarlier,
   isExpired,
   overlaps,
+  phoneMode,
   slotEnds,
   slotsOn,
   timeProblem,
@@ -274,11 +275,31 @@ describe('the form', () => {
     ...at('2026-12-25T10:00', '2026-12-25T11:00'),
     eventType: ' ',
     participants: null,
+    phone: '',
   };
   it('asks only for what the service needs', () => {
     expect(fieldProblems(HALL, form)).toEqual(['eventType', 'participants']);
     expect(fieldProblems(COURT, form)).toEqual([]);
     expect(fieldProblems(COURT, { ...form, participants: 0 })).toEqual(['participants']);
+  });
+
+  it('needs a full phone number, unless there is one in the profile', () => {
+    const withPhone: Service = { ...COURT, phoneField: 'required' };
+    for (const phone of ['', '   ', '12345', 'call me', '050-000-000x']) {
+      expect(fieldProblems(withPhone, { ...form, phone })).toEqual(['phone']);
+    }
+    for (const phone of ['050-000-0000', '+972 50 000 0000']) {
+      expect(fieldProblems(withPhone, { ...form, phone })).toEqual([]);
+    }
+    expect(fieldProblems(withPhone, form, true)).toEqual([]);
+    expect(fieldProblems({ ...COURT, phoneField: 'optional' }, form)).toEqual([]);
+  });
+
+  it('asks for a phone in an event service that was saved before there was a setting', () => {
+    const hall: Service = { ...HALL, phoneField: undefined };
+    const court: Service = { ...COURT, phoneField: undefined };
+    expect(isService(hall) && isService(court)).toBe(true);
+    expect([phoneMode(hall), phoneMode(court)]).toEqual(['required', 'off']);
   });
 });
 

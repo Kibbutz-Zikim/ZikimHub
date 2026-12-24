@@ -32,6 +32,7 @@ import {
   isUpcoming,
   overlapping,
   overlaps,
+  phoneMode,
   timeProblem,
   type BookingForm,
   type FieldProblem,
@@ -177,7 +178,7 @@ export function requestBooking(
     if (!record) return refuse('notFound');
     const service = record.data;
     if (!service.active) return refuse('inactive');
-    const fields = fieldProblems(service, form);
+    const fields = fieldProblems(service, form, me.hasPhone);
     if (fields.length > 0) return { ok: false, reason: 'fields', fields };
     const range = { start: form.start, end: form.end };
     const problem = timeProblem(
@@ -192,11 +193,13 @@ export function requestBooking(
     if (!conflicts) return refuse('tooMany');
     if (conflicts.length > 0) return refuse('taken');
 
+    const writesPhone = phoneMode(service) !== 'off' && !me.hasPhone && form.phone.trim() !== '';
     const details = await store.details.add(
       {
         serviceId,
         eventType: service.eventTypeField === 'off' ? '' : form.eventType.trim(),
         participants: service.participantsField === 'off' ? null : form.participants,
+        ...(writesPhone && { phone: form.phone.trim() }),
         managerNote: '',
         lang,
       },

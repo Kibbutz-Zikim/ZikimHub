@@ -18,6 +18,7 @@ const FORM = {
   end: '2027-01-09T01:00',
   eventType: 'Birthday',
   participants: 30,
+  phone: '',
 };
 
 describe('closing whole days', () => {

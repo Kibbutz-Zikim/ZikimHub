@@ -117,7 +117,7 @@ export function ManageBooking({
                 </div>
                 <When {...data} />
                 <MovedNotice booking={data} />
-                <PhoneOf personId={booking.ownerId} />
+                <PhoneOf personId={booking.ownerId} written={details?.phone} />
                 {details?.eventType && (
                   <Fact label={t('field.eventType')}>
                     <UserText lang={details.lang}>{details.eventType}</UserText>
@@ -216,10 +216,17 @@ export function ManageBooking({
   );
 }
 
-/** From the person's hub profile. Adding a number there is optional, and the app never saves it. */
-function PhoneOf({ personId }: { personId: string | null }) {
+/** The number they wrote for this booking, or else the one in their hub profile, if any. */
+function PhoneOf({ personId, written }: { personId: string | null; written?: string }) {
   const { t } = useAppT();
-  const { status, phones } = usePhoneNumbers(personId ? [personId] : []);
+  const { status, phones } = usePhoneNumbers(personId && !written ? [personId] : []);
+  if (written) {
+    return (
+      <Fact label={t('field.phone')}>
+        <Phone number={written} />
+      </Fact>
+    );
+  }
   if (!personId || status === 'loading' || status === 'notAllowed') return null;
   const number = phones[personId];
   return (

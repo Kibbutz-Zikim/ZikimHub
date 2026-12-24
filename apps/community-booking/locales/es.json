@@ -97,14 +97,18 @@
     "noteHint": "Se envía junto con la acción que elijas.",
     "formerMember": "Antiguo miembro",
     "phone": "Teléfono",
-    "phoneNone": "No hay número en su perfil",
-    "phoneFailed": "No pudimos cargar el número."
+    "phoneNone": "No hay número de teléfono",
+    "phoneFailed": "No pudimos cargar el número.",
+    "phoneOptional": "Teléfono (opcional)",
+    "phoneHint": "Para que el responsable pueda llamar por la reserva. Solo pueden verlo los responsables.",
+    "phoneFromProfile": "El responsable verá el número de tu perfil. No hace falta escribirlo otra vez."
   },
   "fieldError": {
     "time": "Elige una hora.",
     "eventType": "Escribe qué evento es.",
     "participants": "Escribe cuántas personas, al menos 1.",
-    "agreed": "Lee las reglas y marca esta casilla."
+    "agreed": "Lee las reglas y marca esta casilla.",
+    "phone": "Escribe un número completo, por ejemplo 0500000000."
   },
   "request": {
     "title": {
@@ -136,7 +140,7 @@
     "toHome": "Volver al inicio",
     "privacy": {
       "title": "¿Quién puede ver esta reserva?",
-      "name": "En las pantallas de la aplicación, solo los responsables ven quién reservó. Pero tu nombre se guarda con el horario, y cualquier persona con sesión iniciada podría encontrarlo fuera de las pantallas. El tipo de evento y el número de participantes solo los ven los responsables.",
+      "name": "En las pantallas de la aplicación, solo los responsables ven quién reservó. Pero tu nombre se guarda con el horario, y cualquier persona con sesión iniciada podría encontrarlo fuera de las pantallas. El tipo de evento, el número de participantes y el teléfono solo los ven los responsables.",
       "phone": "Los responsables también pueden ver el teléfono de tu perfil.",
       "noPhone": "Para que el responsable pueda llamarte, puedes añadir un teléfono en tu perfil. Es opcional."
     }

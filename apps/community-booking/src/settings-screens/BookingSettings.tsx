@@ -3,6 +3,7 @@ import { useAppT } from '@zikim/sdk';
 import { Button, OptionCard, Section, Select, SimpleGrid, Stack, Switch, Text } from '@zikim/ui';
 import { FIELD_MODES, type FieldMode } from '../data';
 import { useWhen } from '../hooks';
+import { phoneMode } from '../rules';
 import { updateService } from '../settings';
 import type { SettingsProps } from './SettingsScreen';
 import { useSave } from './useSave';
@@ -12,6 +13,7 @@ const LONGEST = [1, 2, 3, 4, 6, 8, 10, 12, 24].map((hours) => hours * 60);
 const FIELDS = [
   ['eventTypeField', 'eventType'],
   ['participantsField', 'participants'],
+  ['phoneField', 'phone'],
 ] as const;
 
 /** How residents book: with or without approval, for which lengths, and what they are asked. */
@@ -27,6 +29,7 @@ export function BookingSettings({ context, service, onChanged }: SettingsProps) 
     allowOvernight: data.allowOvernight,
     eventTypeField: data.eventTypeField,
     participantsField: data.participantsField,
+    phoneField: phoneMode(data),
   });
   const { busy, save, clear, messages } = useSave(onChanged);
   const set = (patch: Partial<typeof form>) => {

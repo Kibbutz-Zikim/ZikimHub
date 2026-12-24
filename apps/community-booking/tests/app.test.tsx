@@ -82,6 +82,7 @@ const PARTY = {
   end: '2027-01-01T02:00',
   eventType: 'Birthday',
   participants: 30,
+  phone: '',
 };
 
 /** A hall with one waiting request from Tester u1. */
@@ -276,7 +277,7 @@ describe('a manager', () => {
     unmount();
     numbers = {};
     await open();
-    expect(await screen.findByText('No number in their profile')).toBeVisible();
+    expect(await screen.findByText('No phone number')).toBeVisible();
   }, 20_000);
 
   it('changes the settings, and sees the bookings that a closure touches', async () => {

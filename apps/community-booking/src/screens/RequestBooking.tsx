@@ -21,6 +21,7 @@ import type { ScreenProps } from '../index';
 import {
   Fact,
   Loaded,
+  Phone,
   RefusalAlert,
   ServiceInfo,
   StatusBadge,
@@ -29,7 +30,7 @@ import {
   REVEAL,
   writing,
 } from '../parts';
-import { fieldProblems, type FieldProblem } from '../rules';
+import { fieldProblems, phoneMode, type FieldProblem } from '../rules';
 import { PendingWarning, TimePicker, type Picked } from '../TimePicker';
 import { dateOf, isDate, monthOf, nowInIsrael } from '../time';
 
@@ -57,6 +58,9 @@ export function RequestBooking({
   });
   const [eventType, setEventType] = useState('');
   const [participants, setParticipants] = useState<number | string>('');
+  const [phone, setPhone] = useState('');
+  const hasPhone = context.me?.hasPhone === true;
+  const asksPhone = phoneMode(data);
   const [agreed, setAgreed] = useState(false);
   const [step, setStep] = useState<Step>('form');
   const [problems, setProblems] = useState<Problem[]>([]);
@@ -71,13 +75,14 @@ export function RequestBooking({
     end: picked.end,
     eventType,
     participants: participants === '' ? null : Number(participants),
+    phone,
   };
   const hasTime = picked.start !== '' && picked.end !== '';
 
   function findProblems(): Problem[] {
     return [
       ...(hasTime ? [] : (['time'] as const)),
-      ...fieldProblems(data, form),
+      ...fieldProblems(data, form, hasPhone),
       ...(agreed ? [] : (['agreed'] as const)),
     ];
   }
@@ -136,7 +141,11 @@ export function RequestBooking({
   }
 
   const label = (field: FieldProblem) =>
-    t(data[`${field}Field`] === 'optional' ? `field.${field}Optional` : `field.${field}`);
+    t(
+      (field === 'phone' ? asksPhone : data[`${field}Field`]) === 'optional'
+        ? `field.${field}Optional`
+        : `field.${field}`,
+    );
   // A message goes away as soon as its field is filled in.
   const missing = findProblems();
   const error = (field: Problem) =>
@@ -173,7 +182,9 @@ export function RequestBooking({
                 />
               )}
             </Section>
-            {(data.eventTypeField !== 'off' || data.participantsField !== 'off') && (
+            {(data.eventTypeField !== 'off' ||
+              data.participantsField !== 'off' ||
+              asksPhone !== 'off') && (
               <Section title={t('request.details')} icon="✏️">
                 {data.eventTypeField !== 'off' && (
                   <TextInput
@@ -199,6 +210,22 @@ export function RequestBooking({
                     onChange={setParticipants}
                   />
                 )}
+                {asksPhone !== 'off' &&
+                  (hasPhone ? (
+                    <Fact label={t('field.phone')}>{t('field.phoneFromProfile')}</Fact>
+                  ) : (
+                    <TextInput
+                      type="tel"
+                      autoComplete="tel"
+                      dir="ltr"
+                      label={label('phone')}
+                      description={t('field.phoneHint')}
+                      value={phone}
+                      maxLength={25}
+                      error={error('phone')}
+                      onChange={(e) => setPhone(e.currentTarget.value)}
+                    />
+                  ))}
               </Section>
             )}
             <Section title={t('info.title')} icon="📋">
@@ -227,6 +254,11 @@ export function RequestBooking({
             {form.participants !== null && (
               <Fact label={t('field.participants')}>{format.number(form.participants)}</Fact>
             )}
+            {!hasPhone && phone.trim() && (
+              <Fact label={t('field.phone')}>
+                <Phone number={phone.trim()} />
+              </Fact>
+            )}
             {data.approval === 'manual' && (
               <Alert variant="light" icon={<span aria-hidden>🙋</span>}>
                 <Text>{t('request.needsApproval')}</Text>
@@ -237,7 +269,9 @@ export function RequestBooking({
             )}
             <Fact label={t('request.privacy.title')}>
               <Text>{t('request.privacy.name')}</Text>
-              <Text>{t(`request.privacy.${context.me?.hasPhone ? 'phone' : 'noPhone'}`)}</Text>
+              {(hasPhone || asksPhone === 'off' || !phone.trim()) && (
+                <Text>{t(`request.privacy.${hasPhone ? 'phone' : 'noPhone'}`)}</Text>
+              )}
             </Fact>
             <Group gap="sm">
               <Button loading={busy} onClick={() => void send()}>

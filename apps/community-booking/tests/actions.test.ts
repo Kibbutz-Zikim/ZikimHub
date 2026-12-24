@@ -19,12 +19,14 @@ const PARTY: BookingForm = {
   end: '2027-01-01T02:00',
   eventType: 'Birthday',
   participants: 30,
+  phone: '',
 };
 const GAME: BookingForm = {
   start: '2026-12-25T09:00',
   end: '2026-12-25T10:00',
   eventType: '',
   participants: null,
+  phone: '',
 };
 
 let resident: ReturnType<typeof person>;
@@ -360,6 +362,7 @@ it('runs a third kind of service from its settings alone', async () => {
     end: '2026-12-28T19:00',
     eventType: '',
     participants: 5,
+    phone: '',
   };
   const id = await book(resident, workshop, monday);
   expect(await approveBooking(manager, id)).toMatchObject({ ok: true });
@@ -369,6 +372,26 @@ it('runs a third kind of service from its settings alone', async () => {
   expect(await requestBooking(resident, workshop, sunday, 'en')).toMatchObject({
     problem: 'closed',
   });
+});
+
+it('saves a phone number privately, and only when the profile has none', async () => {
+  const hall = await open({ ...HALL, phoneField: 'required' });
+  const phone = '050-000-0000';
+  expect(await requestBooking(resident, hall, PARTY, 'en')).toMatchObject({
+    reason: 'fields',
+    fields: ['phone'],
+  });
+  const detailsOf = async (id: string) =>
+    resident.store.details.get((await resident.store.bookings.get(id))!.data.detailsId);
+  const written = await detailsOf(await book(resident, hall, { ...PARTY, phone }));
+  // The database shows private records only to their owner and the app's managers. The local
+  // stand-in used here doesn't, so check how it was saved, and that nothing shared has the number.
+  expect(written).toMatchObject({ visibility: 'private', data: { phone } });
+  expect(JSON.stringify(await resident.store.bookings.list())).not.toContain(phone);
+
+  const withProfile = { ...neighbour, me: { ...neighbour.me!, hasPhone: true } };
+  const other = await detailsOf(await book(withProfile, hall, { ...PARTY, phone }));
+  expect(other?.data).not.toHaveProperty('phone');
 });
 
 describe('approvals', () => {
