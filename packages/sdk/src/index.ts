@@ -7,3 +7,5 @@ export * from './version';
 export * from './user';
 export * from './data';
 export * from './charges';
+export * from './phones';
+export type { PermittedStatus } from './permitted';

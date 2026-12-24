@@ -10,7 +10,8 @@ explains how to move from the stand-ins below.
 Use `useCurrentUser()` (see `packages/sdk/CATALOG.md`). It returns the signed-in person's ID,
 display name, avatar, roles and whether they administer your app, or `null` when sign-in is off
 (tests, the public showcase). Handle `null` by showing a neutral "guest" view. There is never an
-email or phone number: don't ask people for them.
+email or phone number: don't ask people for them. If your app's admins need to call someone, use
+`usePhoneNumbers()` (SDK 0.11.0): people can add an optional number in their hub profile.
 
 ## Saving and sharing data: available since SDK 0.3.0
 

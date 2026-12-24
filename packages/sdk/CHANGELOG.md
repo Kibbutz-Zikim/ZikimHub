@@ -4,6 +4,24 @@ Written for the agents and people who build sub-apps (ADR 0012). Each entry says
 to update your app, and gives an example. Before working on an app, read every entry newer than
 its `manifest.json` `sdkVersion`, then set `sdkVersion` to the newest version.
 
+## 0.11.0 (2026-12-24)
+
+For apps whose admins need to call someone, such as whoever manages the clubhouse bookings.
+
+- **New: an optional phone number in the hub profile.** Adults add, change and remove their own.
+- **New: `usePhoneNumbers(userIds)`** gives your app's admins (and hub admins) the numbers of people
+  who have a record in your app. Everyone else gets `status: 'notAllowed'`. The database enforces it.
+- **New: `me.hasPhone`** says whether the signed-in person added a number, never the number itself.
+
+```tsx
+const { phones } = usePhoneNumbers(bookings.map((b) => b.ownerId ?? ''));
+phones[booking.ownerId ?? '']; // '0500000000', or undefined if they haven't added one
+```
+
+How to update: nothing to do, unless your app asks people for a phone number. Then remove that field, stop
+saving numbers in records, and use `usePhoneNumbers()` on the admins' screen. The number is optional, so
+your app must work without one. See ADR 0020.
+
 ## 0.10.0 (2026-12-24)
 
 For apps with records people must be able to trust, such as prices or purchases.

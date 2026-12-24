@@ -1,10 +1,6 @@
-import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import {
-  DataContext,
-  createLocalDataBackend,
-  type ChargeablePerson,
-  type DataBackend,
-} from './data';
+import { useCallback, useContext, useMemo } from 'react';
+import type { ChargeablePerson, DataBackend } from './data';
+import { usePermitted, type PermittedStatus } from './permitted';
 import { useSettings } from './settings';
 import { UserContext } from './user';
 
@@ -14,7 +10,7 @@ import { UserContext } from './user';
  */
 
 /** `notAllowed`: this person may not see charge numbers. The database enforces it too. */
-export type ChargeStatus = 'loading' | 'ready' | 'error' | 'notAllowed';
+export type ChargeStatus = PermittedStatus;
 
 export type ChargeNumbersState = {
   status: ChargeStatus;
@@ -33,43 +29,9 @@ export type ChargeablePeopleState = {
 const NONE = {};
 const NOBODY: readonly ChargeablePerson[] = [];
 
-/** Loads something only people who may see charge numbers can get. `load` must be memoized. */
-function usePermitted<T>(load: (backend: DataBackend) => Promise<T>) {
-  const provided = useContext(DataContext);
+function useMaySeeNumbers(): boolean {
   const user = useContext(UserContext);
-  const userId = user?.id;
-  const allowed = user !== null && (user.isHubAdmin || user.seesChargeNumbers === true);
-  const backend = useMemo(
-    () => provided ?? createLocalDataBackend(userId, user?.displayName),
-    [provided, userId, user?.displayName],
-  );
-  const [attempt, setAttempt] = useState(0);
-  // A new object whenever anything that affects the result changes, so an old answer never shows.
-  const request = useMemo(
-    () => ({ run: () => load(backend), userId, attempt }),
-    [load, backend, userId, attempt],
-  );
-  const [answer, setAnswer] = useState<{ request: object; value: T | null } | null>(null);
-
-  useEffect(() => {
-    if (!allowed) return;
-    let alive = true;
-    request.run().then(
-      (value) => alive && setAnswer({ request, value }),
-      () => alive && setAnswer({ request, value: null }),
-    );
-    return () => {
-      alive = false;
-    };
-  }, [allowed, request]);
-
-  const reload = useCallback(() => setAttempt((n) => n + 1), []);
-  const value = allowed && answer?.request === request ? answer.value : null;
-  let status: ChargeStatus = 'ready';
-  if (!allowed) status = 'notAllowed';
-  else if (answer?.request !== request) status = 'loading';
-  else if (value === null) status = 'error';
-  return { status, value, reload };
+  return user !== null && (user.isHubAdmin || user.seesChargeNumbers === true);
 }
 
 /**
@@ -88,7 +50,7 @@ export function useChargeNumbers(userIds: readonly string[]): ChargeNumbersState
     },
     [idsKey],
   );
-  const { status, value, reload } = usePermitted(load);
+  const { status, value, reload } = usePermitted(useMaySeeNumbers(), load);
   return { status, numbers: value ?? NONE, reload };
 }
 
@@ -104,7 +66,7 @@ async function loadPeople(backend: DataBackend): Promise<ChargeablePerson[]> {
  */
 export function useChargeablePeople(): ChargeablePeopleState {
   const { locale } = useSettings();
-  const { status, value, reload } = usePermitted(loadPeople);
+  const { status, value, reload } = usePermitted(useMaySeeNumbers(), loadPeople);
   const people = useMemo(
     () =>
       value

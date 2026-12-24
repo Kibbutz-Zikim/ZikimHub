@@ -23,6 +23,8 @@ interface AuthState {
   user: HubUser | null;
   /** May turn on developer mode in Settings (ADR 0016). Not a permission. */
   isDeveloper: boolean;
+  /** Their own optional phone number (ADR 0020). Apps only learn whether there is one. */
+  phone: string | null;
   client: SupabaseClient | null;
   signOut: (everywhere?: boolean) => Promise<void>;
   retry: () => void;
@@ -34,6 +36,7 @@ const AuthContext = createContext<AuthState>({
   status: 'disabled',
   user: null,
   isDeveloper: false,
+  phone: null,
   client: null,
   signOut: async () => {},
   retry: () => {},
@@ -48,13 +51,14 @@ export function useAuth(): AuthState {
 interface LoadedUser {
   user: HubUser;
   isDeveloper: boolean;
+  phone: string | null;
 }
 
 /** Reads the signed-in person's profile and roles from the hub schema. */
 async function loadHubUser(client: SupabaseClient, session: Session): Promise<LoadedUser> {
   const hub = client.schema('hub');
   const id = session.user.id;
-  const [profile, admin, appAdmins, charges] = await Promise.all([
+  const [profile, admin, appAdmins, charges, phones] = await Promise.all([
     hub
       .from('profiles')
       .select('display_name, avatar_emoji, avatar_path, kind, is_developer')
@@ -63,11 +67,14 @@ async function loadHubUser(client: SupabaseClient, session: Session): Promise<Lo
     hub.from('hub_admins').select('level').eq('user_id', id).maybeSingle(),
     hub.from('app_admins').select('app_slug').eq('user_id', id),
     hub.from('charge_settings').select('approved, sees_numbers').eq('user_id', id).maybeSingle(),
+    hub.from('contact_phones').select('phone').eq('user_id', id).maybeSingle(),
   ]);
   if (profile.error) throw profile.error;
   if (admin.error) throw admin.error;
   if (appAdmins.error) throw appAdmins.error;
   if (charges.error) throw charges.error;
+  // The number is optional, so failing to load it doesn't keep anyone out.
+  const phone = (phones.data?.phone as string | undefined) ?? null;
   // Photos are in a private bucket: hand out a link that expires (a reload makes a new one).
   const path = profile.data.avatar_path as string | null;
   let avatarUrl: string | null = null;
@@ -86,8 +93,10 @@ async function loadHubUser(client: SupabaseClient, session: Session): Promise<Lo
       appAdminOf: appAdmins.data.map((row) => row.app_slug as string),
       canBeCharged: charges.data?.approved === true,
       seesChargeNumbers: charges.data?.sees_numbers === true,
+      hasPhone: phone !== null,
     },
     isDeveloper: profile.data.is_developer === true,
+    phone,
   };
 }
 
@@ -152,6 +161,7 @@ export function AuthProvider({
 
   const user = loaded?.user ?? null;
   const isDeveloper = loaded?.isDeveloper ?? false;
+  const phone = loaded?.phone ?? null;
   let status: AuthStatus;
   if (!client) status = 'disabled';
   else if (session === undefined) status = 'loading';
@@ -169,7 +179,9 @@ export function AuthProvider({
   );
 
   return (
-    <AuthContext.Provider value={{ status, user, isDeveloper, client, signOut, retry, refresh }}>
+    <AuthContext.Provider
+      value={{ status, user, isDeveloper, phone, client, signOut, retry, refresh }}
+    >
       <UserContext.Provider value={status === 'signedIn' ? user : null}>
         <DataContext.Provider value={data}>{children}</DataContext.Provider>
       </UserContext.Provider>

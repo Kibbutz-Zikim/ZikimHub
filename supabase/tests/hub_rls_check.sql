@@ -73,6 +73,24 @@ begin
   assert failed, 'a member can add to the allowlist';
   assert not hub_internal.is_hub_admin(), 'a member is reported as hub admin';
 
+  -- Optional phone numbers (ADR 0020): A sets their own, and only their own.
+  insert into hub.contact_phones (phone) values ('0500000001');
+  update hub.contact_phones set phone = '+972500000001' where user_id = a;
+  get diagnostics n = row_count;
+  assert n = 1, 'a member cannot change their own phone number';
+  begin
+    insert into hub.contact_phones (user_id, phone) values (b, '0500000002');
+    failed := false;
+  exception when insufficient_privilege then failed := true;
+  end;
+  assert failed, 'a member can set someone else''s phone number';
+  begin
+    update hub.contact_phones set phone = 'call me' where user_id = a;
+    failed := false;
+  exception when check_violation then failed := true;
+  end;
+  assert failed, 'a phone number can hold something other than a number';
+
   -- 2b. The record store (ADR 0015), still as member A, then as member B.
   insert into hub.app_records (app_slug, collection, visibility, data)
     values ('rls-test', 'things', 'members', '{"n": 1}'), ('rls-test', 'things', 'private', '{"n": 2}');
@@ -108,12 +126,33 @@ begin
   end;
   assert failed, 'a member can add to an admin-only collection';
 
-  -- B as app admin of rls-test: sees and manages everything in that app only.
+  select count(*) into n from hub.contact_phones;
+  assert n = 0, 'a member can see someone else''s phone number';
+  update hub.contact_phones set phone = '0500000009' where user_id = a;
+  get diagnostics n = row_count;
+  assert n = 0, 'a member can change someone else''s phone number';
+
+  -- An app admin sees the numbers of people who used their app, and no others.
   execute 'reset role';
+  insert into hub.app_admins (app_slug, user_id) values ('rls-unused', b);
+  execute 'set local role authenticated';
+  insert into hub.app_records (app_slug, collection) values ('rls-unused', 'things');
+  select count(*) into n from hub.contact_phones;
+  assert n = 0, 'an app admin can see the phone number of someone who never used their app';
+  execute 'reset role';
+  delete from hub.app_admins where app_slug = 'rls-unused';
+  delete from hub.app_records where app_slug = 'rls-unused';
+
+  -- B as app admin of rls-test: sees and manages everything in that app only.
   insert into hub.app_admins (app_slug, user_id) values ('rls-test', b);
   execute 'set local role authenticated';
   select count(*) into n from hub.app_records where app_slug = 'rls-test';
   assert n = 3, 'an app admin cannot see all of their app''s records';
+  select count(*) into n from hub.contact_phones where user_id = a;
+  assert n = 1, 'an app admin cannot see the phone number of someone who used their app';
+  update hub.contact_phones set phone = '0500000009' where user_id = a;
+  get diagnostics n = row_count;
+  assert n = 0, 'an app admin can change someone''s phone number';
   update hub.app_records set data = '{"n": 0}' where app_slug = 'rls-test' and owner_id = a;
   get diagnostics n = row_count;
   assert n = 2, 'an app admin cannot moderate records in their app';
@@ -298,6 +337,28 @@ begin
     where email = 'rls-b@example.test';
   select count(*) into n from hub.charge_numbers where user_id = b and charge_number = '34';
   assert n = 1, 'a hub admin cannot set or see charge numbers';
+
+  -- Phone numbers: hub admins see them all; children can't add one; they go with the profile.
+  execute 'reset role';
+  insert into hub.contact_phones (user_id, phone) values (b, '0500000002');
+  execute 'set local role authenticated';
+  select count(*) into n from hub.contact_phones where user_id = b;
+  assert n = 1, 'a hub admin cannot see phone numbers';
+  delete from hub.contact_phones where user_id = a;
+  get diagnostics n = row_count;
+  assert n = 1, 'a person cannot remove their own phone number';
+  execute 'reset role';
+  update hub.profiles set avatar_path = null, kind = 'child' where id = a;
+  execute 'set local role authenticated';
+  begin
+    insert into hub.contact_phones (phone) values ('0500000001');
+    failed := false;
+  exception when insufficient_privilege then failed := true;
+  end;
+  assert failed, 'a child can add a phone number';
+  execute 'reset role';
+  update hub.profiles set kind = 'member' where id = a;
+  execute 'set local role authenticated';
   begin
     update hub.allowed_identities set email = 'rls-z@example.test' where email = 'rls-b@example.test';
     failed := false;
@@ -335,6 +396,8 @@ begin
   delete from hub.allowed_identities where email = 'rls-b@example.test';
   select count(*) into n from hub.profiles where id = b;
   assert n = 0, 'removing a person leaves their account behind';
+  select count(*) into n from hub.contact_phones where user_id = b;
+  assert n = 0, 'removing a person leaves their phone number behind';
 
   -- 4. As visitor who isn't signed in.
   execute 'reset role';

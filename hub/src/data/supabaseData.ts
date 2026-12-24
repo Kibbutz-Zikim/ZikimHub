@@ -48,6 +48,24 @@ export function createSupabaseDataBackend(client: SupabaseClient, userId: string
     if (error) throw new Error(error.message);
   };
 
+  /** One column of a table with a row per person. The database leaves out what you may not see. */
+  async function byPerson(from: string, column: string, userIds: string[]) {
+    const values: Record<string, string> = {};
+    // In parts, because the IDs travel in the address, which has a length limit.
+    for (let i = 0; i < userIds.length; i += 100) {
+      const { data, error } = await client
+        .schema('hub')
+        .from(from)
+        .select(`user_id, value:${column}`)
+        .in('user_id', userIds.slice(i, i + 100));
+      fail(error);
+      for (const row of (data ?? []) as unknown as { user_id: string; value: string }[]) {
+        values[row.user_id] = row.value;
+      }
+    }
+    return values;
+  }
+
   return {
     async list(app, collection, options) {
       let query = table().select(COLUMNS).eq('app_slug', app).eq('collection', collection);
@@ -101,20 +119,8 @@ export function createSupabaseDataBackend(client: SupabaseClient, userId: string
       if (!data || data.length === 0)
         throw new Error('Record not found, or you may not remove it.');
     },
-    async chargeNumbers(userIds) {
-      const numbers: Record<string, string> = {};
-      // In parts, because the IDs travel in the address, which has a length limit.
-      for (let i = 0; i < userIds.length; i += 100) {
-        const { data, error } = await client
-          .schema('hub')
-          .from('charge_numbers')
-          .select('user_id, charge_number')
-          .in('user_id', userIds.slice(i, i + 100));
-        fail(error);
-        for (const row of data ?? []) numbers[row.user_id as string] = row.charge_number as string;
-      }
-      return numbers;
-    },
+    chargeNumbers: (userIds) => byPerson('charge_numbers', 'charge_number', userIds),
+    phoneNumbers: (userIds) => byPerson('contact_phones', 'phone', userIds),
     async chargeablePeople() {
       const people: ChargeablePerson[] = [];
       // One request returns at most PAGE rows, so ask until a page isn't full.

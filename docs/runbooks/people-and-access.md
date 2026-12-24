@@ -93,6 +93,12 @@ In the People app, when adding or editing someone (ADR 0018):
 **In the dev project, use made-up numbers only.** Participants share the test accounts, and an app may
 need one of them to have this permission.
 
+## Phone numbers
+
+Optional, and only the person can add, change or remove theirs, in their profile (ADR 0020). Hub admins
+can see them, and so can the admins of an app the person has used. **In the dev project, use made-up
+numbers only**, for the same reason as above. Removing someone deletes their number too.
+
 ## Remove someone
 
 Use the People app, which also deletes their photo, or:

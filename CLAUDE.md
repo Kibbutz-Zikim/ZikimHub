@@ -13,8 +13,9 @@ These notes are for work on the **hub platform**. Hackathon participants buildin
 
 - **No personal data in the repo**: no real names, emails or phones in code, seeds, tests, fixtures, issues or screenshots.
 - Every user-visible string is translated into `he`, `en`, `es` and `pt`. Hebrew is the default and right-to-left.
-- Sub-apps never see emails or phones. The SDK exposes only ID, display name, avatar, roles, locale and
-  whether the person can be charged. Charge numbers reach only people with permission (ADR 0018).
+- Sub-apps never see emails. The SDK exposes only ID, display name, avatar, roles, locale, and whether the
+  person can be charged and has added a phone number. Charge numbers reach only people with permission
+  (ADR 0018); phone numbers reach only admins of an app the person has used (ADR 0020).
 - Every database table has RLS turned on. Sub-apps store data through the SDK's shared record store (ADR 0015); per-app `app_<slug>` schemas come later, one reviewed app at a time.
 - UI goes through `packages/ui` (accessible, RTL-ready). No icon-only actions; touch targets of at least 48 px.
   For any visual or UX work, follow the `zikim-ui-ux` skill in `.claude/skills/`.

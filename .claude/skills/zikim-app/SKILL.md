@@ -90,6 +90,7 @@ and can't be merged.
 | Not yet                                                  | Do this meanwhile                                                                                                                                                 |
 | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Navigation inside your app                               | Switch views with React state or `Tabs`. No router.                                                                                                               |
+| Calling someone about a booking or sign-up               | `usePhoneNumbers()`, for your app's admins only. Optional for people, so never require it, ask for it or save it                                                  |
 | Something that costs money                               | `me?.canBeCharged`, and `useChargeNumbers()` for the organizer's list, or `useChargeablePeople()` when staff pick the person. Read `references/charging.md` first |
 | Images and uploads, notifications, maps, online payments | Leave them out, or use emoji and text. The app never takes payments itself.                                                                                       |
 

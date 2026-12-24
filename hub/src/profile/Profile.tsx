@@ -19,6 +19,7 @@ import {
 } from '@zikim/ui';
 import type { RegisteredApp } from '../apps/registeredApp';
 import { useAuth } from '../auth/AuthProvider';
+import { PhoneSection } from './PhoneSection';
 import { squarePhoto } from './resizeImage';
 
 const EMOJI = [
@@ -238,6 +239,8 @@ export function Profile({ apps }: { apps: RegisteredApp[] }) {
           )}
         </Stack>
       </Section>
+
+      {!isChild && <PhoneSection />}
 
       <Section title={t('profile.roles')} icon="🏷️">
         <Group gap="sm">

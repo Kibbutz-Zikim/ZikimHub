@@ -62,9 +62,9 @@ begin
     where relkind in ('m', 'f') and has_table_privilege('authenticated', oid, 'select, insert, update, delete')
 
     union all
-    select format('%s.%I: contact details may only be kept in hub.allowed_identities (ADR 0007)', r.name, a.attname)
+    select format('%s.%I: contact details may only be kept in hub.allowed_identities and hub.contact_phones (ADR 0007, 0020)', r.name, a.attname)
     from relations r join pg_attribute a on a.attrelid = r.oid and a.attnum > 0 and not a.attisdropped
-    where a.attname ~* '(e_?mail|phone|whatsapp)' and r.name <> 'hub.allowed_identities'
+    where a.attname ~* '(e_?mail|phone|whatsapp)' and r.name not in ('hub.allowed_identities', 'hub.contact_phones')
 
     union all
     select format('policy "%s" on %s applies to visitors who aren''t signed in. Add "to authenticated"', p.polname, p.polrelid::regclass)

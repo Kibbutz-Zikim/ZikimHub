@@ -118,7 +118,16 @@
     "everywhereText": "Todos os celulares e computadores com a sua conta vão sair dela. Útil se um aparelho se perder.",
     "cancel": "Cancelar",
     "toSettings": "Idioma e tela",
-    "nameByTeam": "Seu nome é definido pela equipe da comunidade."
+    "nameByTeam": "Seu nome é definido pela equipe da comunidade.",
+    "phoneTitle": "Número de telefone",
+    "phoneHint": "Opcional. Se você usa um app que precisa falar com você, por exemplo para reservar o salão, os responsáveis podem ligar. Só eles e os admins do hub veem o número.",
+    "phone": "Seu telefone",
+    "phoneExample": "Por exemplo, 050-000-0000",
+    "phoneBad": "Isso não parece um número de telefone completo. Confira, por favor.",
+    "phoneSave": "Salvar o número",
+    "phoneSaved": "Número de telefone salvo.",
+    "phoneRemove": "Remover o número",
+    "phoneRemoved": "Número de telefone removido."
   },
   "install": {
     "title": "Instalar no celular",

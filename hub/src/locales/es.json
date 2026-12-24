@@ -118,7 +118,16 @@
     "everywhereText": "Se cerrará la sesión en cada teléfono y computadora con tu cuenta. Útil si pierdes un dispositivo.",
     "cancel": "Cancelar",
     "toSettings": "Idioma y pantalla",
-    "nameByTeam": "Tu nombre lo pone el equipo de la comunidad."
+    "nameByTeam": "Tu nombre lo pone el equipo de la comunidad.",
+    "phoneTitle": "Número de teléfono",
+    "phoneHint": "Opcional. Si usas una app que necesita contactarte, por ejemplo para reservar el salón, sus responsables pueden llamarte. Solo ellos y los admins del hub ven el número.",
+    "phone": "Tu teléfono",
+    "phoneExample": "Por ejemplo, 050-000-0000",
+    "phoneBad": "No parece un número de teléfono completo. Revísalo, por favor.",
+    "phoneSave": "Guardar el número",
+    "phoneSaved": "Número de teléfono guardado.",
+    "phoneRemove": "Quitar el número",
+    "phoneRemoved": "Número de teléfono eliminado."
   },
   "install": {
     "title": "Instalar en tu teléfono",

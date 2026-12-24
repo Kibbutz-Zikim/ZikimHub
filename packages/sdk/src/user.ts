@@ -3,7 +3,7 @@ import { AppContext, type HubRole } from './app';
 
 /**
  * What the hub knows about the signed-in person. Provided by the hub; sub-apps read it through
- * `useCurrentUser()`. Never contains an email or phone number (ADR 0007).
+ * `useCurrentUser()`. Never contains an email or phone number (ADR 0007, ADR 0020).
  */
 export interface HubUser {
   id: string;
@@ -20,6 +20,8 @@ export interface HubUser {
   canBeCharged?: boolean;
   /** May see other people's charge numbers, besides hub admins, who always may. */
   seesChargeNumbers?: boolean;
+  /** Added a phone number in their profile (ADR 0020). The number is never part of this. */
+  hasPhone?: boolean;
 }
 
 /** For the hub and for tests only: provides `useCurrentUser()`. */
@@ -46,6 +48,11 @@ export interface CurrentUser {
   canBeCharged?: boolean;
   /** Whether they may see charge numbers with `useChargeNumbers()`. Not the same as `isAppAdmin`. */
   seesChargeNumbers?: boolean;
+  /**
+   * Whether they added a phone number in their hub profile, so your app's admins can call them.
+   * It is optional: your app must also work for someone without one.
+   */
+  hasPhone?: boolean;
 }
 
 /**
@@ -68,6 +75,7 @@ export function useCurrentUser(): CurrentUser | null {
       isAppAdmin: user.isHubAdmin || (slug !== undefined && user.appAdminOf.includes(slug)),
       canBeCharged: user.canBeCharged === true,
       seesChargeNumbers: user.isHubAdmin || user.seesChargeNumbers === true,
+      hasPhone: user.hasPhone === true,
     };
   }, [user, slug]);
 }

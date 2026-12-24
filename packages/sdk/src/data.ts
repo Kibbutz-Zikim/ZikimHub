@@ -66,6 +66,8 @@ export interface DataBackend {
   chargeNumbers?(userIds: string[]): Promise<Record<string, string>>;
   /** For `useChargeablePeople`. Optional for the same reason. */
   chargeablePeople?(): Promise<ChargeablePerson[]>;
+  /** For `usePhoneNumbers`. Optional for the same reason. */
+  phoneNumbers?(userIds: string[]): Promise<Record<string, string>>;
 }
 
 export interface Collection<T extends RecordData = RecordData> {
@@ -193,6 +195,10 @@ export function createLocalDataBackend(
     },
     async chargeNumbers(userIds) {
       return Object.fromEntries(userIds.map((id) => [id, madeUpNumber(id)]));
+    },
+    // Obviously fake numbers.
+    async phoneNumbers(userIds) {
+      return Object.fromEntries(userIds.map((id) => [id, `050000${madeUpNumber(id)}`]));
     },
     // Made-up people.
     async chargeablePeople() {

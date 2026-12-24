@@ -36,10 +36,23 @@ it('shows the signed-in person: name, role and admin', async () => {
   expect(screen.getByText('Adults')).toBeVisible();
   expect(screen.getByText(/Yes: can manage this app/)).toBeVisible();
   expect(screen.getByText('Hello, Tester One')).toBeVisible();
-  // The raw value has no email or phone, only what the SDK exposes.
+  // The raw value has no contact details, only what the SDK exposes: not the phone number itself,
+  // just whether there is one.
   const value = screen.getByText(/"displayName": "Tester One"/);
   expect(value.textContent).toContain('"isAppAdmin": true');
-  expect(value.textContent).not.toMatch(/email|phone/i);
+  const fields = JSON.parse(value.textContent) as Record<string, unknown>;
+  expect(Object.keys(fields).sort()).toEqual([
+    'avatarEmoji',
+    'avatarUrl',
+    'canBeCharged',
+    'displayName',
+    'hasPhone',
+    'id',
+    'isAppAdmin',
+    'roles',
+    'seesChargeNumbers',
+  ]);
+  expect(fields.hasPhone).toBe(false);
 });
 
 it('is not an admin of the app without being listed', async () => {

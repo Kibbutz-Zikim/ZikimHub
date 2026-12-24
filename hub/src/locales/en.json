@@ -118,7 +118,16 @@
     "everywhereText": "Every phone and computer signed in to your account will be signed out. Useful if a device is lost.",
     "cancel": "Cancel",
     "toSettings": "Language and display settings",
-    "nameByTeam": "Your name is set by the community team."
+    "nameByTeam": "Your name is set by the community team.",
+    "phoneTitle": "Phone number",
+    "phoneHint": "Optional. If you use an app that needs to reach you, such as booking the clubhouse, its managers can call you. Only they and the hub admins see the number.",
+    "phone": "Your phone number",
+    "phoneExample": "For example 050-000-0000",
+    "phoneBad": "That doesn't look like a full phone number. Please check it.",
+    "phoneSave": "Save the number",
+    "phoneSaved": "Phone number saved.",
+    "phoneRemove": "Remove the number",
+    "phoneRemoved": "Phone number removed."
   },
   "install": {
     "title": "Install on your phone",

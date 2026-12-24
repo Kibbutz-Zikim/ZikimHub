@@ -4,7 +4,7 @@ Everything a sub-app can use, with an example. **Check here before building anyt
 (ADR 0012). If something you need is missing, see "Needing something the SDK doesn't have" in the
 `zikim-app` skill.
 
-Current version: **SDK 0.10.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
+Current version: **SDK 0.11.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## `@zikim/sdk`
 
@@ -16,16 +16,36 @@ Current version: **SDK 0.10.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
 | `AppManifest`    | Type of `manifest.json`.                             | `manifest as AppManifest`                     |
 | `HubRole`        | `'member' \| 'child'`.                               | `manifest.roles.includes('child')`            |
 | `HubEnvironment` | `'dev' \| 'prod'`.                                   |                                               |
-| `SDK_VERSION`    | The SDK version string, for `manifest.sdkVersion`.   | `SDK_VERSION // "0.10.0"`                     |
+| `SDK_VERSION`    | The SDK version string, for `manifest.sdkVersion`.   | `SDK_VERSION // "0.11.0"`                     |
 | `AppContext`     | For tests only: provides `useApp()` outside the hub. | See the `zikim-app` skill, testing reference. |
 
 ### The signed-in person
 
 | Export                   | What it does                                                                                                                                                                               | Example                                                                                                                                  |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `useCurrentUser()`       | `{ id, displayName, avatarUrl, roles, isAppAdmin, canBeCharged, seesChargeNumbers }`, or `null` when sign-in is off. Never an email or phone.                                              | `const me = useCurrentUser(); me?.isAppAdmin && <AdminTools />`                                                                          |
+| `useCurrentUser()`       | `{ id, displayName, avatarUrl, roles, isAppAdmin, canBeCharged, seesChargeNumbers, hasPhone }`, or `null` when sign-in is off. Never an email or the phone number itself.                  | `const me = useCurrentUser(); me?.isAppAdmin && <AdminTools />`                                                                          |
 | `CurrentUser`            | Type of the value above.                                                                                                                                                                   |                                                                                                                                          |
 | `UserContext`, `HubUser` | For tests only: provide a fake signed-in person. `useCurrentUser()` turns it into `roles: [kind]` and `isAppAdmin: isHubAdmin \|\| appAdminOf.includes(<your slug>)` (needs `AppContext`). | `<UserContext.Provider value={{ id: 'u1', displayName: 'Tester', avatarUrl: null, kind: 'member', isHubAdmin: false, appAdminOf: [] }}>` |
+
+### Calling someone (ADR 0020)
+
+Adults can add a phone number in their hub profile. It is optional.
+
+| Export                     | What it does                                                                                                                                                                                                                                                                                   |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `me?.hasPhone`             | From `useCurrentUser()`: whether this person added a number, so you can suggest adding one in their profile.                                                                                                                                                                                   |
+| `usePhoneNumbers(userIds)` | `{ status, phones, reload }`, for your app's admins and hub admins. `phones` maps a person's ID (a record's `ownerId`) to their number, as text. `status` is `loading`, `ready`, `error` or `notAllowed`. Only people with a record in your app are included, and only if they added a number. |
+
+```tsx
+const { phones } = usePhoneNumbers(bookings.map((b) => b.ownerId ?? ''));
+const phone = phones[booking.ownerId ?? '']; // undefined: "No phone number"
+```
+
+- **Your app must work without a number.** Never make it a condition for booking or signing up.
+- **Never ask people to type a number in your app, and never save one in a record.** Look it up when you
+  show it.
+- **In tests**, set `hasPhone` or `appAdminOf: ['your-slug']` on the fake `UserContext` user. The local data
+  backend returns fake numbers.
 
 ### Charging someone's kibbutz account (ADR 0018)
 
