@@ -23,6 +23,7 @@ docs/                 ADRs, runbooks, roadmap
 4. **Unit tests** (Vitest).
 5. **Translation completeness** in all four languages.
 6. **DB migration check:** migrations apply cleanly to an empty database. Every new table has RLS turned on, and each app's tables are in its own schema (`app_<slug>`).
+   _As built (2026-12-24):_ `pnpm check:db` runs on a temporary in-memory Postgres (PGlite) with a small stand-in for Supabase's own parts, so it needs no Docker. It also tries what each kind of person may do.
 7. **Build and bundle-size budget.**
 8. **End-to-end smoke and accessibility scan** (Playwright + axe) on a preview deployment.
 9. **Preview URL** posted on the PR.

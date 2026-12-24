@@ -28,10 +28,11 @@ These notes are for work on the **hub platform**. Hackathon participants buildin
 ```
 pnpm install            # once
 pnpm dev                # hub at http://localhost:5173 (dev environment, includes dev-only apps)
-pnpm run check          # everything CI runs: format, lint, typecheck, translations, tests, build
+pnpm run check          # everything CI runs: format, lint, typecheck, translations, database, tests, build
 pnpm new-app <slug>     # creates a working sub-app from scripts/new-app-template/
 pnpm test               # unit tests only
 pnpm check:i18n         # translation completeness only
+pnpm check:db           # migrations and access rules, on a temporary database (no Docker needed)
 ```
 
 ## How sub-apps are wired

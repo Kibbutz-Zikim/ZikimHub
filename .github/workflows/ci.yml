@@ -42,6 +42,9 @@ jobs:
       - name: Translations complete (he, en, es, pt)
         run: pnpm check:i18n
 
+      - name: Database changes and access rules
+        run: pnpm check:db
+
       - name: Unit tests
         run: pnpm test
 

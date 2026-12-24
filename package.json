@@ -17,9 +17,10 @@
     "test:watch": "vitest",
     "new-app": "node scripts/new-app.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
+    "check:db": "node scripts/check-db.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm check:i18n && pnpm test && pnpm build && pnpm build:dev"
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm check:i18n && pnpm check:db && pnpm test && pnpm build && pnpm build:dev"
   },
   "dependencies": {
     "@zikim/sdk": "workspace:*",
@@ -27,6 +28,7 @@
     "react": "^19.3.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
     "@eslint/js": "^9.39.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",

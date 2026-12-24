@@ -1,5 +1,7 @@
 -- Checks the hub tables' sign-up gate and row-level security against a real database.
--- Run against the dev project only:  npx supabase db query --linked -f supabase/tests/hub_rls_check.sql
+-- Runs by itself in `pnpm check:db`, on a temporary database. It can also run against the dev
+-- project (never against residents' data):
+--   npx supabase db query --linked -f supabase/tests/hub_rls_check.sql
 -- Uses fake users at example.test. A failed check aborts the block, which undoes everything;
 -- on success the block removes what it created.
 do $$
@@ -110,6 +112,50 @@ begin
 
   -- Back to A for the next section.
   perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
+
+  -- 2c. Profile photos, as member A. The inner block ends with an error on purpose: that undoes
+  -- the test photos, which a real project doesn't let SQL delete.
+  begin
+    insert into storage.objects (bucket_id, name) values ('avatars', a || '/photo.webp');
+    begin
+      insert into storage.objects (bucket_id, name) values ('avatars', b || '/photo.webp');
+      failed := false;
+    exception when insufficient_privilege then failed := true;
+    end;
+    assert failed, 'a member can add a photo to someone else''s folder';
+
+    perform set_config('request.jwt.claims', json_build_object('sub', b, 'role', 'authenticated')::text, true);
+    select count(*) into n from storage.objects where bucket_id = 'avatars' and name = a || '/photo.webp';
+    assert n = 1, 'members cannot see each other''s photos';
+    update storage.objects set name = b || '/stolen.webp' where bucket_id = 'avatars' and name = a || '/photo.webp';
+    get diagnostics n = row_count;
+    assert n = 0, 'a member can take over someone else''s photo';
+
+    -- B becomes a child: no photos of minors (ADR 0007).
+    execute 'reset role';
+    update hub.profiles set kind = 'child' where id = b;
+    execute 'set local role authenticated';
+    begin
+      insert into storage.objects (bucket_id, name) values ('avatars', b || '/photo.webp');
+      failed := false;
+    exception when insufficient_privilege then failed := true;
+    end;
+    assert failed, 'a child can upload a photo';
+    begin
+      update hub.profiles set avatar_path = b || '/photo.webp' where id = b;
+      failed := false;
+    exception when check_violation then failed := true;
+    end;
+    assert failed, 'a child can have a profile photo';
+
+    -- Visitors who aren't signed in see no photos.
+    execute 'reset role';
+    execute 'set local role anon';
+    select count(*) into n from storage.objects where bucket_id = 'avatars';
+    assert n = 0, 'visitors can see profile photos';
+    raise exception using errcode = 'ZK000', message = 'undo the photo test';
+  exception when sqlstate 'ZK000' then null;
+  end;
 
   -- 3. As an owner (granted directly, as the migration owner would).
   execute 'reset role';
