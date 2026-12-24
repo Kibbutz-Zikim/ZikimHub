@@ -4,7 +4,7 @@ Everything a sub-app can use, with an example. **Check here before building anyt
 (ADR 0012). If something you need is missing, see "Needing something the SDK doesn't have" in the
 `zikim-app` skill.
 
-Current version: **SDK 0.9.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
+Current version: **SDK 0.10.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## `@zikim/sdk`
 
@@ -16,7 +16,7 @@ Current version: **SDK 0.9.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
 | `AppManifest`    | Type of `manifest.json`.                             | `manifest as AppManifest`                     |
 | `HubRole`        | `'member' \| 'child'`.                               | `manifest.roles.includes('child')`            |
 | `HubEnvironment` | `'dev' \| 'prod'`.                                   |                                               |
-| `SDK_VERSION`    | The SDK version string, for `manifest.sdkVersion`.   | `SDK_VERSION // "0.9.0"`                      |
+| `SDK_VERSION`    | The SDK version string, for `manifest.sdkVersion`.   | `SDK_VERSION // "0.10.0"`                     |
 | `AppContext`     | For tests only: provides `useApp()` outside the hub. | See the `zikim-app` skill, testing reference. |
 
 ### The signed-in person
@@ -80,6 +80,10 @@ Rules and good habits:
   TypeScript's check against `Record<string, unknown>` (error TS2344).
 - **Collection names:** lower-case letters, digits, `-` or `_`, starting with a letter (up to 41
   characters), e.g. `'shapes'`, `'my-items'`. Anything else throws while rendering.
+- **Records only your app's admins may write:** start the name with `admin-`, e.g. `'admin-prices'`.
+  For anyone else `add`, `update` and `remove` fail, even on a record they own (ADR 0019). In every other
+  collection anyone signed in can add a record, even if your app hides the button, so use `admin-` for
+  prices, purchases and results. Who can read them still depends on `visibility`.
 - **Show "Change" and "Remove" only when you may:** `record.isMine || me?.isAppAdmin`
   (`me = useCurrentUser()`).
 - **Without sign-in** (tests, the public showcase) records stay in this browser, and `ownerName` is

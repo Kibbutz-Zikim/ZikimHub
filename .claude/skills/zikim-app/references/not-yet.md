@@ -17,7 +17,8 @@ email or phone number: don't ask people for them.
 Use `useCollection(name)` to add, change and remove records, and `useRecords(name)` to show them
 (see `packages/sdk/CATALOG.md`). No SQL, no setup, and the access rules are built in: records are
 readable by all members unless added as `private`, and only their owner or your app's admins can
-change them. Don't connect to any other database or API, and don't store contact details or secrets
+change them. If only your app's admins should add records (prices, purchases, results), start the
+collection's name with `admin-`: hiding the button isn't enough. Don't connect to any other database or API, and don't store contact details or secrets
 in records.
 
 ### Loading data without lint errors

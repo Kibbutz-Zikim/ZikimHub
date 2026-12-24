@@ -25,3 +25,4 @@ To change a decision, add a new ADR that supersedes the old one. Don't rewrite h
 | [0016](0016-admin-apps-and-developer-mode.md) | Built-in admin apps and developer mode                       | Accepted |
 | [0017](0017-github-pages-and-moving-later.md) | GitHub Pages for now, and how we'd move later                | Accepted |
 | [0018](0018-charge-approval-and-numbers.md)   | Charge approval and charge numbers                           | Accepted |
+| [0019](0019-admin-only-collections.md)        | Admin-only collections                                       | Accepted |

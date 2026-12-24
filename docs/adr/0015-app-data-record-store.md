@@ -1,6 +1,6 @@
 # 0015 — App data: a shared record store first, per-app schemas later
 
-**Status:** Accepted (2026-12-21). Amends ADR 0010's "each app's tables are in its own schema (`app_<slug>`)" for the hackathon period.
+**Status:** Accepted (2026-12-21). Amends ADR 0010's "each app's tables are in its own schema (`app_<slug>`)" for the hackathon period. Extended by [ADR 0019](0019-admin-only-collections.md): collections that only an app's admins can write.
 
 ## Context
 

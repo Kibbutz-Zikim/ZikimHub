@@ -81,6 +81,8 @@ export interface Collection<T extends RecordData = RecordData> {
 
 const NAME = /^[a-z][a-z0-9_-]{0,40}$/;
 const MAX_BYTES = 16_000;
+/** In collections named like this, only the app's admins can write (ADR 0019). */
+const ADMIN_ONLY = /^admin-/;
 
 function checkData(data: RecordData): void {
   if (data === null || typeof data !== 'object' || Array.isArray(data)) {
@@ -215,6 +217,9 @@ const fallbacks = new Map<string, DataBackend>();
 /**
  * One collection of your app's records, e.g. `useCollection<Fruit>('fruit')`. Each record belongs to
  * the person who added it; everyone signed in can read it unless you add it as `private`.
+ *
+ * Start the name with `admin-`, e.g. `useCollection<Price>('admin-prices')`, for records that only
+ * your app's admins can add, change or remove. Use it for anything people must be able to trust.
  */
 export function useCollection<T extends RecordData = RecordData>(name: string): Collection<T> {
   const app = useContext(AppContext);
@@ -235,23 +240,31 @@ export function useCollection<T extends RecordData = RecordData>(name: string): 
     fallbacks.set(userKey, backend);
   }
   const b = backend;
+  const isAppAdmin = user !== null && (user.isHubAdmin || user.appAdminOf.includes(slug));
+  const refused = ADMIN_ONLY.test(name) && !isAppAdmin;
 
-  return useMemo<Collection<T>>(
-    () => ({
+  return useMemo<Collection<T>>(() => {
+    // The database refuses too. Doing it here makes tests and the local stand-in behave the same.
+    const refuse = () =>
+      Promise.reject(
+        new Error(`Only this app's admins can add, change or remove records in "${name}".`),
+      );
+    return {
       list: (options = {}) => b.list(slug, name, options) as Promise<AppRecord<T>[]>,
       get: (id) => b.get(slug, name, id) as Promise<AppRecord<T> | null>,
       add: (data, options) => {
         checkData(data);
+        if (refused) return refuse();
         return b.add(slug, name, data, options?.visibility ?? 'members') as Promise<AppRecord<T>>;
       },
       update: (id, data) => {
         checkData(data);
+        if (refused) return refuse();
         return b.update(slug, name, id, data) as Promise<AppRecord<T>>;
       },
-      remove: (id) => b.remove(slug, name, id),
-    }),
-    [b, slug, name],
-  );
+      remove: (id) => (refused ? refuse() : b.remove(slug, name, id)),
+    };
+  }, [b, slug, name, refused]);
 }
 
 export type RecordsState<T extends RecordData> =
