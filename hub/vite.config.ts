@@ -17,7 +17,7 @@ export default defineConfig(({ command, mode }) => {
       // Installable app (PWA): home-screen icon, opens full screen, starts offline (ADR 0002).
       VitePWA({
         registerType: 'autoUpdate',
-        injectRegister: false, // registered in src/main.tsx
+        injectRegister: false, // registered in src/keepUpToDate.ts
         includeAssets: ['brand/zikim-mark.svg', 'icons/apple-touch-icon.png'],
         manifest: {
           name: 'זיקים שלנו',
@@ -45,6 +45,10 @@ export default defineConfig(({ command, mode }) => {
           // Cache the app itself so it opens offline; never cache data (Supabase is another origin).
           globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
           navigateFallback: 'index.html',
+          // Needed because of `injectRegister: false`: without them, a new version waits until every
+          // open copy of the app is closed, and reloading doesn't help.
+          skipWaiting: true,
+          clientsClaim: true,
           cleanupOutdatedCaches: true,
           maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         },
