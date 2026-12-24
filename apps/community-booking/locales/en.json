@@ -355,5 +355,23 @@
     "remove": "Remove closure",
     "removeTitle": "Remove this closure?",
     "removeMessage": "People will be able to book this time again."
+  },
+  "reminders": {
+    "title": "Reminders",
+    "failed": "We couldn’t check for reminders.",
+    "answer": "Answer",
+    "calendar": "Open calendar",
+    "mine": {
+      "today": "Your booking is today, {{hours}}",
+      "tomorrow": "Your booking is tomorrow, {{hours}}"
+    },
+    "waiting_one": "1 request is waiting for an answer",
+    "waiting_other": "{{count}} requests are waiting for an answer",
+    "managed": {
+      "today_one": "1 booking today",
+      "today_other": "{{count}} bookings today",
+      "tomorrow_one": "1 booking tomorrow",
+      "tomorrow_other": "{{count}} bookings tomorrow"
+    }
   }
 }

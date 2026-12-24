@@ -357,5 +357,26 @@
     "remove": "Remover fechamento",
     "removeTitle": "Remover este fechamento?",
     "removeMessage": "Será possível reservar de novo neste horário."
+  },
+  "reminders": {
+    "title": "Lembretes",
+    "failed": "Não conseguimos verificar se há lembretes.",
+    "answer": "Responder",
+    "calendar": "Abrir calendário",
+    "mine": {
+      "today": "Sua reserva é hoje, {{hours}}",
+      "tomorrow": "Sua reserva é amanhã, {{hours}}"
+    },
+    "waiting_one": "1 pedido espera resposta",
+    "waiting_many": "{{count}} pedidos esperam resposta",
+    "waiting_other": "{{count}} pedidos esperam resposta",
+    "managed": {
+      "today_one": "1 reserva hoje",
+      "today_many": "{{count}} reservas hoje",
+      "today_other": "{{count}} reservas hoje",
+      "tomorrow_one": "1 reserva amanhã",
+      "tomorrow_many": "{{count}} reservas amanhã",
+      "tomorrow_other": "{{count}} reservas amanhã"
+    }
   }
 }

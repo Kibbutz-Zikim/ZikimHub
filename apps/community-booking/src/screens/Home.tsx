@@ -13,6 +13,7 @@ import {
 import type { ScreenProps } from '../index';
 import { isolate } from '../parts';
 import { canCreateService } from '../permissions';
+import { RemindersCard } from './RemindersCard';
 
 export function Home({ context, services, go }: Omit<ScreenProps, 'onBack'>) {
   const { t } = useAppT();
@@ -39,6 +40,7 @@ export function Home({ context, services, go }: Omit<ScreenProps, 'onBack'>) {
       ) : (
         <Text c="dimmed">{t('home.guest')}</Text>
       )}
+      {me && <RemindersCard {...{ context, services, go }} />}
       {active.length === 0 ? (
         <StateMessage
           icon="📅"

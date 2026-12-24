@@ -101,7 +101,13 @@ function Screen({
       );
     case 'manage':
       return service && canManageService(service, me) ? (
-        <ManageService {...props} service={service} tab={view.tab} onChanged={reloadServices} />
+        <ManageService
+          {...props}
+          service={service}
+          tab={view.tab}
+          date={view.date}
+          onChanged={reloadServices}
+        />
       ) : (
         <Closed onBack={onBack} />
       );

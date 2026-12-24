@@ -30,9 +30,10 @@ type Props = ScreenProps & { service: ServiceRecord };
 /** For the service's manager only; `Screen` checks before opening it. */
 export function ManageService({
   tab = 'list',
+  date,
   onChanged,
   ...props
-}: Props & { tab?: ManageTab; onChanged: () => void }) {
+}: Props & { tab?: ManageTab; date?: string; onChanged: () => void }) {
   const { service, onBack } = props;
   const { t } = useAppT();
   return (
@@ -58,7 +59,7 @@ export function ManageService({
           <Requests {...props} />
         </Tabs.Panel>
         <Tabs.Panel value="calendar">
-          <BookingCalendar {...props} />
+          <BookingCalendar {...props} firstDate={date} />
         </Tabs.Panel>
         <Tabs.Panel value="settings">
           <SettingsHome {...props} onChanged={onChanged} />
@@ -162,13 +163,13 @@ function Requests({ context, service, go }: Props) {
   );
 }
 
-function BookingCalendar({ context, service, go }: Props) {
+function BookingCalendar({ context, service, go, firstDate }: Props & { firstDate?: string }) {
   const { t } = useAppT();
   const format = useFormat();
   const when = useWhen();
   const today = dateOf(nowInIsrael());
-  const [date, setDate] = useState(today);
-  const [month, setMonth] = useState(monthOf(today));
+  const [date, setDate] = useState(firstDate ?? today);
+  const [month, setMonth] = useState(monthOf(date));
   const times = useServiceTimes(context, service.id, month);
 
   const onDay = (day: string) =>

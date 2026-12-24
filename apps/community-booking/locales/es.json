@@ -357,5 +357,26 @@
     "remove": "Quitar cierre",
     "removeTitle": "¿Quitar este cierre?",
     "removeMessage": "Se podrá volver a reservar en este horario."
+  },
+  "reminders": {
+    "title": "Recordatorios",
+    "failed": "No pudimos comprobar si hay recordatorios.",
+    "answer": "Responder",
+    "calendar": "Abrir calendario",
+    "mine": {
+      "today": "Tu reserva es hoy, {{hours}}",
+      "tomorrow": "Tu reserva es mañana, {{hours}}"
+    },
+    "waiting_one": "1 solicitud espera respuesta",
+    "waiting_many": "{{count}} solicitudes esperan respuesta",
+    "waiting_other": "{{count}} solicitudes esperan respuesta",
+    "managed": {
+      "today_one": "1 reserva hoy",
+      "today_many": "{{count}} reservas hoy",
+      "today_other": "{{count}} reservas hoy",
+      "tomorrow_one": "1 reserva mañana",
+      "tomorrow_many": "{{count}} reservas mañana",
+      "tomorrow_other": "{{count}} reservas mañana"
+    }
   }
 }

@@ -128,6 +128,20 @@ describe('home', () => {
 });
 
 describe('a resident', () => {
+  it('is reminded of a booking tomorrow', async () => {
+    const hall = await person('manager-1', true).store.services.add({ ...HALL, approval: 'auto' });
+    const start = '2026-12-25T20:00';
+    await requestBooking(person('u1'), hall.id, { ...PARTY, start, end: '2026-12-26T01:00' }, 'en');
+    const { unmount } = await renderApp(RESIDENT);
+    expect(
+      await screen.findByText('Your booking is tomorrow, 8:00 PM to 1:00 AM the next day'),
+    ).toBeVisible();
+    unmount();
+    await renderApp(NEIGHBOUR);
+    expect(await screen.findByRole('button', { name: /Test hall/ })).toBeVisible();
+    expect(screen.queryByText('Reminders')).toBeNull();
+  });
+
   it('asks for the hall past midnight and sees it waiting', async () => {
     await person('manager-1', true).store.services.add(HALL);
     await renderApp(RESIDENT);
@@ -271,6 +285,20 @@ describe('a manager', () => {
     const [service] = await person('manager-1').store.services.list();
     expect(service?.data.name).toBe('Big hall');
   }, 20_000);
+
+  it('is reminded on the home screen, until every request is answered', async () => {
+    const { bookingId } = await hallWithRequest();
+    const { unmount } = await renderApp(MANAGER);
+    expect(await screen.findByText('1 request is waiting for an answer')).toBeVisible();
+    await press(/^Answer/);
+    expect(await screen.findByText('Tester u1')).toBeVisible();
+    unmount();
+
+    await approveBooking(person('manager-1', true), bookingId);
+    await renderApp(MANAGER);
+    expect(await screen.findByRole('button', { name: /Test hall/ })).toBeVisible();
+    expect(screen.queryByText('Reminders')).toBeNull();
+  });
 
   it('stops a service, and residents no longer see it', async () => {
     await person('manager-1', true).store.services.add(HALL);

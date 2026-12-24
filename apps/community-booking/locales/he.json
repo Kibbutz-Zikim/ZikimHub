@@ -359,5 +359,26 @@
     "remove": "להסיר סגירה",
     "removeTitle": "להסיר את הסגירה?",
     "removeMessage": "יהיה אפשר להזמין שוב במועד הזה."
+  },
+  "reminders": {
+    "title": "תזכורות",
+    "failed": "לא הצלחנו לבדוק אם יש תזכורות.",
+    "answer": "לענות",
+    "calendar": "ללוח",
+    "mine": {
+      "today": "ההזמנה שלך היום, {{hours}}",
+      "tomorrow": "ההזמנה שלך מחר, {{hours}}"
+    },
+    "waiting_one": "בקשה אחת מחכה לתשובה",
+    "waiting_two": "שתי בקשות מחכות לתשובה",
+    "waiting_other": "{{count}} בקשות מחכות לתשובה",
+    "managed": {
+      "today_one": "הזמנה אחת היום",
+      "today_two": "שתי הזמנות היום",
+      "today_other": "{{count}} הזמנות היום",
+      "tomorrow_one": "הזמנה אחת מחר",
+      "tomorrow_two": "שתי הזמנות מחר",
+      "tomorrow_other": "{{count}} הזמנות מחר"
+    }
   }
 }

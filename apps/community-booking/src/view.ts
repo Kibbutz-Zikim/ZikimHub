@@ -9,7 +9,7 @@ export type View =
   | { name: 'request'; serviceId: string; date: string; start?: string; end?: string }
   | { name: 'mine' }
   | { name: 'manageHome' }
-  | { name: 'manage'; serviceId: string; tab?: ManageTab }
+  | { name: 'manage'; serviceId: string; tab?: ManageTab; date?: string }
   | { name: 'settings'; serviceId: string; part: SettingsPart }
   | { name: 'manageBooking'; serviceId: string; bookingId: string }
   | { name: 'newService' };
