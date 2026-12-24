@@ -8,10 +8,10 @@
     "pt": "Reservar um espaço"
   },
   "description": {
-    "he": "לבדוק מתי פנוי ולהזמין",
-    "en": "Check what's free and book it",
-    "es": "Mira qué está libre y resérvalo",
-    "pt": "Veja o que está livre e reserve"
+    "he": "לבדוק מתי פנוי ולהזמין את המועדון, המגרש ועוד",
+    "en": "See what’s free and book the clubhouse, the court and more",
+    "es": "Mira qué está libre y reserva el club, la cancha y más",
+    "pt": "Veja o que está livre e reserve o salão, a quadra e mais"
   },
   "icon": "📅",
   "sdkVersion": "0.9.0",

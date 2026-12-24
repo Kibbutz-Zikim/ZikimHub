@@ -1,0 +1,371 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import {
+  approveBooking,
+  cancelAsManager,
+  cancelMyBooking,
+  rejectBooking,
+  requestBooking,
+  rescheduleBooking,
+  type Context,
+} from '../src/actions';
+import type { Service } from '../src/data';
+import type { BookingForm } from '../src/rules';
+import { COURT, HALL, booking, person } from './fixtures';
+
+const PARTY: BookingForm = {
+  start: '2026-12-31T20:00',
+  end: '2027-01-01T02:00',
+  eventType: 'Birthday',
+  participants: 30,
+};
+const GAME: BookingForm = {
+  start: '2026-12-25T09:00',
+  end: '2026-12-25T10:00',
+  eventType: '',
+  participants: null,
+};
+
+let resident: ReturnType<typeof person>;
+let neighbour: ReturnType<typeof person>;
+let manager: ReturnType<typeof person>;
+let otherManager: ReturnType<typeof person>;
+
+async function open(service: Service): Promise<string> {
+  return (await manager.store.services.add(service)).id;
+}
+
+async function book(who: Context, serviceId: string, form = PARTY): Promise<string> {
+  const result = await requestBooking(who, serviceId, form, 'en');
+  if (!result.ok) throw new Error(`Not booked: ${result.reason}`);
+  return result.booking.id;
+}
+
+const statusOf = async (id: string) => (await resident.store.bookings.get(id))?.data.status;
+const statuses = async () =>
+  (await resident.store.bookings.list({ order: 'oldest' })).map((b) => b.data.status);
+
+beforeEach(() => {
+  localStorage.clear();
+  // New people each time: the local store also remembers records in memory.
+  resident = person('u1');
+  neighbour = person('u2');
+  manager = person('manager-1', true);
+  otherManager = person('manager-2', true);
+});
+
+describe('asking for a time', () => {
+  it('waits for the manager, and keeps personal details out of the shared record', async () => {
+    const id = await book(resident, await open(HALL));
+    const record = await resident.store.bookings.get(id);
+    expect(record?.data.status).toBe('pending');
+    expect(JSON.stringify(record?.data)).not.toContain('Birthday');
+    const details = await resident.store.details.get(record!.data.detailsId);
+    expect(details).toMatchObject({
+      visibility: 'private',
+      data: { eventType: 'Birthday', participants: 30 },
+    });
+  });
+
+  it('lets a second person ask while the first is waiting, but not once approved', async () => {
+    const hall = await open(HALL);
+    const first = await book(resident, hall);
+    await book(neighbour, hall);
+    expect(await approveBooking(manager, first)).toMatchObject({ ok: true });
+    expect(await requestBooking(neighbour, hall, PARTY, 'en')).toEqual({
+      ok: false,
+      reason: 'taken',
+    });
+  });
+
+  it('sees a booking from last month that ends in this one', async () => {
+    const hall = await open(HALL);
+    await approveBooking(manager, await book(resident, hall));
+    const newYear = { ...PARTY, start: '2027-01-01T01:00', end: '2027-01-01T02:00' };
+    expect(await requestBooking(neighbour, hall, newYear, 'en')).toEqual({
+      ok: false,
+      reason: 'taken',
+    });
+  });
+
+  it('refuses guests, switched-off services, blocked times and missing answers', async () => {
+    const hall = await open(HALL);
+    expect(await requestBooking({ ...resident, me: null }, hall, PARTY, 'en')).toMatchObject({
+      reason: 'notAllowed',
+    });
+    expect(
+      await requestBooking(resident, await open({ ...HALL, active: false }), PARTY, 'en'),
+    ).toMatchObject({ reason: 'inactive' });
+    expect(await requestBooking(resident, hall, { ...PARTY, eventType: '' }, 'en')).toMatchObject({
+      reason: 'fields',
+    });
+    await manager.store.blocks.add({
+      serviceId: hall,
+      start: '2026-12-31T00:00',
+      end: '2027-01-01T00:00',
+      reason: '',
+      lang: 'en',
+    });
+    expect(await requestBooking(resident, hall, PARTY, 'en')).toMatchObject({ problem: 'blocked' });
+    expect(await statuses()).toEqual([]);
+  });
+
+  it('removes the details when the booking itself is not saved', async () => {
+    const hall = await open(HALL);
+    const { store } = resident;
+    const broken = {
+      ...store,
+      bookings: { ...store.bookings, add: () => Promise.reject(new Error('offline')) },
+    };
+    expect(await requestBooking({ ...resident, store: broken }, hall, PARTY, 'en')).toEqual({
+      ok: false,
+      reason: 'failed',
+    });
+    expect(await store.details.list()).toEqual([]);
+  });
+
+  it('never trusts a list that may be cut off', async () => {
+    const court = await open(COURT);
+    const { store } = resident;
+    const full = Array.from({ length: 500 }, (_, i) =>
+      booking('2026-12-26T09:00', '2026-12-26T10:00', { id: `b${i}`, serviceId: court }),
+    );
+    const crowded = {
+      ...store,
+      bookings: { ...store.bookings, list: () => Promise.resolve(full) },
+    };
+    expect(await requestBooking({ ...resident, store: crowded }, court, GAME, 'en')).toEqual({
+      ok: false,
+      reason: 'tooMany',
+    });
+  });
+});
+
+describe('automatic approval', () => {
+  it('approves a free slot at once, and the next one too', async () => {
+    const court = await open(COURT);
+    expect(await statusOf(await book(resident, court, GAME))).toBe('approved');
+    const next = { ...GAME, start: '2026-12-25T10:00', end: '2026-12-25T11:00' };
+    expect(await statusOf(await book(neighbour, court, next))).toBe('approved');
+  });
+
+  it('keeps exactly one when two people book together', async () => {
+    const court = await open(COURT);
+    const results = await Promise.all([
+      requestBooking(resident, court, GAME, 'en'),
+      requestBooking(neighbour, court, GAME, 'en'),
+    ]);
+    // Both were saved: neither saw the other beforehand.
+    expect((await statuses()).sort()).toEqual(['approved', 'cancelled']);
+    expect(results.filter((r) => r.ok)).toHaveLength(1);
+    expect(results.find((r) => !r.ok)).toEqual({ ok: false, reason: 'taken' });
+  });
+
+  it('does not leave a booking approved when it could not be checked', async () => {
+    const court = await open(COURT);
+    const { store } = resident;
+    let saved = false;
+    const flaky = {
+      ...store,
+      bookings: {
+        ...store.bookings,
+        add: (...args: Parameters<typeof store.bookings.add>) => {
+          saved = true;
+          return store.bookings.add(...args);
+        },
+        list: (...args: Parameters<typeof store.bookings.list>) =>
+          saved ? Promise.reject(new Error('offline')) : store.bookings.list(...args),
+      },
+    };
+    expect(await requestBooking({ ...resident, store: flaky }, court, GAME, 'en')).toEqual({
+      ok: false,
+      reason: 'failed',
+    });
+    expect(await statuses()).toEqual(['cancelled']);
+  });
+});
+
+describe('managing', () => {
+  it('is closed to residents and to the manager of another service', async () => {
+    const id = await book(resident, await open(HALL));
+    for (const who of [resident, otherManager, { ...manager, me: null }]) {
+      for (const act of [approveBooking, rejectBooking, cancelAsManager]) {
+        expect(await act(who, id)).toEqual({ ok: false, reason: 'notAllowed' });
+      }
+      expect(await rescheduleBooking(who, id, PARTY)).toEqual({ ok: false, reason: 'notAllowed' });
+    }
+    expect(await statusOf(id)).toBe('pending');
+  });
+
+  it('refuses to approve two bookings for the same time', async () => {
+    const hall = await open(HALL);
+    const [first, second] = [await book(resident, hall), await book(neighbour, hall)];
+    expect(await approveBooking(manager, first)).toMatchObject({ ok: true });
+    expect(await approveBooking(manager, second)).toEqual({ ok: false, reason: 'taken' });
+    expect(await statusOf(second)).toBe('pending');
+  });
+
+  it('goes back to waiting when a clash turns up right after approval', async () => {
+    const hall = await open(HALL);
+    const id = await book(resident, hall);
+    const { store } = manager;
+    const racing = {
+      ...store,
+      bookings: {
+        ...store.bookings,
+        update: async (...args: Parameters<typeof store.bookings.update>) => {
+          if (args[1].status === 'approved') {
+            await neighbour.store.bookings.add({
+              start: PARTY.start,
+              end: PARTY.end,
+              serviceId: hall,
+              detailsId: 'x',
+              month: '2026-12',
+              status: 'approved',
+            });
+          }
+          return store.bookings.update(...args);
+        },
+      },
+    };
+    expect(await approveBooking({ ...manager, store: racing }, id)).toEqual({
+      ok: false,
+      reason: 'taken',
+    });
+    expect(await statusOf(id)).toBe('pending');
+  });
+
+  it('refuses to approve a blocked time or one that has passed', async () => {
+    const hall = await open(HALL);
+    const id = await book(resident, hall);
+    expect(await approveBooking({ ...manager, now: () => PARTY.start }, id)).toEqual({
+      ok: false,
+      reason: 'tooLate',
+    });
+    await manager.store.blocks.add({
+      serviceId: hall,
+      start: PARTY.start,
+      end: PARTY.end,
+      reason: '',
+      lang: 'en',
+    });
+    expect(await approveBooking(manager, id)).toEqual({
+      ok: false,
+      reason: 'time',
+      problem: 'blocked',
+    });
+  });
+
+  it('rejects with a message, and a rejected booking stays rejected', async () => {
+    const id = await book(resident, await open(HALL));
+    expect(await rejectBooking(manager, id, { text: ' Sorry ', lang: 'en' })).toEqual({
+      ok: true,
+      noteFailed: false,
+    });
+    const { detailsId } = (await resident.store.bookings.get(id))!.data;
+    expect((await resident.store.details.get(detailsId))?.data).toMatchObject({
+      managerNote: 'Sorry',
+      eventType: 'Birthday',
+    });
+    expect(await approveBooking(manager, id)).toEqual({ ok: false, reason: 'tooLate' });
+    expect(await cancelMyBooking(resident, id)).toEqual({ ok: false, reason: 'tooLate' });
+  });
+
+  it('says when the change was made but the message was not saved', async () => {
+    const id = await book(resident, await open(HALL));
+    const { store } = manager;
+    const broken = {
+      ...store,
+      details: { ...store.details, update: () => Promise.reject(new Error('offline')) },
+    };
+    expect(
+      await rejectBooking({ ...manager, store: broken }, id, { text: 'Hi', lang: 'en' }),
+    ).toEqual({ ok: true, noteFailed: true });
+    expect(await statusOf(id)).toBe('rejected');
+  });
+});
+
+describe('moving a booking', () => {
+  const later = { start: '2027-01-02T20:00', end: '2027-01-03T01:00' };
+
+  it('keeps the status and the old time, and may overlap its own old time', async () => {
+    const id = await book(resident, await open(HALL));
+    await approveBooking(manager, id);
+    expect(
+      await rescheduleBooking(manager, id, { ...PARTY, end: '2027-01-01T01:00' }),
+    ).toMatchObject({ ok: true });
+    expect(await rescheduleBooking(manager, id, later)).toMatchObject({ ok: true });
+    expect((await resident.store.bookings.get(id))?.data).toMatchObject({
+      ...later,
+      month: '2027-01',
+      status: 'approved',
+      previousStart: PARTY.start,
+      previousEnd: '2027-01-01T01:00',
+    });
+  });
+
+  it('checks the new time like a new booking', async () => {
+    const hall = await open(HALL);
+    const id = await book(resident, hall);
+    await approveBooking(manager, await book(neighbour, hall, { ...PARTY, ...later }));
+    expect(await rescheduleBooking(manager, id, later)).toEqual({ ok: false, reason: 'taken' });
+    expect(
+      await rescheduleBooking(manager, id, { start: '2027-01-05T04:00', end: '2027-01-05T06:00' }),
+    ).toMatchObject({ problem: 'closed' });
+    await cancelMyBooking(resident, id);
+    expect(
+      await rescheduleBooking(manager, id, { start: '2027-01-06T10:00', end: '2027-01-06T12:00' }),
+    ).toEqual({ ok: false, reason: 'tooLate' });
+  });
+});
+
+describe('cancelling', () => {
+  it('is for your own bookings, and frees the time', async () => {
+    const court = await open(COURT);
+    const id = await book(resident, court, GAME);
+    expect(await cancelMyBooking(neighbour, id)).toEqual({ ok: false, reason: 'notAllowed' });
+    expect(await cancelMyBooking(resident, id)).toEqual({ ok: true });
+    expect(await statusOf(await book(neighbour, court, GAME))).toBe('approved');
+  });
+
+  it('is closed once the time has come, for managers too', async () => {
+    const id = await book(resident, await open(HALL));
+    await approveBooking(manager, id);
+    const now = () => PARTY.start;
+    expect(await cancelMyBooking({ ...resident, now }, id)).toEqual({
+      ok: false,
+      reason: 'tooLate',
+    });
+    expect(await cancelAsManager({ ...manager, now }, id)).toEqual({
+      ok: false,
+      reason: 'tooLate',
+    });
+  });
+});
+
+it('runs a third kind of service from its settings alone', async () => {
+  const settings: Service = {
+    ...HALL,
+    name: 'Test workshop',
+    timeMode: 'slots',
+    slotMinutes: 90,
+    allowOvernight: false,
+    weekly: [null, { open: '16:00', close: '19:00' }, null, null, null, null, null],
+    eventTypeField: 'optional',
+    participantsField: 'off',
+  };
+  const workshop = await open(settings);
+  const monday = {
+    start: '2026-12-28T17:30',
+    end: '2026-12-28T19:00',
+    eventType: '',
+    participants: 5,
+  };
+  const id = await book(resident, workshop, monday);
+  expect(await approveBooking(manager, id)).toMatchObject({ ok: true });
+  const { detailsId } = (await resident.store.bookings.get(id))!.data;
+  expect((await resident.store.details.get(detailsId))?.data.participants).toBeNull();
+  const sunday = { ...monday, start: '2026-12-27T17:30', end: '2026-12-27T19:00' };
+  expect(await requestBooking(resident, workshop, sunday, 'en')).toMatchObject({
+    problem: 'closed',
+  });
+});

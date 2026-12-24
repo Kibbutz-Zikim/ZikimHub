@@ -1,0 +1,269 @@
+/** The booking rules, as pure functions. They depend only on a service's settings, never on which service it is. */
+import type { AppRecord } from '@zikim/sdk';
+import type { Block, Booking, BookingRecord, BookingStatus, Service } from './data';
+import {
+  DAY_MINUTES,
+  addDays,
+  addMinutes,
+  dateOf,
+  isTime,
+  minutesBetween,
+  rangeFrom,
+  weekdayOf,
+  type TimeRange,
+} from './time';
+
+/** Back-to-back ranges (until 18:00, from 18:00) don't overlap. */
+export function overlaps(a: TimeRange, b: TimeRange): boolean {
+  return a.start < b.end && b.start < a.end;
+}
+
+// ---- Opening hours ----
+
+/** The opening hours that begin on this date. They may end on the next one. */
+export function openingOn(service: Service, date: string): TimeRange | null {
+  const hours = service.weekly[weekdayOf(date)];
+  return hours ? rangeFrom(date, hours.open, hours.close) : null;
+}
+
+/** Fully inside opening hours, including hours that began the evening before or run on into the next day's. */
+function isOpenDuring(service: Service, range: TimeRange): boolean {
+  let covered = range.start;
+  for (
+    let date = addDays(dateOf(range.start), -1);
+    date <= dateOf(range.end);
+    date = addDays(date, 1)
+  ) {
+    const open = openingOn(service, date);
+    if (open && open.start <= covered && open.end > covered) covered = open.end;
+  }
+  return covered >= range.end;
+}
+
+/** Crosses midnight. Ending exactly at midnight doesn't count. */
+function crossesMidnight(range: TimeRange): boolean {
+  return range.end > `${addDays(dateOf(range.start), 1)}T00:00`;
+}
+
+/** The fixed slots of the opening hours that begin on this date. */
+export function slotsOn(service: Service, date: string): TimeRange[] {
+  const open = openingOn(service, date);
+  if (!open) return [];
+  const slots: TimeRange[] = [];
+  for (let start = open.start; ;) {
+    const end = addMinutes(start, service.slotMinutes);
+    if (end > open.end) return slots;
+    const slot = { start, end };
+    if (service.allowOvernight || !crossesMidnight(slot)) slots.push(slot);
+    start = end;
+  }
+}
+
+function isSlot(service: Service, range: TimeRange): boolean {
+  const date = dateOf(range.start);
+  return [addDays(date, -1), date]
+    .flatMap((day) => slotsOn(service, day))
+    .some((slot) => slot.start === range.start && slot.end === range.end);
+}
+
+function isInDateRange(service: Service, date: string): boolean {
+  return (
+    (service.bookableFrom === null || date >= service.bookableFrom) &&
+    (service.bookableUntil === null || date <= service.bookableUntil)
+  );
+}
+
+// ---- Is this time allowed? ----
+
+export type TimeProblem =
+  'invalid' | 'past' | 'outsideDates' | 'overnight' | 'tooLong' | 'closed' | 'notASlot' | 'blocked';
+
+/** Everything about a time except other bookings. `null` means it's fine. */
+export function timeProblem(
+  service: Service,
+  range: TimeRange,
+  blocks: Block[],
+  now: string,
+): TimeProblem | null {
+  if (!isTime(range.start) || !isTime(range.end) || range.end <= range.start) return 'invalid';
+  if (range.start <= now) return 'past';
+  if (!isInDateRange(service, dateOf(range.start))) return 'outsideDates';
+  if (!service.allowOvernight && crossesMidnight(range)) return 'overnight';
+  const minutes = minutesBetween(range.start, range.end);
+  if (minutes > DAY_MINUTES) return 'tooLong';
+  if (service.timeMode === 'free' && minutes > service.maxMinutes) return 'tooLong';
+  if (!isOpenDuring(service, range)) return 'closed';
+  if (service.timeMode === 'slots' && !isSlot(service, range)) return 'notASlot';
+  if (blocks.some((block) => overlaps(block, range))) return 'blocked';
+  return null;
+}
+
+/** Other bookings with this status at the same time. `ignoreId` is the booking being checked itself. */
+export function overlapping(
+  bookings: BookingRecord[],
+  range: TimeRange,
+  status: BookingStatus,
+  ignoreId?: string,
+): BookingRecord[] {
+  return bookings.filter(
+    (b) => b.id !== ignoreId && b.data.status === status && overlaps(b.data, range),
+  );
+}
+
+/** When two people booked the same time together, the earlier record stays; on a tie, the smaller ID. */
+export function isEarlier(
+  a: Pick<AppRecord, 'id' | 'createdAt'>,
+  b: Pick<AppRecord, 'id' | 'createdAt'>,
+): boolean {
+  const ms = Date.parse(a.createdAt) - Date.parse(b.createdAt);
+  if (ms !== 0) return ms < 0;
+  // The database is more precise than a millisecond.
+  if (a.createdAt !== b.createdAt) return a.createdAt < b.createdAt;
+  return a.id < b.id;
+}
+
+// ---- Statuses ----
+
+const NEXT: Record<BookingStatus, readonly BookingStatus[]> = {
+  pending: ['approved', 'rejected', 'cancelled'],
+  approved: ['cancelled'],
+  rejected: [],
+  cancelled: [],
+};
+
+export function canChangeStatus(from: BookingStatus, to: BookingStatus): boolean {
+  return NEXT[from].includes(to);
+}
+
+export function hasStarted(booking: Booking, now: string): boolean {
+  return booking.start <= now;
+}
+
+/** A request nobody answered in time. It's shown as such and can't be approved. */
+export function isExpired(booking: Booking, now: string): boolean {
+  return booking.status === 'pending' && hasStarted(booking, now);
+}
+
+/** Waiting or approved, and still ahead: can be cancelled or moved. */
+export function isUpcoming(booking: Booking, now: string): boolean {
+  return (
+    (booking.status === 'pending' || booking.status === 'approved') && !hasStarted(booking, now)
+  );
+}
+
+export function canResidentCancel(record: BookingRecord, now: string): boolean {
+  return record.isMine && isUpcoming(record.data, now);
+}
+
+// ---- The request form ----
+
+export type BookingForm = TimeRange & { eventType: string; participants: number | null };
+
+export type FieldProblem = 'eventType' | 'participants';
+
+export function fieldProblems(service: Service, form: BookingForm): FieldProblem[] {
+  const problems: FieldProblem[] = [];
+  if (service.eventTypeField === 'required' && !form.eventType.trim()) problems.push('eventType');
+  const { participants } = form;
+  const bad = participants !== null && !(Number.isInteger(participants) && participants > 0);
+  const missing = service.participantsField === 'required' && participants === null;
+  if (service.participantsField !== 'off' && (bad || missing)) problems.push('participants');
+  return problems;
+}
+
+// ---- What a day looks like ----
+
+export type SegmentKind = 'free' | 'pending' | 'taken' | 'blocked' | 'past';
+export type Segment = TimeRange & { kind: SegmentKind };
+
+/**
+ * A day's opening hours, cut into parts: the fixed slots, or stretches of time with the same state.
+ * It says what is taken, never by whom.
+ */
+export function daySegments(
+  service: Service,
+  date: string,
+  bookings: BookingRecord[],
+  blocks: Block[],
+  now: string,
+): Segment[] {
+  const open = openingOn(service, date);
+  if (!open) return [];
+  const kindOf = (range: TimeRange): SegmentKind => {
+    if (range.start <= now) return 'past';
+    if (!isInDateRange(service, dateOf(range.start))) return 'blocked';
+    if (blocks.some((b) => overlaps(b, range))) return 'blocked';
+    if (overlapping(bookings, range, 'approved').length > 0) return 'taken';
+    if (overlapping(bookings, range, 'pending').length > 0) return 'pending';
+    return 'free';
+  };
+  if (service.timeMode === 'slots') {
+    return slotsOn(service, date).map((slot) => ({ ...slot, kind: kindOf(slot) }));
+  }
+  // The first moment that can still be booked is the minute after now.
+  const cuts = new Set([open.start, open.end, addMinutes(now, 1), `${addDays(date, 1)}T00:00`]);
+  for (const { start, end } of [...blocks, ...bookings.map((b) => b.data)]) {
+    cuts.add(start);
+    cuts.add(end);
+  }
+  const times = [...cuts].filter((time) => time >= open.start && time <= open.end).sort();
+  const segments: Segment[] = [];
+  times.slice(1).forEach((end, i) => {
+    const start = times[i]!;
+    const kind = kindOf({ start, end });
+    const last = segments.at(-1);
+    if (last?.kind === kind) last.end = end;
+    else segments.push({ start, end, kind });
+  });
+  return segments;
+}
+
+export type DayState = {
+  state: 'free' | 'full' | 'closed' | 'unknown';
+  /** Someone is waiting for an answer about part of the day. */
+  hasPending: boolean;
+};
+
+/** `complete: false` means some bookings weren't loaded, so the day is never called free. */
+export function dayState(
+  service: Service,
+  date: string,
+  bookings: BookingRecord[],
+  blocks: Block[],
+  now: string,
+  complete = true,
+): DayState {
+  const kinds = new Set(
+    daySegments(service, date, bookings, blocks, now).map((segment) => segment.kind),
+  );
+  const hasPending = kinds.has('pending');
+  // A waiting request doesn't hold the time, so others may still ask for it.
+  if (kinds.has('free') || hasPending) return { state: complete ? 'free' : 'unknown', hasPending };
+  return { state: kinds.has('taken') ? 'full' : 'closed', hasPending };
+}
+
+// ---- Changes that touch existing bookings ----
+
+/** Upcoming bookings inside a new block. They aren't cancelled: the manager is shown the list first. */
+export function bookingsInBlock(
+  bookings: BookingRecord[],
+  block: TimeRange,
+  now: string,
+): BookingRecord[] {
+  return bookings.filter((b) => isUpcoming(b.data, now) && overlaps(b.data, block));
+}
+
+/** Upcoming bookings that were fine with the old settings and aren't with the new ones. */
+export function bookingsHurtByChange(
+  bookings: BookingRecord[],
+  before: Service,
+  after: Service,
+  now: string,
+): BookingRecord[] {
+  return bookings.filter(
+    ({ data }) =>
+      isUpcoming(data, now) &&
+      timeProblem(before, data, [], now) === null &&
+      timeProblem(after, data, [], now) !== null,
+  );
+}
