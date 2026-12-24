@@ -1,0 +1,447 @@
+{
+  "example": "Exemplo",
+  "edit": "Editar",
+  "me": "Eu",
+  "formerMember": "Alguém que não está mais cadastrado",
+  "saveFailed": "Não conseguimos salvar, e nada mudou. Verifique sua conexão com a internet e tente de novo.",
+  "day": {
+    "today": "Hoje",
+    "tomorrow": "Amanhã"
+  },
+  "kinds": {
+    "shop": "Mercadinho",
+    "clinic": "Posto de saúde",
+    "pool": "Piscina",
+    "post": "Correio",
+    "cafe": "Café",
+    "pub": "Bar",
+    "library": "Biblioteca",
+    "office": "Secretaria",
+    "other": "Outro lugar"
+  },
+  "load": {
+    "errorTitle": "Não conseguimos carregar as informações",
+    "errorMessage": "Verifique sua conexão com a internet e tente de novo.",
+    "retry": "Tentar de novo",
+    "old": "Não conseguimos atualizar. Estas informações podem estar desatualizadas."
+  },
+  "places": {
+    "title": "O que está aberto agora?",
+    "open": "Aberto",
+    "closed": "Fechado",
+    "until": "Até {{time}}",
+    "opensToday": "Abre hoje às {{time}}",
+    "opensTomorrow": "Abre amanhã às {{time}}",
+    "opensOn": "Abre {{day}} às {{time}}",
+    "noHours": "Ainda não sabemos quando abre",
+    "confirmed": "Horário conferido: {{when}}",
+    "stale": "⚠️ Horário conferido {{when}}. Confirme antes de ir.",
+    "staleManager": "⚠️ Horário conferido {{when}}. Vale conferir e confirmar.",
+    "showWeek": "Ver horários",
+    "hideWeek": "Ocultar horários",
+    "special": "Horário especial",
+    "edit": "Atualizar horários",
+    "confirm": "Os horários estão certos",
+    "emptyTitle": "Ainda não há horários",
+    "empty": "A equipe do mural vai adicioná-los em breve."
+  },
+  "events": {
+    "title": "Próximos eventos",
+    "today": "Hoje",
+    "week": "Esta semana",
+    "later": "Mais adiante",
+    "cancelled": "Cancelado",
+    "emptyTitle": "Ainda não há eventos próximos",
+    "view": "Como mostrar",
+    "list": "Lista",
+    "filterAudience": "Para quem",
+    "allAudiences": "Todos",
+    "noMatchTitle": "Nenhum evento assim no momento",
+    "showAll": "Ver todos os eventos ({{number}})",
+    "open": "Ver detalhes",
+    "signedUp": "✓ Inscrição feita",
+    "following": "🔔 Com avisos",
+    "filter": "🔎 Filtrar",
+    "hideFilter": "Fechar o filtro",
+    "stopFilter": "Mostrar tudo",
+    "dates": "🔁 {{number}} datas",
+    "calendar": "Por semana",
+    "filterType": "Categoria",
+    "allTypes": "Todas",
+    "noMatch": "Tente outra categoria ou outro público.",
+    "weekly": "🔁 Toda semana: {{day}}",
+    "empty": "Os novos eventos aparecerão aqui."
+  },
+  "notices": {
+    "title": "Avisos",
+    "important": "Aviso importante",
+    "by": "{{name}} · no mural até {{date}}",
+    "emptyTitle": "Nenhum aviso no momento",
+    "empty": "Os novos avisos aparecerão aqui.",
+    "noOther": "Nenhum outro aviso."
+  },
+  "form": {
+    "save": "Salvar alterações",
+    "noContactHelp": "Sem números de telefone nem e-mails.",
+    "noContact": "Há um telefone ou e-mail aqui. Retire-o para continuar.",
+    "titleMissing": "Escreva um título.",
+    "typeMissing": "Escolha uma categoria.",
+    "dayMissing": "Escolha uma data.",
+    "timeMissing": "Escolha um horário.",
+    "dayPassed": "Essa data já passou. Escolha uma mais adiante.",
+    "untilBefore": "O último dia deve ser depois do primeiro.",
+    "back": "Voltar ao mural"
+  },
+  "leave": {
+    "title": "Sair sem salvar?",
+    "message": "O que você preencheu aqui ainda não foi salvo.",
+    "stay": "Continuar editando",
+    "leave": "Sair sem salvar"
+  },
+  "eventForm": {
+    "edit": "Editar evento",
+    "what": "O que é?",
+    "title": "Nome do evento",
+    "titleMissing": "Escreva o nome do evento.",
+    "place": "Onde? (opcional)",
+    "details": "Mais detalhes (opcional)",
+    "when": "Quando?",
+    "day": "Data",
+    "from": "Começa às",
+    "to": "Termina às (opcional)",
+    "sameTime": "Termina no mesmo horário em que começa.",
+    "nextMorning": "Atenção: termina no dia seguinte, às {{time}}.",
+    "nextMorning_day": "Atenção: termina no dia seguinte, {{day}}, às {{time}}.",
+    "more": "Mais detalhes",
+    "signedUp": "Inscrições: {{people}}. Elas verão que ele foi removido.",
+    "until": "Último dia (opcional)",
+    "publish": "Publicar evento",
+    "removeTitle": "Adicionado por engano?",
+    "who": "Para quem é?",
+    "whoHelp": "Pode escolher vários. Se não escolher nada, é para todos.",
+    "signup": "Dá para se inscrever no mural",
+    "signupHelp": "Quem se inscreve vê um lembrete no dia anterior e qualquer mudança, então não é preciso escrever de novo no grupo.",
+    "type": "Categoria",
+    "firstDay": "Primeira data",
+    "repeats": {
+      "once": "Só uma vez",
+      "weekly": "Toda semana",
+      "dates": "Em várias datas"
+    },
+    "nextDay": "Data {{number}}",
+    "addDay": "Adicionar uma data",
+    "removeDay": "Remover",
+    "removeDayNumber": "Remover a data {{number}}",
+    "new": "Novo evento",
+    "copyHelp": "Os detalhes foram copiados do outro evento. Escolha uma nova data.",
+    "typeHelp": "Os moradores encontram eventos e recebem avisos por categoria.",
+    "host": "Quem organiza? (opcional)",
+    "hostHelp": "Uma pessoa ou um grupo, para saber com quem falar.",
+    "removeHelp": "Se só não vai acontecer, é melhor cancelar na página do evento, para que todos vejam. Exclua os que foram adicionados por engano."
+  },
+  "noticeForm": {
+    "edit": "Editar aviso",
+    "what": "Qual é o aviso?",
+    "title": "Título",
+    "details": "Mais detalhes (opcional)",
+    "until": "Mostrar até",
+    "untilHelp": "Depois dessa data, o aviso sai do mural.",
+    "important": "Importante: mostrar no topo do mural",
+    "publish": "Publicar aviso",
+    "new": "Novo aviso"
+  },
+  "placeForm": {
+    "new": "Novo lugar",
+    "edit": "Atualizar horários: {{name}}",
+    "what": "Qual lugar?",
+    "kind": "Tipo de lugar",
+    "name": "Outro nome (opcional)",
+    "nameNeeded": "Nome do lugar",
+    "nameHelp": "Por exemplo: Posto de saúde, enfermagem",
+    "nameMissing": "Escreva o nome do lugar.",
+    "note": "Uma observação fixa (opcional)",
+    "noteHelp": "Por exemplo: exames de sangue às segundas",
+    "week": "Uma semana normal",
+    "weekHelp": "Se fecha depois da meia-noite, basta escrever a hora de fechar.",
+    "openOn": "Abre: {{day}}",
+    "from": "Abre",
+    "to": "Fecha",
+    "addRange": "Adicionar mais horas nesse dia",
+    "removeRange": "Remover este horário",
+    "copyWeek": "Mesmos horários até quinta",
+    "timesMissing": "Escreva a hora de abrir e a de fechar.",
+    "specials": "Feriados e mudanças",
+    "specialsHelp": "Nestas datas, estes horários substituem os da semana normal.",
+    "specialFrom": "De",
+    "specialUntil": "Até (opcional)",
+    "specialOpen": "Aberto, mas em outros horários",
+    "specialNote": "Motivo (opcional)",
+    "specialAdd": "Adicionar feriado ou mudança",
+    "specialRemove": "Remover esta mudança",
+    "save": "Salvar horários"
+  },
+  "remove": {
+    "title": "Excluir",
+    "button": "Excluir do mural",
+    "askTitle": "Excluir do mural?",
+    "ask": "Não dá para desfazer.",
+    "confirm": "Excluir",
+    "keep": "Manter no mural"
+  },
+  "saved": {
+    "event": "Seu evento está no mural.",
+    "notice": "Seu aviso está no mural.",
+    "changed": "Suas alterações foram salvas.",
+    "cancelled": "O evento foi marcado como cancelado.",
+    "restored": "O evento vai acontecer, sim.",
+    "removed": "Foi excluído do mural.",
+    "hours": "Os horários foram salvos."
+  },
+  "summary": {
+    "button": "Preparar um resumo da semana",
+    "title": "Resumo da semana",
+    "label": "Texto para enviar",
+    "help": "Você pode mudar, copiar e colar no seu grupo de conversa.",
+    "copy": "Copiar o texto",
+    "copied": "Copiado. Agora cole no seu grupo.",
+    "failed": "Não foi possível copiar. Selecione o texto e copie.",
+    "heading": "Esta semana no kibutz",
+    "hours": "Mudanças de horário",
+    "nothing": "Não há eventos nem mudanças esta semana.",
+    "why": "Um texto pronto para colar no grupo, uma vez por semana."
+  },
+  "trial": {
+    "title": "Versão de teste",
+    "fill": "Preencher com exemplos",
+    "clear": "Remover os exemplos",
+    "message": "Preencha o mural com exemplos para testar e remova-os depois. Eles têm a palavra \"Exemplo\"."
+  },
+  "examples": {
+    "clinicNote": "Exames de sangue às segundas de manhã",
+    "cafeClosed": "Fechado para um evento particular",
+    "yoga": {
+      "title": "Aula de ioga",
+      "place": "O estúdio"
+    },
+    "kidsCafe": {
+      "title": "Café do jardim: café para os pais e artesanato para as crianças",
+      "place": "O gramado"
+    },
+    "babies": {
+      "title": "Encontro de pais e bebês",
+      "place": "A sala de atividades"
+    },
+    "fitness": {
+      "title": "Treino para jovens",
+      "place": "A quadra"
+    },
+    "market": {
+      "title": "Feira de verduras local",
+      "place": "A praça"
+    },
+    "lanterns": {
+      "title": "Caminhada com lanternas e fogueira",
+      "place": "O bosque",
+      "reason": "Por causa da chuva. A nova data será publicada aqui."
+    },
+    "barTalk": {
+      "title": "Noite no bar: uma história pessoal",
+      "place": "O bar",
+      "details": "Alguém convidado conta sua história, a gente ouve, e tem cerveja. Inscreva-se para sabermos quantas cadeiras preparar."
+    },
+    "party": {
+      "title": "Festa dos anos 80",
+      "place": "O clube"
+    },
+    "cleanup": {
+      "title": "Manhã de limpeza na praia",
+      "place": "Encontro no estacionamento",
+      "details": "Traga chapéu, água e sapatos fechados. Teremos luvas e sacos."
+    },
+    "macrame": {
+      "title": "Oficina de macramê para iniciantes",
+      "place": "O estúdio"
+    },
+    "talk": {
+      "title": "Café e palestra: as aves da nossa costa",
+      "place": "A biblioteca"
+    },
+    "water": {
+      "title": "Amanhã de manhã não haverá água",
+      "details": "Das 9:00 às 11:00, por causa de um conserto no cano principal."
+    },
+    "garden": {
+      "title": "A horta comunitária precisa de ajuda",
+      "details": "Nos encontramos na horta na sexta de manhã. Traga chapéu e água."
+    }
+  },
+  "types": {
+    "community": "Encontro",
+    "culture": "Cultura",
+    "party": "Festa",
+    "sport": "Esporte",
+    "craft": "Oficina",
+    "holiday": "Celebração",
+    "market": "Feira e comida",
+    "volunteer": "Voluntariado"
+  },
+  "audiences": {
+    "everyone": "Para todos",
+    "babies": "Bebês e pais",
+    "families": "Crianças e famílias",
+    "youth": "Jovens",
+    "adults": "Adultos",
+    "seniors": "Idosos",
+    "women": "Mulheres",
+    "men": "Homens"
+  },
+  "eventPage": {
+    "for": "Para: {{who}}",
+    "by": "Publicado por {{name}}",
+    "mine": "Publicado por você",
+    "over": "Este evento já passou.",
+    "gone": "Este evento não está mais no mural",
+    "goneHelp": "Alguém da equipe do mural o excluiu.",
+    "dates": "Próximas datas: {{dates}}",
+    "host": "Organização: {{name}}",
+    "edit": "Editar o evento",
+    "manage": "Gerenciar este evento",
+    "copy": "Copiar para um novo evento",
+    "cancel": "Cancelar o evento de {{day}}",
+    "cancelHelp": "Ele continua no mural, marcado como cancelado, e quem se inscreveu vê isso em \"Novidades para você\".",
+    "cancelOne": "Só esta data é cancelada; as outras continuam. Quem se inscreveu vê isso em \"Novidades para você\".",
+    "reason": "Por quê? (opcional)",
+    "confirmCancel": "Cancelar o evento",
+    "keep": "Não cancelar",
+    "restore": "Vai acontecer, sim: {{day}}",
+    "restoreHelp": "\"Cancelado\" é retirado, e quem se inscreveu vê isso em \"Novidades para você\"."
+  },
+  "forYou": {
+    "title": "Novidades para você",
+    "seen": "Já vi, pode ocultar",
+    "removed": "Removido",
+    "cancelled": "Cancelado",
+    "changed": "Mudou",
+    "soon": "Lembrete",
+    "new": "Novo evento",
+    "changes": {
+      "time": "O horário ou a data mudou.",
+      "place": "O lugar mudou: {{place}}",
+      "status": "Vai acontecer, sim.",
+      "dates": "As datas mudaram."
+    },
+    "toCalendar": "Adicionar ao meu calendário ({{number}})",
+    "calendarHelp": "Eventos que você pediu e que ainda não estão no seu calendário ou mudaram de horário.",
+    "inCalendar": "Se já está no seu calendário, apague lá o registro antigo: o calendário não se atualiza sozinho."
+  },
+  "calendar": {
+    "week": "{{from}} – {{until}}",
+    "previous": "Semana anterior",
+    "next": "Próxima semana",
+    "thisWeek": "Voltar para esta semana",
+    "legend": "Categorias desta semana",
+    "none": "Sem eventos"
+  },
+  "calendarFile": {
+    "also": "Oferecer para adicionar ao meu calendário",
+    "reminder": "Quando lembrar?",
+    "remind": {
+      "hour": "1 hora antes",
+      "twoHours": "2 horas antes",
+      "day": "1 dia antes",
+      "none": "Sem lembrete"
+    },
+    "button": "Adicionar ao calendário",
+    "opened": "Se o calendário não abriu, abra o arquivo baixado. O calendário não se atualiza sozinho: as mudanças aparecem no mural.",
+    "count": "Eventos enviados ao seu calendário: {{number}}. Se não abriu, abra o arquivo baixado.",
+    "offer": "Adicionar também ao seu calendário?",
+    "google": "Google Agenda",
+    "other": "Calendário do iPhone ou PC",
+    "help": "Aparece um botão que adiciona seus eventos ao seu calendário. Ele avisa mesmo com o mural fechado."
+  },
+  "categories": {
+    "title": "Mais como este",
+    "help": "Escolha uma categoria uma vez, e os novos eventos dela aparecem no topo do seu mural.",
+    "subscribe": "Receber avisos: {{name}}",
+    "stop": "✓ Recebendo avisos: {{name}} · Parar",
+    "done": "Agora você recebe avisos de {{name}}.",
+    "stopped": "Você não recebe mais avisos de {{name}}. Os eventos que já estão no seu calendário continuam lá."
+  },
+  "signup": {
+    "title": "Inscrição",
+    "updatesTitle": "Avisos sobre este evento",
+    "which": "Para quais datas?",
+    "one": "Só {{day}}",
+    "every": "Todas as vezes",
+    "everyInstead": "Quero me inscrever em todas as vezes",
+    "howMany": "Quantas pessoas vão?",
+    "button": "Quero me inscrever",
+    "privacy": "Seu nome e o número de pessoas aparecerão aqui para todos que usam o mural.",
+    "onlyUpdates": "Só receber avisos, sem inscrição",
+    "updates": "Receber avisos do evento",
+    "private": "Os avisos são privados: seu nome não aparecerá no evento.",
+    "done": "Inscrição feita: {{people}}",
+    "doneEvery": "Inscrição feita para todas as vezes: {{people}}",
+    "following": "Você recebe avisos sobre este evento.",
+    "doneHelp": "O mural vai mostrar um lembrete no dia anterior e qualquer mudança de horário ou lugar.",
+    "total": "Vão: {{people}}",
+    "nobody": "Ninguém se inscreveu ainda.",
+    "cancel": "Cancelar minha inscrição",
+    "stop": "Parar de receber avisos",
+    "left": "Cancelado. Se o evento já está no seu calendário, apague-o lá.",
+    "fewer": "Uma pessoa a menos",
+    "more": "Uma pessoa a mais",
+    "change": "Atualizar o número de pessoas",
+    "changed": "O número de pessoas foi atualizado.",
+    "away": "Inscrição feita para todas as vezes, menos {{day}}.",
+    "skip": "Não posso ir em {{day}}",
+    "skipped": "Anotado: você não vai em {{day}}. Sua inscrição continua nas outras datas.",
+    "comeAfterAll": "Posso ir em {{day}}, sim",
+    "cancelEvery": "Cancelar todas as minhas datas",
+    "people_one": "{{count}} pessoa",
+    "people_many": "{{count}} pessoas",
+    "people_other": "{{count}} pessoas"
+  },
+  "subscriptions": {
+    "button": "Escolher avisos",
+    "title": "Meus avisos",
+    "help": "Escolha uma vez o que interessa. Eventos novos, lembretes e mudanças aparecem no topo do mural, em \"Novidades para você\". Cada escolha é salva na hora.",
+    "types": "Por categoria",
+    "audiences": "Por público",
+    "calendar": "Meu calendário",
+    "events": "Meus eventos",
+    "done": "Pronto, voltar ao mural",
+    "privacy": "É privado: só você e a equipe do mural podem ver.",
+    "again": "Adicionar de novo todos os eventos ao calendário",
+    "againHelp": "Se o calendário não abriu ou em um telefone novo. O que já está no calendário pode aparecer duas vezes."
+  },
+  "manage": {
+    "title": "Gerenciar o mural",
+    "onlyManagers": "Só a equipe do mural vê esta parte.",
+    "addEvent": "Adicionar um evento",
+    "open": "Todas as opções de gestão",
+    "ask": "Quer publicar algo? Fale com alguém da equipe do mural.",
+    "add": "Adicionar ao mural",
+    "newEvent": "Novo evento",
+    "newEventHelp": "Uma vez, toda semana ou em várias datas.",
+    "newNotice": "Novo aviso",
+    "newPlace": "Lugar e horário",
+    "events": "Eventos no mural",
+    "noEvents": "Adicione o primeiro evento aqui em cima.",
+    "copy": "Copiar",
+    "showAll": "Ver tudo ({{number}})",
+    "showOver": "Eventos passados ({{number}})",
+    "hideOver": "Ocultar eventos passados",
+    "showOld": "Avisos passados ({{number}})",
+    "hideOld": "Ocultar avisos passados",
+    "places": "Horários",
+    "noPlaces": "Ainda não há lugares no mural."
+  },
+  "share": {
+    "button": "Compartilhar o evento",
+    "signup": "Detalhes e inscrição no mural comunitário de eventos e atividades:",
+    "details": "Detalhes no mural comunitário de eventos e atividades:",
+    "copied": "Copiado. Agora cole em uma mensagem.",
+    "failed": "Não foi possível copiar. Tente de novo."
+  }
+}

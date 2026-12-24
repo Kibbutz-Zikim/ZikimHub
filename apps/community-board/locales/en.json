@@ -1,0 +1,446 @@
+{
+  "example": "Example",
+  "edit": "Edit",
+  "me": "Me",
+  "formerMember": "Someone no longer registered",
+  "saveFailed": "We couldn't save, and nothing was changed. Check your internet connection and try again.",
+  "day": {
+    "today": "Today",
+    "tomorrow": "Tomorrow"
+  },
+  "kinds": {
+    "shop": "Shop",
+    "clinic": "Clinic",
+    "pool": "Pool",
+    "post": "Post office",
+    "cafe": "Café",
+    "pub": "Pub",
+    "library": "Library",
+    "office": "Office",
+    "other": "Another place"
+  },
+  "load": {
+    "errorTitle": "We couldn't load this",
+    "errorMessage": "Check your internet connection and try again.",
+    "retry": "Try again",
+    "old": "We couldn't refresh. This information may be out of date."
+  },
+  "places": {
+    "title": "What's open now?",
+    "open": "Open",
+    "closed": "Closed",
+    "until": "Until {{time}}",
+    "opensToday": "Opens today at {{time}}",
+    "opensTomorrow": "Opens tomorrow at {{time}}",
+    "opensOn": "Opens {{day}} at {{time}}",
+    "noHours": "We don't know yet when it opens",
+    "confirmed": "Hours checked: {{when}}",
+    "stale": "⚠️ Hours last checked {{when}}. Make sure before you go.",
+    "staleManager": "⚠️ Hours last checked {{when}}. Please check and confirm them.",
+    "showWeek": "All hours",
+    "hideWeek": "Hide hours",
+    "special": "Special hours",
+    "edit": "Update hours",
+    "confirm": "Hours are right",
+    "emptyTitle": "No opening hours yet",
+    "empty": "The board managers will add them soon."
+  },
+  "events": {
+    "title": "Coming up",
+    "today": "Today",
+    "week": "This week",
+    "later": "Later",
+    "cancelled": "Cancelled",
+    "emptyTitle": "Nothing coming up yet",
+    "view": "How to show them",
+    "list": "List",
+    "filterAudience": "Who it's for",
+    "allAudiences": "Everyone",
+    "noMatchTitle": "No events like that right now",
+    "showAll": "Show all events ({{number}})",
+    "open": "Details",
+    "signedUp": "✓ Signed up",
+    "following": "🔔 Getting updates",
+    "filter": "🔎 Filter",
+    "hideFilter": "Close the filter",
+    "stopFilter": "Show everything",
+    "dates": "🔁 {{number}} dates",
+    "calendar": "By week",
+    "filterType": "Category",
+    "allTypes": "All",
+    "noMatch": "Try another category or another audience.",
+    "weekly": "🔁 Every {{day}}",
+    "empty": "New events will appear here."
+  },
+  "notices": {
+    "title": "Notices",
+    "important": "Important notice",
+    "by": "{{name}} · on the board until {{date}}",
+    "emptyTitle": "No notices right now",
+    "empty": "New notices will appear here.",
+    "noOther": "No other notices."
+  },
+  "form": {
+    "save": "Save changes",
+    "noContactHelp": "Please leave out phone numbers and emails.",
+    "noContact": "There's a phone number or email here. Take it out to continue.",
+    "titleMissing": "Write a title.",
+    "typeMissing": "Choose a category.",
+    "dayMissing": "Choose a date.",
+    "timeMissing": "Choose a time.",
+    "dayPassed": "This has already passed. Choose a later date.",
+    "untilBefore": "The last day must be after the first day.",
+    "back": "Back to the board"
+  },
+  "leave": {
+    "title": "Leave without saving?",
+    "message": "What you filled in here isn't saved yet.",
+    "stay": "Keep editing",
+    "leave": "Leave without saving"
+  },
+  "eventForm": {
+    "edit": "Edit event",
+    "what": "What is it?",
+    "title": "Name of the event",
+    "titleMissing": "Write the name of the event.",
+    "place": "Where? (optional)",
+    "details": "More details (optional)",
+    "when": "When?",
+    "day": "Date",
+    "from": "Starts at",
+    "to": "Ends at (optional)",
+    "sameTime": "It ends at the same time it starts.",
+    "nextMorning": "Note: it ends the next day, at {{time}}.",
+    "nextMorning_day": "Note: it ends the next day, {{day}}, at {{time}}.",
+    "more": "More details",
+    "signedUp": "Signed up: {{people}}. They will see that it was removed.",
+    "until": "Last day (optional)",
+    "publish": "Publish event",
+    "removeTitle": "Added by mistake?",
+    "who": "Who is it for?",
+    "whoHelp": "Choose as many as you like. If you choose nothing, it's for everyone.",
+    "signup": "People can sign up on the board",
+    "signupHelp": "People who sign up see a reminder the day before and any change, so you don't need to post again in the group.",
+    "type": "Category",
+    "firstDay": "First date",
+    "repeats": {
+      "once": "Just once",
+      "weekly": "Every week",
+      "dates": "On several dates"
+    },
+    "nextDay": "Date {{number}}",
+    "addDay": "Add a date",
+    "removeDay": "Remove",
+    "removeDayNumber": "Remove date {{number}}",
+    "new": "New event",
+    "copyHelp": "The details are copied from the other event. Choose a new date.",
+    "typeHelp": "Residents find events and get updates by category.",
+    "host": "Who organises it? (optional)",
+    "hostHelp": "A person or a group, so people know whom to ask.",
+    "removeHelp": "If it just isn't happening, cancel it on the event's page instead, so everyone sees that. Delete events that were added by mistake."
+  },
+  "noticeForm": {
+    "edit": "Edit notice",
+    "what": "What's the notice?",
+    "title": "Title",
+    "details": "More details (optional)",
+    "until": "Show until",
+    "untilHelp": "After this date the notice comes off the board.",
+    "important": "Important: show at the top of the board",
+    "publish": "Publish notice",
+    "new": "New notice"
+  },
+  "placeForm": {
+    "new": "New place",
+    "edit": "Update hours: {{name}}",
+    "what": "Which place?",
+    "kind": "Kind of place",
+    "name": "A different name (optional)",
+    "nameNeeded": "Name of the place",
+    "nameHelp": "For example: Clinic, nurse",
+    "nameMissing": "Write the name of the place.",
+    "note": "A regular note (optional)",
+    "noteHelp": "For example: blood tests on Mondays",
+    "week": "A regular week",
+    "weekHelp": "If it closes after midnight, just enter the closing time.",
+    "openOn": "Open on {{day}}",
+    "from": "Opens",
+    "to": "Closes",
+    "addRange": "Add more hours that day",
+    "removeRange": "Remove these hours",
+    "copyWeek": "Same hours until Thursday",
+    "timesMissing": "Enter an opening time and a closing time.",
+    "specials": "Holidays and changes",
+    "specialsHelp": "On these dates, these hours replace the regular week.",
+    "specialFrom": "From",
+    "specialUntil": "Until (optional)",
+    "specialOpen": "Open, but at different hours",
+    "specialNote": "Reason (optional)",
+    "specialAdd": "Add a holiday or change",
+    "specialRemove": "Remove this change",
+    "save": "Save hours"
+  },
+  "remove": {
+    "title": "Delete",
+    "button": "Delete from the board",
+    "askTitle": "Delete from the board?",
+    "ask": "This can't be undone.",
+    "confirm": "Delete",
+    "keep": "Keep it"
+  },
+  "saved": {
+    "event": "Your event is on the board.",
+    "notice": "Your notice is on the board.",
+    "changed": "Your changes are saved.",
+    "cancelled": "The event is marked as cancelled.",
+    "restored": "The event is back on.",
+    "removed": "It was deleted from the board.",
+    "hours": "The hours are saved."
+  },
+  "summary": {
+    "button": "Make a weekly summary to share",
+    "title": "Weekly summary",
+    "label": "Text to send",
+    "help": "Change it if you like, then copy it and paste it into your chat group.",
+    "copy": "Copy the text",
+    "copied": "Copied. Now paste it into your group.",
+    "failed": "Copying didn't work. Select the text and copy it yourself.",
+    "heading": "This week at the kibbutz",
+    "hours": "Changes to opening hours",
+    "nothing": "No events or changes this week.",
+    "why": "Text ready to paste into the group, once a week."
+  },
+  "trial": {
+    "title": "Trial version",
+    "fill": "Fill with examples",
+    "clear": "Remove the examples",
+    "message": "Fill the board with examples to try it out, and remove them later. They are marked \"Example\"."
+  },
+  "examples": {
+    "clinicNote": "Blood tests on Monday mornings",
+    "cafeClosed": "Closed for a private event",
+    "yoga": {
+      "title": "Yoga class",
+      "place": "The studio"
+    },
+    "kidsCafe": {
+      "title": "Garden café: coffee for parents, crafts for children",
+      "place": "The lawn"
+    },
+    "babies": {
+      "title": "Parents and babies meet-up",
+      "place": "The activity room"
+    },
+    "fitness": {
+      "title": "Fitness training for teens",
+      "place": "The sports court"
+    },
+    "market": {
+      "title": "Local vegetable market",
+      "place": "The square"
+    },
+    "lanterns": {
+      "title": "Lantern walk and campfire",
+      "place": "The grove",
+      "reason": "Because of the rain. A new date will be posted here."
+    },
+    "barTalk": {
+      "title": "Evening at the bar: a personal story",
+      "place": "The pub",
+      "details": "A guest tells a story, we listen, and there's beer. Please sign up so we know how many chairs to put out."
+    },
+    "party": {
+      "title": "1980s party",
+      "place": "The clubhouse"
+    },
+    "cleanup": {
+      "title": "Beach clean-up morning",
+      "place": "Meet at the car park",
+      "details": "Bring a hat, water and closed shoes. We'll have gloves and bags."
+    },
+    "macrame": {
+      "title": "Macramé workshop for beginners",
+      "place": "The studio"
+    },
+    "talk": {
+      "title": "Coffee and a talk: the birds of our coast",
+      "place": "The library"
+    },
+    "water": {
+      "title": "No water tomorrow morning",
+      "details": "From 9:00 to 11:00, while the main pipe is repaired."
+    },
+    "garden": {
+      "title": "The community garden needs a hand",
+      "details": "We meet at the garden on Friday morning. Bring a hat and water."
+    }
+  },
+  "types": {
+    "community": "Get-together",
+    "culture": "Culture",
+    "party": "Party",
+    "sport": "Sport",
+    "craft": "Workshop",
+    "holiday": "Holiday",
+    "market": "Market and food",
+    "volunteer": "Volunteering"
+  },
+  "audiences": {
+    "everyone": "Everyone",
+    "babies": "Babies and parents",
+    "families": "Children and families",
+    "youth": "Teens",
+    "adults": "Adults",
+    "seniors": "Seniors",
+    "women": "Women",
+    "men": "Men"
+  },
+  "eventPage": {
+    "for": "For: {{who}}",
+    "by": "Posted by {{name}}",
+    "mine": "Posted by you",
+    "over": "This event is over.",
+    "gone": "This event is no longer on the board",
+    "goneHelp": "One of the board managers deleted it.",
+    "dates": "Coming dates: {{dates}}",
+    "host": "Organised by {{name}}",
+    "edit": "Edit the event",
+    "manage": "Manage this event",
+    "copy": "Copy to a new event",
+    "cancel": "Cancel the event on {{day}}",
+    "cancelHelp": "It stays on the board, marked as cancelled, and people who signed up see it under \"New for you\".",
+    "cancelOne": "Only this date is cancelled; the others stay. People who signed up see it under \"New for you\".",
+    "reason": "Why? (optional)",
+    "confirmCancel": "Cancel the event",
+    "keep": "Don't cancel",
+    "restore": "It's on after all: {{day}}",
+    "restoreHelp": "\"Cancelled\" is taken off, and people who signed up see it under \"New for you\"."
+  },
+  "forYou": {
+    "title": "New for you",
+    "seen": "Got it, hide the news",
+    "removed": "Removed",
+    "cancelled": "Cancelled",
+    "changed": "Changed",
+    "soon": "Reminder",
+    "new": "New event",
+    "changes": {
+      "time": "The time has changed.",
+      "place": "The place has changed: {{place}}",
+      "status": "It's happening after all.",
+      "dates": "The dates have changed."
+    },
+    "toCalendar": "Add to my calendar ({{number}})",
+    "calendarHelp": "Events you asked for that aren't in your calendar yet, or whose time has changed.",
+    "inCalendar": "If it's already in your calendar, delete the old entry there: your calendar doesn't update by itself."
+  },
+  "calendar": {
+    "week": "{{from}} – {{until}}",
+    "previous": "Previous week",
+    "next": "Next week",
+    "thisWeek": "Back to this week",
+    "legend": "Categories this week",
+    "none": "No events"
+  },
+  "calendarFile": {
+    "also": "Offer to add them to my calendar",
+    "reminder": "When to remind you",
+    "remind": {
+      "hour": "1 hour before",
+      "twoHours": "2 hours before",
+      "day": "1 day before",
+      "none": "No reminder"
+    },
+    "button": "Add to calendar",
+    "opened": "If your calendar didn't open, open the file that was downloaded. Your calendar doesn't update by itself: changes appear on the board.",
+    "count": "Events sent to your calendar: {{number}}. If it didn't open, open the file that was downloaded.",
+    "offer": "Add it to your own calendar too?",
+    "google": "Google Calendar",
+    "other": "iPhone or computer calendar",
+    "help": "A button appears that adds your events to your calendar. It reminds you even when the board is closed."
+  },
+  "categories": {
+    "title": "More like this",
+    "help": "Choose a category once, and its new events appear at the top of your board.",
+    "subscribe": "Get updates: {{name}}",
+    "stop": "✓ Getting updates: {{name}} · Stop",
+    "done": "You now get updates about {{name}}.",
+    "stopped": "Updates about {{name}} have stopped. Events already in your calendar stay there."
+  },
+  "signup": {
+    "title": "Signing up",
+    "updatesTitle": "Updates about this event",
+    "which": "Which dates to sign up for",
+    "one": "Only {{day}}",
+    "every": "Every time",
+    "everyInstead": "Sign up for every time",
+    "howMany": "How many people are coming?",
+    "button": "Sign up",
+    "privacy": "Your name and the number of people will be shown here to everyone who uses the board.",
+    "onlyUpdates": "Only get updates, without signing up",
+    "updates": "Get updates about it",
+    "private": "Updates are private: your name won't appear on the event.",
+    "done": "You're signed up: {{people}}",
+    "doneEvery": "You're signed up for every time: {{people}}",
+    "following": "You're getting updates about this event.",
+    "doneHelp": "The board will show you a reminder the day before, and any change of time or place.",
+    "total": "Coming: {{people}}",
+    "nobody": "Nobody has signed up yet.",
+    "cancel": "Cancel my sign-up",
+    "stop": "Stop the updates",
+    "left": "Cancelled. If the event is already in your calendar, delete it there.",
+    "fewer": "One person fewer",
+    "more": "One person more",
+    "change": "Update the number of people",
+    "changed": "The number of people is updated.",
+    "away": "You're signed up for every time except {{day}}.",
+    "skip": "I can't come on {{day}}",
+    "skipped": "Noted: not coming on {{day}}. You're still signed up for the other times.",
+    "comeAfterAll": "I can come on {{day}} after all",
+    "cancelEvery": "Cancel my sign-up for every time",
+    "people_one": "{{count}} person",
+    "people_other": "{{count}} people"
+  },
+  "subscriptions": {
+    "button": "Choose updates",
+    "title": "My updates",
+    "help": "Choose once what interests you. New events, reminders and changes appear at the top of the board, under \"New for you\". Each choice is saved right away.",
+    "types": "By category",
+    "audiences": "By audience",
+    "calendar": "My calendar",
+    "events": "My events",
+    "done": "Done, back to the board",
+    "privacy": "This is private: only you and the board managers can see it.",
+    "again": "Add all events to the calendar again",
+    "againHelp": "If the calendar didn't open, or on a new phone. Events already in your calendar may appear twice."
+  },
+  "manage": {
+    "title": "Manage the board",
+    "onlyManagers": "Only board managers see this part.",
+    "addEvent": "Add an event",
+    "open": "All management options",
+    "ask": "Want something on the board? Ask one of the board managers.",
+    "add": "Add to the board",
+    "newEvent": "New event",
+    "newEventHelp": "Once, every week or on several dates.",
+    "newNotice": "New notice",
+    "newPlace": "Place and opening hours",
+    "events": "Events on the board",
+    "noEvents": "Add the first event above.",
+    "copy": "Copy",
+    "showAll": "Show all ({{number}})",
+    "showOver": "Past events ({{number}})",
+    "hideOver": "Hide past events",
+    "showOld": "Past notices ({{number}})",
+    "hideOld": "Hide past notices",
+    "places": "Opening hours",
+    "noPlaces": "No places on the board yet."
+  },
+  "share": {
+    "button": "Share the event",
+    "signup": "Details and sign-up on the community events and activities board:",
+    "details": "Details on the community events and activities board:",
+    "copied": "Copied. Now paste it into a message.",
+    "failed": "Copying didn't work. Try again."
+  }
+}
