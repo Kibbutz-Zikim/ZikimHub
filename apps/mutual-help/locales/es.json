@@ -1,0 +1,230 @@
+{
+  "back": "Volver",
+  "saveFailed": "No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.",
+  "kind": {
+    "home": "Arreglos en casa",
+    "ride": "Transporte",
+    "tech": "Teléfono y computadora",
+    "other": "Otra cosa"
+  },
+  "part": {
+    "any": "A cualquier hora",
+    "morning": "Mañana",
+    "afternoon": "Tarde",
+    "evening": "Noche"
+  },
+  "when": {
+    "today": "Hoy",
+    "tomorrow": "Mañana",
+    "flexible": "Cualquier día",
+    "date": "Otro día",
+    "dayAndPart": "{{day}}, {{part}}"
+  },
+  "home": {
+    "title": "Ayuda mutua",
+    "subtitle": "Vecinos que ayudan a vecinos",
+    "ask": "Pedir ayuda",
+    "askHint": "Arreglos, transporte, teléfono y más",
+    "volunteer": "Ser voluntario",
+    "volunteerHint": "Elige cómo y cuándo ayudar",
+    "volunteerEdit": "Mi voluntariado",
+    "volunteerEditHint": "Cambiar temas y horarios",
+    "helped_one": "Has ayudado una vez. ¡Gracias!",
+    "helped_other": "Has ayudado {{count}} veces. ¡Gracias!",
+    "admin": "⚙️ Administrar",
+    "adminCount_one": "⚙️ Administrar (1 necesita atención)",
+    "adminCount_other": "⚙️ Administrar ({{count}} necesitan atención)"
+  },
+  "notice": {
+    "sent": "Tu pedido está publicado. Aquí verás quién lo toma.",
+    "taken": "¡Gracias! Ya está en tu lista.",
+    "tooLate": "Alguien ya se ocupa de este pedido. Gracias por querer ayudar.",
+    "finished": "¡Bien hecho! Ya no está en la lista.",
+    "closed": "El pedido se eliminó.",
+    "volunteerSaved": "Guardado. Los pedidos para ti aparecerán arriba.",
+    "volunteerRemoved": "Se quitó al voluntario.",
+    "reopened": "El pedido volvió a la lista.",
+    "topicAdded": "Se añadió el tema.",
+    "thanked": "Se envió tu agradecimiento y el pedido se eliminó.",
+    "backup": "¡Gracias! Si cancelan, te preguntaremos aquí.",
+    "gaveBack": "Gracias por avisar. Volvió a la lista.",
+    "gaveToBackup": "Gracias por avisar. Ahora falta que el suplente confirme.",
+    "gaveBackLate": "Gracias por avisar. La fecha ya pasó; quien lo pidió podrá elegir otra.",
+    "confirmed": "¡Gracias! Quien lo pidió ya ve que vas a ir.",
+    "justTaken": "Espera, alguien acaba de ofrecerse. El pedido no se eliminó."
+  },
+  "loadError": {
+    "title": "No pudimos cargar los pedidos",
+    "message": "Revisa tu conexión a internet e inténtalo de nuevo.",
+    "retry": "Intentar de nuevo"
+  },
+  "card": {
+    "urgent": "Urgente",
+    "forOther": "Pedido para otra persona",
+    "formerMember": "Alguien que ya no está",
+    "forName": "Para {{name}}"
+  },
+  "mine": {
+    "title": "Mis pedidos",
+    "waiting": "⏳ Esperando a un voluntario",
+    "past": "⏳ La fecha ya pasó. ¿Aún necesitas ayuda?",
+    "taken": "🤝 Te ayudará: {{name}}",
+    "done": "✅ {{name}} marcó que ya está hecho. ¿Todo bien?",
+    "confirm": "Todo listo, eliminar",
+    "reopen": "Aún necesito ayuda",
+    "cancel": "Eliminar pedido",
+    "cancelled": "⏳ {{name}} no puede ir. Buscamos a otra persona.",
+    "replaced": "🤝 {{previous}} no puede ir. Irá en su lugar: {{name}}",
+    "advice": "Queda poco tiempo. Pregunta también a alguien que conozcas.",
+    "awaiting": "⏳ Falta que el suplente confirme: {{name}}",
+    "awaitingInstead": "⏳ {{previous}} no puede ir. Falta que el suplente confirme: {{name}}",
+    "newDay": "Elegir otro día",
+    "deleteYes": "Sí, eliminar"
+  },
+  "tasks": {
+    "title": "Lo que voy a hacer",
+    "done": "Hecho",
+    "giveBack": "No puedo, devolver a la lista",
+    "promoted": "{{name}} no puede ir. ¿Puedes ir tú?",
+    "soon": "Es muy pronto. Si no puedes, devuélvelo ahora para poder encontrar a alguien.",
+    "yourTurn": "Eres el suplente y te toca. ¿Puedes ir?",
+    "confirm": "Sí, voy",
+    "cannot": "No puedo"
+  },
+  "forMe": {
+    "title_one": "1 pedido para ti",
+    "title_other": "{{count}} pedidos para ti"
+  },
+  "board": {
+    "title": "Pedidos abiertos",
+    "others": "Otros pedidos abiertos",
+    "take": "Puedo ayudar",
+    "emptyTitle": "No hay pedidos abiertos",
+    "empty": "Cuando alguien pida ayuda, lo verás aquí.",
+    "show": "Ver pedidos abiertos ({{count}})"
+  },
+  "take": {
+    "title": "¿Tomar este pedido?",
+    "message": "{{name}} verá tu nombre y los demás ya no verán el pedido.",
+    "note": "¿Cuándo puedes ir? (opcional)",
+    "noteHint": "Por ejemplo: llego a las 17:00",
+    "confirm": "Sí, yo ayudo"
+  },
+  "ask": {
+    "title": "Pedir ayuda",
+    "step": "Paso {{step}} de {{total}}",
+    "kindTitle": "¿Con qué necesitas ayuda?",
+    "dayTitle": "¿Qué día?",
+    "partTitle": "¿A qué hora te viene bien?",
+    "dateLabel": "Fecha",
+    "dateError": "Elige hoy o una fecha posterior.",
+    "next": "Continuar",
+    "textTitle": "¿Qué necesitas?",
+    "textLabel": "Cuéntalo en pocas palabras",
+    "textError": "Escribe unas palabras para que sepan cómo ayudar.",
+    "example": {
+      "home": "Por ejemplo: cambiar una bombilla",
+      "ride": "Por ejemplo: ir a Ashkelon y volver",
+      "tech": "Por ejemplo: ayuda con WhatsApp",
+      "other": "Por ejemplo: recoger un paquete"
+    },
+    "urgent": "Es urgente",
+    "forOther": "Lo pido para otra persona",
+    "privacy": "Todos en la app pueden ver esto. No escribas teléfonos, códigos de puerta ni datos médicos.",
+    "emergency": "En una emergencia médica, llama al 101.",
+    "send": "Publicar pedido",
+    "behalfTitle": "Pedido para un residente",
+    "nameLabel": "¿Para quién es?",
+    "nameError": "Escribe un nombre para que el voluntario sepa a quién ayudar."
+  },
+  "volunteer": {
+    "title": "Ser voluntario",
+    "subtitle": "Los pedidos que coincidan aparecerán arriba.",
+    "kinds": "¿Cómo puedes ayudar?",
+    "days": "¿Qué días?",
+    "parts": "¿A qué horas?",
+    "private": "Solo los administradores ven tus horarios.",
+    "incomplete": "Elige al menos un tema, un día y un horario.",
+    "save": "Guardar",
+    "stop": "Dejar de ser voluntario",
+    "loadError": "No pudimos cargar lo que elegiste"
+  },
+  "admin": {
+    "title": "Administrar",
+    "subtitle": "Solo los administradores ven esta pantalla.",
+    "keep": "No, dejarlo",
+    "tab": {
+      "requests": "Pedidos",
+      "volunteers": "Voluntarios",
+      "topics": "Temas"
+    },
+    "addRequest": "Añadir pedido para un residente",
+    "waiting_one": "1 pedido necesita atención",
+    "waiting_other": "{{count}} pedidos necesitan atención",
+    "noRequests": "No hay pedidos ahora",
+    "state": {
+      "open": "⏳ Esperando a un voluntario",
+      "late": "⚠️ Sin voluntario, y queda poco tiempo o ya pasó",
+      "taken": "🤝 Lo tiene {{name}}",
+      "done": "✅ Hecho por {{name}}. Falta que el residente lo confirme.",
+      "cancelled": "⚠️ {{name}} canceló. Hace falta otra persona.",
+      "awaiting": "⏳ {{name}}, el suplente, aún no confirmó"
+    },
+    "reopen": "Devolver a la lista",
+    "delete": "Eliminar pedido",
+    "deleteTitle": "¿Eliminar este pedido?",
+    "deleteMessage": "\"{{text}}\" se eliminará para todos. No se puede deshacer.",
+    "volunteersError": "No pudimos cargar los voluntarios",
+    "noVolunteers": "Aún no hay voluntarios",
+    "invite": "Cualquier residente puede unirse desde la pantalla principal.",
+    "everyDay": "Todos los días",
+    "removeVolunteer": "Quitar voluntario",
+    "removeVolunteerTitle": "¿Quitar a este voluntario?",
+    "removeVolunteerMessage": "{{name}} dejará de recibir pedidos. Puede volver a unirse.",
+    "topics": {
+      "title": "Temas de ayuda",
+      "hint": "Un tema quitado no aparecerá en pedidos nuevos.",
+      "hidden": "quitado",
+      "hide": "Quitar",
+      "show": "Restaurar",
+      "hideName": "Quitar: {{name}}",
+      "showName": "Restaurar: {{name}}",
+      "addTitle": "Añadir un tema",
+      "icon": "Dibujo",
+      "iconHint": "Un emoji, como 🐕",
+      "name": "Nombre ({{language}})",
+      "nameOptional": "Nombre ({{language}}), opcional",
+      "nameError": "Escribe un nombre en hebreo.",
+      "add": "Añadir"
+    },
+    "backup": "🛟 Suplente: {{name}}",
+    "noBackup": "🛟 Sin suplente"
+  },
+  "thanks": {
+    "title": "Gracias recibidas",
+    "ask": "¿Dar las gracias a {{name}}?",
+    "hint": "El pedido se eliminará en cualquier caso.",
+    "thanks": "💛 ¡Muchas gracias!",
+    "saved": "🌟 ¡Me ayudaste mucho!",
+    "neighbour": "🏡 ¡Qué bien tener vecinos así!",
+    "skip": "Eliminar sin mensaje",
+    "from": {
+      "thanks": "💛 {{name}}: ¡Muchas gracias!",
+      "saved": "🌟 {{name}}: ¡Me ayudaste mucho!",
+      "neighbour": "🏡 {{name}}: ¡Qué bien tener vecinos así!"
+    }
+  },
+  "backup": {
+    "title": "Ser suplente",
+    "hint": "Alguien ya los tiene. Si no puede, preguntamos al suplente.",
+    "takenBy": "🤝 Lo tiene {{name}}",
+    "be": "Ser suplente",
+    "mine": "Soy suplente",
+    "explain": "Si {{name}} no puede ir, te preguntaremos aquí.",
+    "stop": "No puedo ser suplente"
+  },
+  "newDay": {
+    "title": "¿Para qué día?",
+    "message": "La fecha anterior ya pasó. Al elegir un día, el pedido vuelve a la lista."
+  }
+}

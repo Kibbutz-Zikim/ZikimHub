@@ -1,0 +1,230 @@
+{
+  "back": "Back",
+  "saveFailed": "That didn't save. Check your connection and try again.",
+  "kind": {
+    "home": "Home repairs",
+    "ride": "A ride",
+    "tech": "Phone and computer",
+    "other": "Something else"
+  },
+  "part": {
+    "any": "Any time",
+    "morning": "Morning",
+    "afternoon": "Afternoon",
+    "evening": "Evening"
+  },
+  "when": {
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "flexible": "Any day is fine",
+    "date": "Another day",
+    "dayAndPart": "{{day}}, {{part}}"
+  },
+  "home": {
+    "title": "Helping hands",
+    "subtitle": "Neighbours helping neighbours",
+    "ask": "Ask for help",
+    "askHint": "Repairs, rides, phones and more",
+    "volunteer": "Volunteer",
+    "volunteerHint": "Choose how and when to help",
+    "volunteerEdit": "My volunteering",
+    "volunteerEditHint": "Change topics and times",
+    "helped_one": "You've helped once. Thank you!",
+    "helped_other": "You've helped {{count}} times. Thank you!",
+    "admin": "⚙️ Manage",
+    "adminCount_one": "⚙️ Manage (1 needs attention)",
+    "adminCount_other": "⚙️ Manage ({{count}} need attention)"
+  },
+  "notice": {
+    "sent": "Your request is posted. You'll see here who takes it.",
+    "taken": "Thank you! It's now on your list.",
+    "tooLate": "Someone already took this one. Thank you for wanting to help.",
+    "finished": "Well done. It's off the list.",
+    "closed": "The request was deleted.",
+    "volunteerSaved": "Saved. Requests that suit you will appear at the top.",
+    "volunteerRemoved": "The volunteer was removed.",
+    "reopened": "The request is back on the board.",
+    "topicAdded": "The topic was added.",
+    "thanked": "Your thanks were sent, and the request was deleted.",
+    "backup": "Thank you! If they cancel, we'll ask you here.",
+    "gaveBack": "Thanks for telling us. It's back on the board.",
+    "gaveToBackup": "Thanks for telling us. Now it's up to the backup to confirm.",
+    "gaveBackLate": "Thanks for telling us. The day has passed, so whoever asked can choose a new one.",
+    "confirmed": "Thank you! Whoever asked can see that you're coming.",
+    "justTaken": "Wait, someone has just offered to help. The request wasn't deleted."
+  },
+  "loadError": {
+    "title": "We couldn't load the requests",
+    "message": "Check your internet connection and try again.",
+    "retry": "Try again"
+  },
+  "card": {
+    "urgent": "Urgent",
+    "forOther": "Asked for someone else",
+    "formerMember": "A former member",
+    "forName": "For {{name}}"
+  },
+  "mine": {
+    "title": "My requests",
+    "waiting": "⏳ Waiting for a volunteer",
+    "past": "⏳ The day has passed. Still need help?",
+    "taken": "🤝 Help found: {{name}}",
+    "done": "✅ {{name}} marked this as done. All sorted?",
+    "confirm": "All sorted, delete it",
+    "reopen": "I still need help",
+    "cancel": "Delete request",
+    "cancelled": "⏳ {{name}} can't make it. Looking for someone else.",
+    "replaced": "🤝 {{previous}} can't make it. Coming instead: {{name}}",
+    "advice": "Time is short. It's worth asking someone you know too.",
+    "awaiting": "⏳ Waiting for the backup to confirm: {{name}}",
+    "awaitingInstead": "⏳ {{previous}} can't make it. Waiting for the backup to confirm: {{name}}",
+    "newDay": "Choose a new day",
+    "deleteYes": "Yes, delete it"
+  },
+  "tasks": {
+    "title": "What I'm helping with",
+    "done": "Done",
+    "giveBack": "I can't make it, put it back",
+    "promoted": "{{name}} can't make it. Can you come instead?",
+    "soon": "This is very soon. If you can't make it, put it back now so there's time to find someone.",
+    "yourTurn": "You're the backup, and it's your turn. Can you come?",
+    "confirm": "Yes, I'm coming",
+    "cannot": "I can't make it"
+  },
+  "forMe": {
+    "title_one": "1 request suits you",
+    "title_other": "{{count}} requests suit you"
+  },
+  "board": {
+    "title": "Open requests",
+    "others": "Other open requests",
+    "take": "I can help",
+    "emptyTitle": "No open requests right now",
+    "empty": "When someone asks for help, you'll see it here.",
+    "show": "See open requests ({{count}})"
+  },
+  "take": {
+    "title": "Take this request?",
+    "message": "{{name}} will see your name, and others won't see the request any more.",
+    "note": "When can you come? (optional)",
+    "noteHint": "For example: I'll come at 17:00",
+    "confirm": "Yes, I'll help"
+  },
+  "ask": {
+    "title": "Ask for help",
+    "step": "Step {{step}} of {{total}}",
+    "kindTitle": "What do you need help with?",
+    "dayTitle": "Which day?",
+    "partTitle": "What time suits you?",
+    "dateLabel": "Date",
+    "dateError": "Choose today or a later date.",
+    "next": "Continue",
+    "textTitle": "What do you need?",
+    "textLabel": "A few words about it",
+    "textError": "Write a few words so people know how to help.",
+    "example": {
+      "home": "For example: change a light bulb",
+      "ride": "For example: a ride to Ashkelon and back",
+      "tech": "For example: help with WhatsApp",
+      "other": "For example: pick up a parcel"
+    },
+    "urgent": "It's urgent",
+    "forOther": "I'm asking for someone else",
+    "privacy": "Everyone in the app can see this. Don't write phone numbers, door codes or medical details.",
+    "emergency": "In a medical emergency, call 101.",
+    "send": "Post request",
+    "behalfTitle": "Request for a resident",
+    "nameLabel": "Who is it for?",
+    "nameError": "Write a name so the volunteer knows who to help."
+  },
+  "volunteer": {
+    "title": "Volunteer",
+    "subtitle": "Requests that match your choices appear at the top.",
+    "kinds": "How can you help?",
+    "days": "Which days?",
+    "parts": "What times?",
+    "private": "Only this app's admins can see your times.",
+    "incomplete": "Choose at least one topic, one day and one time.",
+    "save": "Save",
+    "stop": "Stop volunteering",
+    "loadError": "We couldn't load your choices"
+  },
+  "admin": {
+    "title": "Manage",
+    "subtitle": "Only this app's admins see this screen.",
+    "keep": "No, keep it",
+    "tab": {
+      "requests": "Requests",
+      "volunteers": "Volunteers",
+      "topics": "Topics"
+    },
+    "addRequest": "Add a request for a resident",
+    "waiting_one": "1 request needs attention",
+    "waiting_other": "{{count}} requests need attention",
+    "noRequests": "No requests right now",
+    "state": {
+      "open": "⏳ Waiting for a volunteer",
+      "late": "⚠️ No volunteer, and time is short or has passed",
+      "taken": "🤝 Taken by {{name}}",
+      "done": "✅ Done by {{name}}. Waiting for the resident to confirm.",
+      "cancelled": "⚠️ {{name}} cancelled. Someone else is needed.",
+      "awaiting": "⏳ The backup, {{name}}, hasn't confirmed yet"
+    },
+    "reopen": "Put back on the board",
+    "delete": "Delete request",
+    "deleteTitle": "Delete this request?",
+    "deleteMessage": "\"{{text}}\" will be deleted for everyone. This can't be undone.",
+    "volunteersError": "We couldn't load the volunteers",
+    "noVolunteers": "No volunteers yet",
+    "invite": "Any resident can join from the main screen, under \"Volunteer\".",
+    "everyDay": "Every day",
+    "removeVolunteer": "Remove volunteer",
+    "removeVolunteerTitle": "Remove this volunteer?",
+    "removeVolunteerMessage": "{{name}} will stop getting matching requests. They can join again.",
+    "topics": {
+      "title": "Help topics",
+      "hint": "A removed topic won't appear in new requests.",
+      "hidden": "removed",
+      "hide": "Remove",
+      "show": "Bring back",
+      "hideName": "Remove: {{name}}",
+      "showName": "Bring back: {{name}}",
+      "addTitle": "Add a topic",
+      "icon": "Picture",
+      "iconHint": "One emoji, such as 🐕",
+      "name": "Name ({{language}})",
+      "nameOptional": "Name ({{language}}), optional",
+      "nameError": "Write a name in Hebrew.",
+      "add": "Add"
+    },
+    "backup": "🛟 Backup: {{name}}",
+    "noBackup": "🛟 No backup"
+  },
+  "thanks": {
+    "title": "Thanks you received",
+    "ask": "Thank {{name}}?",
+    "hint": "The request will be deleted either way.",
+    "thanks": "💛 Thank you so much!",
+    "saved": "🌟 You helped me a lot!",
+    "neighbour": "🏡 So good to have neighbours like you!",
+    "skip": "Delete without a message",
+    "from": {
+      "thanks": "💛 {{name}}: Thank you so much!",
+      "saved": "🌟 {{name}}: You helped me a lot!",
+      "neighbour": "🏡 {{name}}: So good to have neighbours like you!"
+    }
+  },
+  "backup": {
+    "title": "Be a backup",
+    "hint": "Someone has these. If they can't make it, we ask the backup.",
+    "takenBy": "🤝 Taken by {{name}}",
+    "be": "Be the backup",
+    "mine": "I'm the backup",
+    "explain": "If {{name}} can't make it, we'll ask you here.",
+    "stop": "I can't be the backup"
+  },
+  "newDay": {
+    "title": "Which day now?",
+    "message": "The old date has passed. Choosing a day puts the request back on the board."
+  }
+}

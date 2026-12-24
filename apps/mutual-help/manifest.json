@@ -1,0 +1,20 @@
+{
+  "slug": "mutual-help",
+  "kind": "internal",
+  "name": {
+    "he": "עזרה הדדית",
+    "en": "Helping hands",
+    "es": "Ayuda mutua",
+    "pt": "Ajuda mútua"
+  },
+  "description": {
+    "he": "לבקש עזרה או לעזור לאחרים",
+    "en": "Ask for help or help others",
+    "es": "Pedir ayuda o ayudar",
+    "pt": "Pedir ajuda ou ajudar"
+  },
+  "icon": "🤝",
+  "sdkVersion": "0.11.0",
+  "environments": ["dev"],
+  "roles": ["member"]
+}
