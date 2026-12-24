@@ -3,10 +3,11 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { resetSettingsCache, updateSettings } from '@zikim/sdk';
+import { resetSettingsCache, SDK_VERSION, updateSettings } from '@zikim/sdk';
 import { Hub } from '../../Hub';
 import { createHubI18n } from '../../i18n';
 import { builtInApps } from '../../apps/builtIn';
+import { createRegisteredApp, type RegisteredApp } from '../../apps/registeredApp';
 import { resetDevModeCache } from '../../devMode';
 
 interface Call {
@@ -18,12 +19,27 @@ interface Call {
 /** A signed-in stand-in for Supabase: answers from `rows` and records every change. */
 function fakeClient(options: { admin: boolean; developer?: boolean; insertError?: string }) {
   const calls: Call[] = [];
-  const entry = (email: string, name: string, userId: string | null, level: string | null) => ({
+  const entry = (
+    email: string,
+    name: string,
+    userId: string | null,
+    level: string | null,
+    chargeNumber: string | null = null,
+  ) => ({
     email,
     display_name: name,
     is_developer: false,
+    charge_approved: chargeNumber !== null,
+    charge_number: chargeNumber,
+    sees_charge_numbers: false,
     user_id: userId,
-    profile: userId ? { avatar_emoji: null, admin: level ? { level } : null } : null,
+    profile: userId
+      ? {
+          avatar_emoji: null,
+          admin: level ? { level } : null,
+          apps: userId === 'u2' ? [{ app_slug: 'gym' }] : [],
+        }
+      : null,
   });
   const rows: Record<string, unknown> = {
     profiles: {
@@ -35,19 +51,33 @@ function fakeClient(options: { admin: boolean; developer?: boolean; insertError?
     },
     hub_admins: options.admin ? { level: 'owner' } : null,
     app_admins: [],
+    charge_settings: null,
     allowed_identities: [
       entry('owner@example.test', 'Owner Tester', 'me', 'owner'),
-      entry('joined@example.test', 'Joined Tester', 'u2', null),
+      entry('joined@example.test', 'Joined Tester', 'u2', null, '12'),
       entry('new@example.test', 'New Tester', null, null),
     ],
   };
   const from = (table: string) => {
     let result: { data: unknown; error: unknown } = { data: rows[table], error: null };
     const query: Record<string, unknown> = {};
-    for (const step of ['select', 'eq', 'order', 'single', 'maybeSingle'])
+    for (const step of ['select', 'in', 'order', 'single', 'maybeSingle'])
       query[step] = () => query;
-    for (const action of ['insert', 'update', 'delete']) {
+    // Filters matter only for looking up who has a charge number.
+    const filter =
+      (keep: (a: unknown, b: unknown) => boolean) => (column: string, value: unknown) => {
+        if (table === 'allowed_identities' && Array.isArray(result.data) && !changed) {
+          const all = result.data as Record<string, unknown>[];
+          result = { ...result, data: all.filter((row) => keep(row[column], value)) };
+        }
+        return query;
+      };
+    let changed = false;
+    query.eq = filter((a, b) => a === b);
+    query.neq = filter((a, b) => a !== b);
+    for (const action of ['insert', 'upsert', 'update', 'delete']) {
       query[action] = (value?: unknown) => {
+        changed = true;
         calls.push({ table, action, value });
         const code = action === 'insert' ? options.insertError : undefined;
         result = { data: [{}], error: code ? { code } : null };
@@ -69,11 +99,38 @@ function fakeClient(options: { admin: boolean; developer?: boolean; insertError?
   return { client, calls };
 }
 
-async function renderHub(client: SupabaseClient, path = '/apps/people') {
+function app(slug: string, name: string) {
+  const text = { he: name, en: name, es: name, pt: name };
+  return createRegisteredApp({
+    manifest: {
+      slug,
+      kind: 'internal',
+      name: text,
+      description: text,
+      icon: '🧪',
+      sdkVersion: SDK_VERSION,
+      environments: ['dev'],
+      roles: ['member'],
+    },
+    loadLocale: async () => ({}),
+  });
+}
+
+async function renderHub(
+  client: SupabaseClient,
+  path = '/apps/people',
+  otherApps: RegisteredApp[] = [],
+) {
   await act(async () => {
     render(
       <MemoryRouter initialEntries={[path]}>
-        <Hub i18n={createHubI18n()} apps={builtInApps} env="dev" uiEnv="test" auth={client} />
+        <Hub
+          i18n={createHubI18n()}
+          apps={[...builtInApps, ...otherApps]}
+          env="dev"
+          uiEnv="test"
+          auth={client}
+        />
       </MemoryRouter>,
     );
   });
@@ -107,7 +164,14 @@ describe('people admin', () => {
       {
         table: 'allowed_identities',
         action: 'insert',
-        value: { email: 'dev@example.test', display_name: 'Dev Tester', is_developer: true },
+        value: {
+          email: 'dev@example.test',
+          display_name: 'Dev Tester',
+          is_developer: true,
+          charge_approved: false,
+          charge_number: null,
+          sees_charge_numbers: false,
+        },
       },
     ]);
   });
@@ -121,6 +185,107 @@ describe('people admin', () => {
     await user.click(screen.getByRole('button', { name: 'Add' }));
     expect(await screen.findByText('This email is already on the list.')).toBeVisible();
     expect(screen.getByRole('textbox', { name: /Name/ })).toHaveValue('Twice');
+  });
+
+  it('asks before giving a new person a charge number someone else has', async () => {
+    const user = userEvent.setup();
+    const { client, calls } = fakeClient({ admin: true });
+    await renderHub(client);
+    await user.click(await screen.findByRole('button', { name: 'Add a person' }));
+    await user.type(screen.getByRole('textbox', { name: /Name/ }), 'Partner');
+    await user.type(screen.getByRole('textbox', { name: /Email/ }), 'partner@example.test');
+    await user.click(screen.getByRole('switch', { name: /^Charge approval/ }));
+    await user.click(screen.getByRole('button', { name: 'Add' }));
+    expect(screen.getByText('Please enter the number, digits only.')).toBeVisible();
+    await user.type(screen.getByRole('textbox', { name: /Charge number/ }), '12');
+    await user.click(screen.getByRole('button', { name: 'Add' }));
+    expect(await screen.findByText(/already belongs to Joined Tester/)).toBeVisible();
+    expect(calls).toEqual([]);
+
+    // Going back keeps everything that was typed.
+    await user.click(screen.getByRole('button', { name: 'Change the number' }));
+    expect(screen.getByRole('textbox', { name: /Charge number/ })).toHaveValue('12');
+    await user.click(screen.getByRole('button', { name: 'Add' }));
+    await user.click(await screen.findByRole('button', { name: 'Yes, share the number' }));
+    expect(await screen.findByText('Partner was added.')).toBeVisible();
+    expect(calls).toMatchObject([
+      { action: 'insert', value: { charge_approved: true, charge_number: '12' } },
+    ]);
+  });
+
+  it('saves a number nobody has without asking, and lets someone see the numbers', async () => {
+    const user = userEvent.setup();
+    const { client, calls } = fakeClient({ admin: true });
+    await renderHub(client);
+    await user.click(await screen.findByRole('button', { name: 'Edit New Tester' }));
+    await user.click(screen.getByRole('switch', { name: /^Charge approval/ }));
+    await user.type(screen.getByRole('textbox', { name: /Charge number/ }), '007');
+    await user.click(screen.getByRole('switch', { name: /^Can see charge numbers/ }));
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    expect(await screen.findByText('New Tester was updated.')).toBeVisible();
+    expect(calls).toMatchObject([
+      {
+        table: 'allowed_identities',
+        action: 'update',
+        value: { charge_approved: true, charge_number: '007', sees_charge_numbers: true },
+      },
+    ]);
+  });
+
+  it("doesn't ask about a number that didn't change, and keeps it when approval ends", async () => {
+    const user = userEvent.setup();
+    const { client, calls } = fakeClient({ admin: true });
+    await renderHub(client);
+    await user.click(await screen.findByRole('button', { name: 'Edit Joined Tester' }));
+    await user.click(screen.getByRole('switch', { name: /^Charge approval/ }));
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    expect(await screen.findByText('Joined Tester was updated.')).toBeVisible();
+    expect(calls).toMatchObject([
+      { action: 'update', value: { charge_approved: false, charge_number: '12' } },
+    ]);
+  });
+
+  it('shows that hub admins always see charge numbers', async () => {
+    const user = userEvent.setup();
+    await renderHub(fakeClient({ admin: true }).client);
+    await user.click(await screen.findByRole('button', { name: 'Edit Owner Tester' }));
+    const sees = screen.getByRole('switch', { name: /^Can see charge numbers/ });
+    expect(sees).toBeChecked();
+    expect(sees).toBeDisabled();
+  });
+
+  it('chooses which apps someone manages, in a section that starts closed', async () => {
+    const user = userEvent.setup();
+    const { client, calls } = fakeClient({ admin: true });
+    await renderHub(client, '/apps/people', [app('gym', 'Gym'), app('pub', 'Pub')]);
+    await user.click(await screen.findByRole('button', { name: 'Edit Joined Tester' }));
+    const section = screen.getByRole('button', { name: 'Apps they manage (1)' });
+    expect(section).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('checkbox', { name: /Gym/ })).not.toBeInTheDocument();
+    await user.click(section);
+    expect(section).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.queryByRole('checkbox', { name: /People/ })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('checkbox', { name: /Gym/ }));
+    await user.click(screen.getByRole('checkbox', { name: /Pub/ }));
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    expect(await screen.findByText('Joined Tester was updated.')).toBeVisible();
+    expect(calls).toMatchObject([
+      { table: 'allowed_identities', action: 'update' },
+      { table: 'app_admins', action: 'upsert', value: [{ app_slug: 'pub', user_id: 'u2' }] },
+      { table: 'app_admins', action: 'delete' },
+    ]);
+  });
+
+  it("leaves rights to an app that isn't in this build alone", async () => {
+    const user = userEvent.setup();
+    const { client, calls } = fakeClient({ admin: true });
+    await renderHub(client, '/apps/people', [app('pub', 'Pub')]); // they manage "gym"
+    await user.click(await screen.findByRole('button', { name: 'Edit Joined Tester' }));
+    await user.click(screen.getByRole('button', { name: 'Apps they manage' }));
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    expect(await screen.findByText('Joined Tester was updated.')).toBeVisible();
+    expect(calls).toMatchObject([{ table: 'allowed_identities', action: 'update' }]);
+    expect(calls).toHaveLength(1);
   });
 
   it('asks again before removing someone', async () => {

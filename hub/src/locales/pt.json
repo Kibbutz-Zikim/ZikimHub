@@ -177,6 +177,21 @@
     "removeText": "A pessoa vai sair em todos os aparelhos e não vai mais poder entrar. O perfil é apagado para sempre. O que ela compartilhou nos apps fica, sem o nome.",
     "removeTextNotYet": "A pessoa não vai poder entrar. Você pode adicionar o e-mail de novo depois.",
     "removeConfirm": "Sim, remover",
-    "refused": "Você não tem permissão para esta mudança."
+    "refused": "Você não tem permissão para esta mudança.",
+    "charge": "Autorização de cobrança",
+    "chargeHint": "O que é pago nos apps pode ser cobrado na conta da pessoa no kibutz. A cobrança é feita fora do app.",
+    "chargeNumber": "Número de cobrança",
+    "chargeNumberHint": "Só algarismos, por exemplo 12 ou 1234.",
+    "chargeNumberBad": "Digite o número, só com algarismos.",
+    "seesNumbers": "Pode ver os números de cobrança",
+    "seesNumbersHint": "Só para quem faz cobranças, por exemplo quem cuida do pub. Vai ver os números de todos que têm autorização de cobrança.",
+    "seesNumbersAdmin": "Os admins do hub sempre podem ver os números.",
+    "sharedTitle": "Este número já está em uso",
+    "sharedText": "O número {{number}} já é de {{names}}. Usar o mesmo para {{name}}?",
+    "sharedYes": "Sim, compartilhar o número",
+    "sharedNo": "Mudar o número",
+    "apps": "Apps que administra",
+    "appsHint": "Vai poder usar as ferramentas de administração só destes apps.",
+    "appsLater": "Você vai poder escolher os apps que a pessoa administra depois que ela entrar pela primeira vez."
   }
 }

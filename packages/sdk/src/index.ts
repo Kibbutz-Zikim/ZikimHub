@@ -6,3 +6,4 @@ export * from './app';
 export * from './version';
 export * from './user';
 export * from './data';
+export * from './charges';

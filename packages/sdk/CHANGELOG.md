@@ -4,6 +4,21 @@ Written for the agents and people who build sub-apps (ADR 0012). Each entry says
 to update your app, and gives an example. Before working on an app, read every entry newer than
 its `manifest.json` `sdkVersion`, then set `sdkVersion` to the newest version.
 
+## 0.8.0 (2026-12-24)
+
+For apps where something costs money. The app still never charges anyone: it makes a list, and someone
+does the charging outside the app.
+
+- **`useCurrentUser()`** now also has `canBeCharged` (this person has charge approval) and
+  `seesChargeNumbers` (this person may see charge numbers).
+- **New: `useChargeNumbers(userIds)`** gives the charge numbers of the people on your list, to those few
+  only. Everyone else gets `status: 'notAllowed'`.
+- **App admins** are now chosen in the hub's People app, once your app is part of the hub.
+- **`Modal`** is wider on computers (about 620 px). To keep the old width, pass `size="md"`.
+
+How to update: nothing to do if your app is free to use. Otherwise see `references/charging.md` in the
+`zikim-app` skill. Remove any field where people type in their own number.
+
 ## 0.7.0 (2026-12-23)
 
 Fixes in the kit and the SDK. Your app gets them without any change:

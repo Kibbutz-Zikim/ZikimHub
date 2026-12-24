@@ -18,4 +18,5 @@ Handling real money would bring payment-services regulation. The kibbutz already
 
 - What the kibbutz system is (vendor or product), and whether it has an API, an export or nothing.
 - Whether we may only read, or also charge.
-- How a hub user is linked to a kibbutz account number, and who verifies the link.
+- ~~How a hub user is linked to a kibbutz account number, and who verifies the link.~~ Decided in
+  [ADR 0018](0018-charge-approval-and-numbers.md): hub admins enter the number by hand.

@@ -19,7 +19,20 @@ import {
   TextInput,
 } from '@zikim/ui';
 import { useAuth } from '../../auth/AuthProvider';
-import { createPeopleApi, PeopleError, type Person } from './peopleApi';
+import {
+  ChargeFields,
+  isBadNumber,
+  NO_CHARGES,
+  SharedNumberQuestion,
+  toDetails,
+} from './ChargeFields';
+import {
+  createPeopleApi,
+  PeopleError,
+  type PeopleApi,
+  type Person,
+  type PersonDetails,
+} from './peopleApi';
 import { PersonEditor } from './PersonEditor';
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -87,6 +100,7 @@ export default function People() {
       )}
 
       <AddPerson
+        whoHasNumber={api.whoHasNumber}
         onAdd={async (person) => {
           setNotice(null);
           await api.add(person);
@@ -208,6 +222,11 @@ function PersonCard({
                   {t('people.developer')}
                 </Badge>
               )}
+              {person.canBeCharged && (
+                <Badge size="lg" variant="light">
+                  {t('people.charge')}
+                </Badge>
+              )}
               {!person.userId && (
                 <Badge size="lg" variant="light" color="sand">
                   {t('people.notYet')}
@@ -229,15 +248,20 @@ function PersonCard({
 }
 
 function AddPerson({
+  whoHasNumber,
   onAdd,
 }: {
-  onAdd: (person: { email: string; name: string; isDeveloper: boolean }) => Promise<void>;
+  whoHasNumber: PeopleApi['whoHasNumber'];
+  onAdd: (person: PersonDetails & { email: string }) => Promise<void>;
 }) {
   const { t } = useTranslation('hub');
   const [open, setOpen] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [isDeveloper, setIsDeveloper] = useState(false);
+  const [charge, setCharge] = useState(NO_CHARGES);
+  /** Who already has the number, while we ask whether to share it. */
+  const [holders, setHolders] = useState<string[] | null>(null);
   const [checked, setChecked] = useState(false);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<'exists' | 'failed' | null>(null);
@@ -252,21 +276,31 @@ function AddPerson({
     setName('');
     setEmail('');
     setIsDeveloper(false);
+    setCharge(NO_CHARGES);
+    setHolders(null);
     setChecked(false);
     setProblem(null);
   }
 
-  async function submit(event: FormEvent) {
-    event.preventDefault();
+  async function submit(shareConfirmed: boolean) {
     setChecked(true);
     setProblem(null);
-    if (badName || badEmail) return;
+    if (badName || badEmail || isBadNumber(charge)) return;
+    const details = toDetails(charge);
     setBusy(true);
     try {
-      await onAdd({ email: cleanEmail, name: cleanName, isDeveloper });
+      if (!shareConfirmed && details.canBeCharged && details.chargeNumber) {
+        const others = await whoHasNumber(details.chargeNumber, cleanEmail);
+        if (others.length > 0) {
+          setHolders(others);
+          return;
+        }
+      }
+      await onAdd({ email: cleanEmail, name: cleanName, isDeveloper, ...details });
       close();
     } catch (error) {
       setProblem(error instanceof PeopleError && error.problem === 'exists' ? 'exists' : 'failed');
+      setHolders(null); // back to the form, where the problem is explained
     } finally {
       setBusy(false);
     }
@@ -276,9 +310,30 @@ function AddPerson({
     return <Button onClick={() => setOpen(true)}>{t('people.add')}</Button>;
   }
 
+  if (holders) {
+    return (
+      <Section title={t('people.add')} icon="➕">
+        <SharedNumberQuestion
+          number={charge.number.trim()}
+          holders={holders}
+          name={cleanName}
+          busy={busy}
+          onYes={() => void submit(true)}
+          onNo={() => setHolders(null)}
+        />
+      </Section>
+    );
+  }
+
   return (
     <Section title={t('people.add')} description={t('people.addHint')} icon="➕">
-      <form onSubmit={(e) => void submit(e)} noValidate>
+      <form
+        onSubmit={(event: FormEvent) => {
+          event.preventDefault();
+          void submit(false);
+        }}
+        noValidate
+      >
         <Stack gap="md">
           <TextInput
             label={t('people.name')}
@@ -317,6 +372,7 @@ function AddPerson({
             checked={isDeveloper}
             onChange={(e) => setIsDeveloper(e.currentTarget.checked)}
           />
+          <ChargeFields draft={charge} onChange={setCharge} showErrors={checked} isAdmin={false} />
           {problem === 'failed' && (
             <Alert color="red" variant="light" role="alert">
               <Text>{t('profile.saveFailed')}</Text>

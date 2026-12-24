@@ -37,6 +37,12 @@ Emails (and, if WhatsApp is ever added, phone numbers) are personal data and mus
 - **Children can't upload photos.** The database refuses a photo for a child profile, and the
   profile page offers them emoji only.
 
+## As built (2026-12-24): charge numbers
+
+- A member's number in the kibbutz's account system is protected like a contact detail. Only hub
+  admins and people they permit can see it ([ADR 0018](0018-charge-approval-and-numbers.md)).
+- This is the one exception to point 2: an app can show these numbers, only to those people.
+
 ## Consequences
 
 - Sub-apps that need to contact a user (for example "your book is due") use the SDK's notification service, never the address directly.

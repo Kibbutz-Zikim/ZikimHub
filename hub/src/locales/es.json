@@ -177,6 +177,21 @@
     "removeText": "Se cerrará su sesión en todos los dispositivos y no podrá entrar. Su perfil se borra para siempre. Lo que compartió en las apps se queda, sin su nombre.",
     "removeTextNotYet": "No podrá entrar. Puedes volver a añadir su correo más adelante.",
     "removeConfirm": "Sí, quitar",
-    "refused": "No tienes permiso para este cambio."
+    "refused": "No tienes permiso para este cambio.",
+    "charge": "Autorización de cobro",
+    "chargeHint": "Lo que cuesta dinero en las apps se puede cargar a su cuenta del kibutz. El cobro se hace fuera de la app.",
+    "chargeNumber": "Número de cobro",
+    "chargeNumberHint": "Solo cifras, por ejemplo 12 o 1234.",
+    "chargeNumberBad": "Escribe el número, solo con cifras.",
+    "seesNumbers": "Puede ver los números de cobro",
+    "seesNumbersHint": "Solo para quien cobra, por ejemplo quien lleva el pub. Verá los números de todas las personas con autorización de cobro.",
+    "seesNumbersAdmin": "Los admins del hub siempre pueden verlos.",
+    "sharedTitle": "Este número ya está en uso",
+    "sharedText": "El número {{number}} ya es de {{names}}. ¿Usar el mismo para {{name}}?",
+    "sharedYes": "Sí, compartir el número",
+    "sharedNo": "Cambiar el número",
+    "apps": "Apps que administra",
+    "appsHint": "Podrá usar las herramientas de administración solo de estas apps.",
+    "appsLater": "Podrás elegir las apps que administra después de que entre por primera vez."
   }
 }

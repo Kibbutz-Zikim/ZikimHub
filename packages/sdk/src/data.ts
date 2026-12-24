@@ -51,6 +51,8 @@ export interface DataBackend {
   ): Promise<AppRecord>;
   update(app: string, collection: string, id: string, data: RecordData): Promise<AppRecord>;
   remove(app: string, collection: string, id: string): Promise<void>;
+  /** For `useChargeNumbers`. Optional, so stand-ins written for tests keep working. */
+  chargeNumbers?(userIds: string[]): Promise<Record<string, string>>;
 }
 
 export interface Collection<T extends RecordData = RecordData> {
@@ -170,6 +172,12 @@ export function createLocalDataBackend(
       const kept = rows.filter((r) => !(r.id === id && inCollection(r, collection)));
       if (kept.length === rows.length) throw new Error('Record not found.');
       save(app, kept);
+    },
+    // Made-up numbers, the same every time for the same person.
+    async chargeNumbers(userIds) {
+      const madeUp = (id: string) =>
+        String([...id].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) % 9000, 0) + 1000);
+      return Object.fromEntries(userIds.map((id) => [id, madeUp(id)]));
     },
   };
 }

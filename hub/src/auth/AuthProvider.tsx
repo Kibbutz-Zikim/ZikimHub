@@ -54,7 +54,7 @@ interface LoadedUser {
 async function loadHubUser(client: SupabaseClient, session: Session): Promise<LoadedUser> {
   const hub = client.schema('hub');
   const id = session.user.id;
-  const [profile, admin, appAdmins] = await Promise.all([
+  const [profile, admin, appAdmins, charges] = await Promise.all([
     hub
       .from('profiles')
       .select('display_name, avatar_emoji, avatar_path, kind, is_developer')
@@ -62,10 +62,12 @@ async function loadHubUser(client: SupabaseClient, session: Session): Promise<Lo
       .single(),
     hub.from('hub_admins').select('level').eq('user_id', id).maybeSingle(),
     hub.from('app_admins').select('app_slug').eq('user_id', id),
+    hub.from('charge_settings').select('approved, sees_numbers').eq('user_id', id).maybeSingle(),
   ]);
   if (profile.error) throw profile.error;
   if (admin.error) throw admin.error;
   if (appAdmins.error) throw appAdmins.error;
+  if (charges.error) throw charges.error;
   // Photos are in a private bucket: hand out a link that expires (a reload makes a new one).
   const path = profile.data.avatar_path as string | null;
   let avatarUrl: string | null = null;
@@ -82,6 +84,8 @@ async function loadHubUser(client: SupabaseClient, session: Session): Promise<Lo
       kind: profile.data.kind as HubRole,
       isHubAdmin: admin.data !== null,
       appAdminOf: appAdmins.data.map((row) => row.app_slug as string),
+      canBeCharged: charges.data?.approved === true,
+      seesChargeNumbers: charges.data?.sees_numbers === true,
     },
     isDeveloper: profile.data.is_developer === true,
   };

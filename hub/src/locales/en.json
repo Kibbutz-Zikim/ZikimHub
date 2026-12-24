@@ -177,6 +177,21 @@
     "removeText": "They'll be signed out on every device and won't be able to sign in. Their profile is deleted for good. Things they shared in the apps stay, without their name.",
     "removeTextNotYet": "They won't be able to sign in. You can add them again later.",
     "removeConfirm": "Yes, remove",
-    "refused": "You don't have permission for this change."
+    "refused": "You don't have permission for this change.",
+    "charge": "Charge approval",
+    "chargeHint": "Paid things in the apps can be charged to their kibbutz account. The charge itself is made outside the app.",
+    "chargeNumber": "Charge number",
+    "chargeNumberHint": "Digits only, for example 12 or 1234.",
+    "chargeNumberBad": "Please enter the number, digits only.",
+    "seesNumbers": "Can see charge numbers",
+    "seesNumbersHint": "Only for people who collect charges, such as whoever runs the pub. They see the numbers of everyone with charge approval.",
+    "seesNumbersAdmin": "Hub admins can always see them.",
+    "sharedTitle": "This number is already in use",
+    "sharedText": "Number {{number}} already belongs to {{names}}. Should {{name}} have the same number?",
+    "sharedYes": "Yes, share the number",
+    "sharedNo": "Change the number",
+    "apps": "Apps they manage",
+    "appsHint": "They can use the admin tools of these apps only.",
+    "appsLater": "You can choose the apps they manage after they sign in for the first time."
   }
 }

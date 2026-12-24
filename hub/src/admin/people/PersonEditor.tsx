@@ -1,6 +1,14 @@
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Button, Modal, Stack, Switch, Text, TextInput } from '@zikim/ui';
+import {
+  ChargeFields,
+  isBadNumber,
+  SharedNumberQuestion,
+  toDetails,
+  type ChargeDraft,
+} from './ChargeFields';
+import { ManagedApps } from './ManagedApps';
 import { PeopleError, type PeopleApi, type Person } from './peopleApi';
 
 interface PersonEditorProps {
@@ -27,6 +35,15 @@ export function PersonEditor({
   const [name, setName] = useState(person.name);
   const [isDeveloper, setIsDeveloper] = useState(person.isDeveloper);
   const [isAdmin, setIsAdmin] = useState(person.level !== null);
+  const [charge, setCharge] = useState<ChargeDraft>({
+    canBeCharged: person.canBeCharged,
+    number: person.chargeNumber ?? '',
+    seesChargeNumbers: person.seesChargeNumbers,
+  });
+  const [apps, setApps] = useState(person.appAdminOf);
+  const [checked, setChecked] = useState(false);
+  /** Who already has the new number, while we ask whether to share it. */
+  const [holders, setHolders] = useState<string[] | null>(null);
   const [removing, setRemoving] = useState(false);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<'refused' | 'failed' | null>(null);
@@ -36,12 +53,13 @@ export function PersonEditor({
   const canRemove = !isMe && person.level !== 'owner' && (person.level !== 'admin' || iAmOwner);
   const cleanName = name.trim();
 
-  async function run(work: () => Promise<void>, done: () => void) {
+  /** `work` may return false to stop without finishing, for example to ask a question first. */
+  async function run(work: () => Promise<void | false>, done: () => void) {
     setBusy(true);
     setProblem(null);
     try {
-      await work();
-      done();
+      if ((await work()) === false) setBusy(false);
+      else done();
     } catch (error) {
       setProblem(
         error instanceof PeopleError && error.problem === 'refused' ? 'refused' : 'failed',
@@ -50,12 +68,22 @@ export function PersonEditor({
     }
   }
 
-  function save(event: FormEvent) {
-    event.preventDefault();
-    if (!cleanName) return;
+  function save(shareConfirmed: boolean) {
+    setChecked(true);
+    if (!cleanName || isBadNumber(charge)) return;
+    const details = toDetails(charge);
     void run(
       async () => {
-        await api.update(person.email, { name: cleanName, isDeveloper });
+        const number = details.chargeNumber;
+        if (!shareConfirmed && details.canBeCharged && number && number !== person.chargeNumber) {
+          const others = await api.whoHasNumber(number, person.email);
+          if (others.length > 0) {
+            setHolders(others);
+            return false;
+          }
+        }
+        await api.update(person.email, { name: cleanName, isDeveloper, ...details });
+        if (person.userId) await api.setManagedApps(person.userId, person.appAdminOf, apps);
         if (canSetAdmin && person.userId && isAdmin !== (person.level !== null)) {
           await api.setAdmin(person.userId, isAdmin);
         }
@@ -100,8 +128,29 @@ export function PersonEditor({
             {t('profile.cancel')}
           </Button>
         </Stack>
+      ) : holders ? (
+        <Stack gap="md">
+          <SharedNumberQuestion
+            number={charge.number.trim()}
+            holders={holders}
+            name={cleanName}
+            busy={busy}
+            onYes={() => save(true)}
+            onNo={() => {
+              setHolders(null);
+              setProblem(null);
+            }}
+          />
+          {failure}
+        </Stack>
       ) : (
-        <form onSubmit={save} noValidate>
+        <form
+          onSubmit={(event: FormEvent) => {
+            event.preventDefault();
+            save(false);
+          }}
+          noValidate
+        >
           <Stack gap="lg">
             <Text c="dimmed" fz="sm" style={{ overflowWrap: 'anywhere' }}>
               <bdi dir="ltr">{person.email}</bdi>
@@ -129,6 +178,19 @@ export function PersonEditor({
                 checked={isAdmin}
                 onChange={(e) => setIsAdmin(e.currentTarget.checked)}
               />
+            )}
+            <ChargeFields
+              draft={charge}
+              onChange={setCharge}
+              showErrors={checked}
+              isAdmin={isAdmin}
+            />
+            {person.userId ? (
+              <ManagedApps slugs={apps} onChange={setApps} />
+            ) : (
+              <Text c="dimmed" fz="sm">
+                {t('people.appsLater')}
+              </Text>
             )}
             {iAmOwner && !person.userId && (
               <Text c="dimmed" fz="sm">

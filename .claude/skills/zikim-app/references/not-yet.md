@@ -99,5 +99,6 @@ and open the issue.
 
 ## Real money
 
-Out of scope for the hackathon: no payments, balances or charges. A wallet app may show demo
-numbers only.
+No payments, cards or balances: the app never moves money. A wallet app may show demo numbers only.
+If something in your app costs money, collect who agreed to pay and let the organizer charge them
+outside the app: see `charging.md`.

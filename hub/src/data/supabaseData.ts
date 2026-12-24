@@ -91,5 +91,19 @@ export function createSupabaseDataBackend(client: SupabaseClient, userId: string
       if (!data || data.length === 0)
         throw new Error('Record not found, or you may not remove it.');
     },
+    async chargeNumbers(userIds) {
+      const numbers: Record<string, string> = {};
+      // In parts, because the IDs travel in the address, which has a length limit.
+      for (let i = 0; i < userIds.length; i += 100) {
+        const { data, error } = await client
+          .schema('hub')
+          .from('charge_numbers')
+          .select('user_id, charge_number')
+          .in('user_id', userIds.slice(i, i + 100));
+        fail(error);
+        for (const row of data ?? []) numbers[row.user_id as string] = row.charge_number as string;
+      }
+      return numbers;
+    },
   };
 }

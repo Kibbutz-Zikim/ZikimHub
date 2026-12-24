@@ -14,6 +14,8 @@ begin
   -- Setup (as the migration owner): two allowlisted fake people.
   insert into hub.allowed_identities (email, display_name) values
     ('rls-a@example.test', 'Tester A'), ('rls-b@example.test', 'Tester B');
+  update hub.allowed_identities set charge_approved = true, charge_number = '7'
+    where email = 'rls-a@example.test';
   insert into auth.users (id, email, aud, role) values
     (a, 'rls-a@example.test', 'authenticated', 'authenticated'),
     (b, 'rls-b@example.test', 'authenticated', 'authenticated');
@@ -21,6 +23,8 @@ begin
   -- 1. Sign-up gate: allowlisted users got a profile; unknown emails are refused.
   select count(*) into n from hub.profiles where id in (a, b);
   assert n = 2, 'profiles were not created for allowlisted users';
+  select count(*) into n from hub.charge_numbers where user_id = a and charge_number = '7';
+  assert n = 1, 'charge details entered before the first sign-in are lost';
   begin
     insert into auth.users (id, email, aud, role)
       values (gen_random_uuid(), 'stranger@example.test', 'authenticated', 'authenticated');
@@ -157,6 +161,77 @@ begin
   exception when sqlstate 'ZK000' then null;
   end;
 
+  -- 2d. Charge numbers (ADR 0018). A is approved. B administers an app but may not see numbers.
+  execute 'reset role';
+  update hub.allowed_identities set charge_approved = true, charge_number = '012'
+    where email = 'rls-a@example.test';
+  begin
+    update hub.allowed_identities set charge_approved = true where email = 'rls-b@example.test';
+    failed := false;
+  exception when check_violation then failed := true;
+  end;
+  assert failed, 'someone can be approved for charges without a number';
+  begin
+    update hub.allowed_identities set charge_number = '12a' where email = 'rls-b@example.test';
+    failed := false;
+  exception when check_violation then failed := true;
+  end;
+  assert failed, 'a charge number can hold something other than digits';
+  update hub.allowed_identities set charge_number = '012' where email = 'rls-b@example.test';
+
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  select count(*) into n from hub.charge_settings where approved and not sees_numbers;
+  assert n = 1, 'a person cannot see their own charge approval';
+  select count(*) into n from hub.charge_numbers;
+  assert n = 0, 'someone without permission can see their own charge number';
+
+  perform set_config('request.jwt.claims', json_build_object('sub', b, 'role', 'authenticated')::text, true);
+  select count(*) into n from hub.charge_settings where user_id = a;
+  assert n = 0, 'a member can see whether someone else is approved for charges';
+  select count(*) into n from hub.charge_numbers;
+  assert n = 0, 'an app admin without permission can see charge numbers';
+  begin
+    update hub.charge_settings set sees_numbers = true where user_id = b;
+    failed := false;
+  exception when insufficient_privilege then failed := true;
+  end;
+  assert failed, 'a member can let themselves see charge numbers';
+  begin
+    update hub.charge_numbers set charge_number = '1' where user_id = a;
+    failed := false;
+  exception when insufficient_privilege then failed := true;
+  end;
+  assert failed, 'a member can change a charge number';
+  update hub.allowed_identities set sees_charge_numbers = true;
+  get diagnostics n = row_count;
+  assert n = 0, 'a member can give charge permissions through the allowlist';
+
+  -- B is allowed to see numbers: those of approved people only, and still no emails.
+  execute 'reset role';
+  update hub.allowed_identities set sees_charge_numbers = true where email = 'rls-b@example.test';
+  execute 'set local role authenticated';
+  select count(*) into n from hub.charge_numbers where user_id = a and charge_number = '012';
+  assert n = 1, 'a permitted person cannot see charge numbers';
+  select count(*) into n from hub.charge_numbers where user_id = b;
+  assert n = 0, 'the number of someone without charge approval is visible';
+  select count(*) into n from hub.allowed_identities;
+  assert n = 0, 'seeing charge numbers also shows emails';
+
+  -- Both are taken back at once.
+  execute 'reset role';
+  update hub.allowed_identities set sees_charge_numbers = false where email = 'rls-b@example.test';
+  execute 'set local role authenticated';
+  select count(*) into n from hub.charge_numbers;
+  assert n = 0, 'charge numbers stay visible after the permission is removed';
+  execute 'reset role';
+  update hub.allowed_identities set charge_approved = false where email = 'rls-a@example.test';
+  select count(*) into n from hub.charge_numbers where user_id = a;
+  assert n = 0, 'a number stays available after the approval is removed';
+
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+
   -- 3. As an owner (granted directly, as the migration owner would).
   execute 'reset role';
   insert into hub.hub_admins (user_id, level) values (a, 'owner');
@@ -180,6 +255,10 @@ begin
   select count(*) into n from hub.profiles
     where id = b and display_name = 'Tester B2' and is_developer;
   assert n = 1, 'editing a person does not reach their profile';
+  update hub.allowed_identities set charge_approved = true, charge_number = '34'
+    where email = 'rls-b@example.test';
+  select count(*) into n from hub.charge_numbers where user_id = b and charge_number = '34';
+  assert n = 1, 'a hub admin cannot set or see charge numbers';
   begin
     update hub.allowed_identities set email = 'rls-z@example.test' where email = 'rls-b@example.test';
     failed := false;

@@ -1,8 +1,9 @@
 # People and access: who can sign in
 
 Hub admins manage people in the hub itself: the **People** app on the home screen (ADR 0016) adds,
-renames and removes people, marks developers, and lets owners grant hub admin. Never put real emails
-in the repo, issues or chat logs.
+renames and removes people, marks developers, chooses who manages which app, sets charge approval and
+numbers, and lets owners grant hub admin. Never put real emails or charge numbers in the repo, issues
+or chat logs.
 
 The SQL below is for what the app can't do (the first owner) and for emergencies. Run it in the
 Supabase dashboard → **SQL Editor** of the right project.
@@ -72,10 +73,25 @@ Owners grant and revoke `admin` (not `owner`) in the People app.
 
 ## Make someone the admin of one sub-app
 
+Use the People app: **Edit** → **Apps they manage**. It lists the apps that are
+part of the hub. For an app that isn't in it yet, such as one still being built:
+
 ```sql
 insert into hub.app_admins (app_slug, user_id)
 select 'sdk-tour', id from auth.users where email = 'person@example.com';
 ```
+
+## Charge approval and numbers
+
+In the People app, when adding or editing someone (ADR 0018):
+
+- **Charge approval** and the **charge number**. If someone else has the number, you see who and
+  confirm that they share it.
+- **Can see charge numbers**, for the few who collect charges. They see the numbers of everyone
+  approved. It is separate from managing an app, so whoever runs the pub usually needs both.
+
+**In the dev project, use made-up numbers only.** Participants share the test accounts, and an app may
+need one of them to have this permission.
 
 ## Remove someone
 

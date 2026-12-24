@@ -7,6 +7,7 @@ import { useSettings, type HubEnvironment } from '@zikim/sdk';
 import { Center, Loader, Page, StateMessage, ZikimProvider } from '@zikim/ui';
 import { AuthProvider, useAuth } from './auth/AuthProvider';
 import { SignIn } from './auth/SignIn';
+import { AllAppsContext } from './apps/appsContext';
 import type { RegisteredApp } from './apps/registeredApp';
 import { visibleApps } from './apps/visibleApps';
 import { useDevMode } from './devMode';
@@ -72,13 +73,15 @@ function HubRoutes({ apps }: { apps: RegisteredApp[] }) {
   const devMode = useDevMode();
   const visible = visibleApps(apps, user, isDeveloper && devMode);
   return (
-    <Routes>
-      <Route path="/" element={<Launcher apps={visible} />} />
-      <Route path="/settings" element={<Settings />} />
-      <Route path="/profile" element={<Profile apps={apps} />} />
-      <Route path="/apps/:slug/*" element={<AppHost apps={visible} />} />
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+    <AllAppsContext.Provider value={apps}>
+      <Routes>
+        <Route path="/" element={<Launcher apps={visible} />} />
+        <Route path="/settings" element={<Settings />} />
+        <Route path="/profile" element={<Profile apps={apps} />} />
+        <Route path="/apps/:slug/*" element={<AppHost apps={visible} />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </AllAppsContext.Provider>
   );
 }
 
