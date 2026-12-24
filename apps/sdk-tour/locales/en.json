@@ -64,8 +64,7 @@
     "copied": "Copied"
   },
   "common": {
-    "yourLanguage": "Your language",
-    "close": "Close"
+    "yourLanguage": "Your language"
   },
   "fruit": {
     "apple": "Apple",
@@ -206,10 +205,6 @@
       "number": "Number",
       "unit": "With a unit",
       "relative": "From now"
-    },
-    "knownIssue": {
-      "title": "Known issue",
-      "message": "In Hebrew, one or two hours or minutes come out like \"{{example}}\". Prefer days, or show the time instead."
     }
   },
   "settings": {
@@ -340,7 +335,7 @@
       "modal": "Modal",
       "openModal": "Open a modal",
       "modalTitle": "A modal",
-      "modalText": "Add a labelled Close button: the corner one is only an icon."
+      "modalText": "The close button in the corner comes with the window, already translated."
     },
     "kit": {
       "bubbles": "IconBubble: sand, sea, sunset",

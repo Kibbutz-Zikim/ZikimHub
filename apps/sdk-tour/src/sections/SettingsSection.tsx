@@ -155,7 +155,7 @@ export function SettingsSection() {
 function Code({ children }: { children: string }) {
   return (
     <Box component="span" ff="monospace" dir="ltr">
-      <Badge variant="light" tt="none" ff="monospace" fz="sm">
+      <Badge variant="light" ff="monospace" fz="sm">
         {children}
       </Badge>
     </Box>

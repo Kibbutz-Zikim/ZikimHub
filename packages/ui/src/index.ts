@@ -2,6 +2,7 @@ export { ZikimProvider, type ZikimProviderProps } from './ZikimProvider';
 export { normalTheme, highContrastTheme } from './theme';
 export { uiResources } from './resources';
 export { Avatar, initialsOf, type AvatarProps } from './Avatar';
+export { Modal, type ModalProps } from './Modal';
 export { UserText, type UserTextProps } from './UserText';
 export {
   Page,
@@ -39,7 +40,6 @@ export {
   Image,
   List,
   Loader,
-  Modal,
   NumberInput,
   Paper,
   PasswordInput,

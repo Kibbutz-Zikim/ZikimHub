@@ -194,22 +194,22 @@ function PersonCard({
             </Text>
             <Group gap={6}>
               {isMe && (
-                <Badge tt="none" size="lg" variant="light">
+                <Badge size="lg" variant="light">
                   {t('people.you')}
                 </Badge>
               )}
               {person.level && (
-                <Badge tt="none" size="lg" variant="light" color="sunset">
+                <Badge size="lg" variant="light" color="sunset">
                   {t(person.level === 'owner' ? 'people.owner' : 'people.admin')}
                 </Badge>
               )}
               {person.isDeveloper && (
-                <Badge tt="none" size="lg" variant="light" color="green">
+                <Badge size="lg" variant="light" color="green">
                   {t('people.developer')}
                 </Badge>
               )}
               {!person.userId && (
-                <Badge tt="none" size="lg" variant="light" color="sand">
+                <Badge size="lg" variant="light" color="sand">
                   {t('people.notYet')}
                 </Badge>
               )}

@@ -1,4 +1,11 @@
+import type { Locale } from './locales';
 import { useSettings } from './settings';
+
+/** "yesterday", "in 3 days". Hebrew data adds the digit to some words, "לפני שעה (1)": drop it. */
+export function formatRelative(locale: Locale, value: number, unit: Intl.RelativeTimeFormatUnit) {
+  const text = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(value, unit);
+  return locale === 'he' ? text.replace(/\s*\([12]\)$/, '') : text;
+}
 
 /** Locale-aware formatting. Never format dates or numbers by hand (ADR 0008). */
 export function useFormat() {
@@ -11,6 +18,6 @@ export function useFormat() {
     number: (value: number, options?: Intl.NumberFormatOptions) =>
       new Intl.NumberFormat(locale, options).format(value),
     relative: (value: number, unit: Intl.RelativeTimeFormatUnit) =>
-      new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(value, unit),
+      formatRelative(locale, value, unit),
   };
 }

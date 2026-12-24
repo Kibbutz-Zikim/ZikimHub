@@ -100,11 +100,7 @@ export function LocalePanel({
           <Title order={3} fz="md" lang={locale}>
             {LOCALE_NATIVE_NAMES[locale]}
           </Title>
-          {isCurrent && (
-            <Badge variant="light" tt="none">
-              {t('common.yourLanguage')}
-            </Badge>
-          )}
+          {isCurrent && <Badge variant="light">{t('common.yourLanguage')}</Badge>}
         </Group>
         <Box lang={locale} dir={directionOf(locale)}>
           {children}

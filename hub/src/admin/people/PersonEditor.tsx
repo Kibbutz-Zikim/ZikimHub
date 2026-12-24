@@ -79,7 +79,6 @@ export function PersonEditor({
           ? t('people.removeTitle', { name: person.name })
           : t('people.editName', { name: person.name })
       }
-      closeButtonProps={{ 'aria-label': t('profile.cancel') }}
     >
       {removing ? (
         <Stack gap="md">

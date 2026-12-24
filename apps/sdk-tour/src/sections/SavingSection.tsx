@@ -69,7 +69,7 @@ return records.map((r) => (
   <li key={r.id}>
     <Text dir="auto">{r.ownerName ?? t('formerMember')}</Text>
     <Text>{format.time(new Date(r.createdAt))}</Text>
-    {r.isMine && <Badge tt="none">{t('mine')}</Badge>}
+    {r.isMine && <Badge>{t('mine')}</Badge>}
     {r.isMine && (
       <Button variant="subtle" onClick={async () => { await jar.remove(r.id); reload(); }}>
         {t('remove')}
@@ -499,14 +499,12 @@ function ItemRow({
         <Group gap="xs">
           <Text fw={600}>{itemName(data)}</Text>
           {record.isMine && (
-            <Badge variant="light" color="sunset" tt="none">
+            <Badge variant="light" color="sunset">
               {t('saving.jar.mine')}
             </Badge>
           )}
           {record.visibility === 'private' && (
-            <Badge variant="outline" tt="none">
-              🔒 {t('saving.jar.private')}
-            </Badge>
+            <Badge variant="outline">🔒 {t('saving.jar.private')}</Badge>
           )}
         </Group>
         <Text fz="sm" c="dimmed">

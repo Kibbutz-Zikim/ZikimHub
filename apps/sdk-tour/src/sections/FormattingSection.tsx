@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { SUPPORTED_LOCALES, useAppT, useFormat, useSettings } from '@zikim/sdk';
-import { Alert, NumberInput, Select, SimpleGrid, Stack, Text, TextInput } from '@zikim/ui';
+import { NumberInput, Select, SimpleGrid, Stack, Text, TextInput } from '@zikim/ui';
 import { Demo, Fact, LocalePanel } from '../parts';
 import { formatterFor, type Formatter } from '../shared-candidate/formatterFor';
 
@@ -59,9 +59,12 @@ export function FormattingSection() {
   const initial = initialInputs();
   const [date, setDate] = useState(initial.date);
   const [time, setTime] = useState(initial.time);
-  const [num, setNum] = useState<number>(1234.5);
+  // A number field holds '' or '-' while someone types: keep that, and convert where it's used.
+  const [numField, setNumField] = useState<number | string>(1234.5);
+  const num = Number(numField) || 0;
   const [unit, setUnit] = useState<Unit>('kilometer');
-  const [rel, setRel] = useState<number>(-2);
+  const [relField, setRelField] = useState<number | string>(-2);
+  const rel = Number(relField) || 0;
   const [relUnit, setRelUnit] = useState<RelUnit>('day');
   const when = toDate(date, time);
   // Percent formats 0.25 as 25 %, so the lab treats the typed number as a percentage.
@@ -103,9 +106,9 @@ export function FormattingSection() {
           />
           <NumberInput
             label={t('formatting.inputs.number')}
-            value={num}
+            value={numField}
             decimalScale={3}
-            onChange={(v) => setNum(typeof v === 'number' ? v : 0)}
+            onChange={setNumField}
           />
           <Select
             label={t('formatting.inputs.unit')}
@@ -117,11 +120,11 @@ export function FormattingSection() {
           <NumberInput
             label={t('formatting.inputs.relative')}
             description={t('formatting.inputs.relativeHint')}
-            value={rel}
+            value={relField}
             min={-60}
             max={60}
             allowDecimal={false}
-            onChange={(v) => setRel(typeof v === 'number' ? v : 0)}
+            onChange={setRelField}
           />
           <Select
             label={t('formatting.inputs.relativeUnit')}
@@ -158,11 +161,6 @@ export function FormattingSection() {
             );
           })}
         </SimpleGrid>
-        <Alert color="yellow" title={t('formatting.knownIssue.title')}>
-          {t('formatting.knownIssue.message', {
-            example: formatterFor('he').relative(-1, 'hour'),
-          })}
-        </Alert>
       </Demo>
     </Stack>
   );

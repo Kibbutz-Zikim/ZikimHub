@@ -58,10 +58,10 @@ function Home({ onOpen }: { onOpen: (id: SectionId) => void }) {
     <Page>
       <Hero title={t('home.title')} subtitle={t('home.subtitle')}>
         <Group gap="xs">
-          <Badge variant="white" color="zikim" tt="none" dir="ltr">
+          <Badge variant="white" color="zikim" dir="ltr">
             {`SDK ${SDK_VERSION}`}
           </Badge>
-          <Badge variant="white" color="zikim" tt="none">
+          <Badge variant="white" color="zikim">
             {t('home.sections', { count: SECTIONS.length })}
           </Badge>
         </Group>

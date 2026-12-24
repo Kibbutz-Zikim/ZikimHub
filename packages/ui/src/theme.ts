@@ -103,7 +103,8 @@ function baseTheme(highContrast: boolean): MantineThemeOverride {
       Text: { defaultProps: { size: 'md' } },
       Card: { defaultProps: { shadow: 'sm', radius: 'lg', padding: 'lg' } },
       Paper: { defaultProps: { shadow: 'xs', radius: 'lg' } },
-      Badge: { defaultProps: { radius: 'xl' } },
+      // tt: Mantine writes badges in capitals, which are harder to read and don't exist in Hebrew.
+      Badge: { defaultProps: { radius: 'xl', tt: 'none' } },
     },
   });
 }

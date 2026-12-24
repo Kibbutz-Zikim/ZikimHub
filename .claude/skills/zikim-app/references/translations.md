@@ -49,9 +49,7 @@ Use `t('key', { count })` with suffixed keys. Forms required by the check:
 - Format numbers, dates and times with `useFormat()` before inserting them:
   `t('due', { date: format.date(due, { dateStyle: 'long' }) })`.
 - `format.relative(value, unit)` takes a signed number and a unit you choose
-  (`format.relative(-2, 'day')` → "שלשום" / "2 days ago"). **Known issue:** in Hebrew, one and two
-  hours/minutes come out as "לפני שעה (1)". Until it's fixed, prefer days for anything over a
-  day, or show the time instead.
+  (`format.relative(-2, 'day')` → "שלשום" / "2 days ago").
 
 ## Showing a specific language
 

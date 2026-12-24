@@ -9,7 +9,7 @@ The goal for the hackathon is not a finished hub. It's a hub that participants' 
 - [x] GitHub: a free organization (`Kibbutz-Zikim`), public repo `ZikimHub`. Done 2026-12-20.
 - [x] Supabase organization and the **dev** project ("Zikim Hub", eu-central-1, free). Done 2026-12-21. Prod project: later (P1).
 - [ ] ~~Cloudflare account~~: not needed for the hackathon. GitHub Pages only for now; participants preview locally (open topic 13).
-- [ ] A dedicated Gmail account for sending sign-in codes (2-step verification on, plus an app password).
+- [x] A dedicated Gmail account for sending sign-in codes (2-step verification on, plus an app password).
 - [ ] A private GitHub repo `zikimhub-backups` (can wait until after the hackathon).
 
 ## Status on Mon 2026-12-21
@@ -18,11 +18,11 @@ The goal for the hackathon is not a finished hub. It's a hub that participants' 
 
 **Slipped, blocked on accounts:** the Supabase schema, email-code sign-in, and the SDK user, roles and data client (no Supabase dev project or sender Gmail yet). ~~PWA install support~~ (done 12-21). Per-PR preview deploys (waiting on the hosting decision, open topic 13).
 
-**Done since (12-21, later):** the hub schema with RLS on dev, allowlisted email-code sign-in (waiting on the sender Gmail to test with real email), dev test accounts with password sign-in, SDK 0.2.0 `useCurrentUser()`, CODEOWNERS, PR and SDK-proposal templates, branch protection on `main`.
+**Done since (12-21, later):** the hub schema with RLS on dev, allowlisted email-code sign-in (tested with a real email on 12-24), dev test accounts with password sign-in, SDK 0.2.0 `useCurrentUser()`, CODEOWNERS, PR and SDK-proposal templates, branch protection on `main`.
 
-**Done 12-23:** `pnpm new-app` (new apps no longer need a `package.json`), the People app, developer mode, the participant quick start ([he](quick-start.he.md), [en](quick-start.en.md)).
+**Done 12-23:** `pnpm new-app` (new apps no longer need a `package.json`), the People app, developer mode, kit fixes from the rehearsals (SDK 0.7.0), the participant quick start ([he](quick-start.he.md), [en](quick-start.en.md)).
 
-**Not started:** migration/RLS and Playwright + axe gates, fake seed data, inviting collaborators (needs participant GitHub usernames, organizer question B1). Kit fixes found in the rehearsals (all-caps badges, unlabelled modal close button, wrapping at extra-large text, `NumberInput` in Hebrew, Hebrew relative time, a key check for translations used in code).
+**Not started:** migration/RLS and Playwright + axe gates, fake seed data, inviting collaborators (needs participant GitHub usernames, organizer question B1). Still open from the rehearsals: `SegmentedControl` and `OptionCard` at extra-large text, and a key check for translations used in code.
 
 ## Before the hackathon (P0)
 

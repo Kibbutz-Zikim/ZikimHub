@@ -47,7 +47,7 @@ export function AppSection() {
           <Fact label={t('app.context.roles')}>
             <Group gap="xs">
               {manifest.roles.map((role) => (
-                <Badge key={role} variant="light" tt="none">
+                <Badge key={role} variant="light">
                   {t(`app.roles.${role}`)}
                 </Badge>
               ))}
@@ -56,7 +56,7 @@ export function AppSection() {
           <Fact label={t('app.context.environments')}>
             <Group gap="xs">
               {manifest.environments.map((env) => (
-                <Badge key={env} variant="light" color="sunset" tt="none">
+                <Badge key={env} variant="light" color="sunset">
                   {t(`app.environments.${env}`)}
                 </Badge>
               ))}
@@ -67,7 +67,7 @@ export function AppSection() {
               <Text component="span" ff="monospace" dir="ltr">
                 {manifest.sdkVersion}
               </Text>
-              <Badge variant="light" color={upToDate ? 'green' : 'yellow'} tt="none">
+              <Badge variant="light" color={upToDate ? 'green' : 'yellow'}>
                 {upToDate ? t('app.context.upToDate') : t('app.context.outdated', { SDK_VERSION })}
               </Badge>
             </Group>

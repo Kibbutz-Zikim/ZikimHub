@@ -69,8 +69,8 @@ const CODE: Record<Tab, string> = {
 <SegmentedControl data={[…]} />
 // preferred
 <OptionCard selected={x === 'a'} onClick={() => setX('a')}>…</OptionCard>`,
-  display: `// tt="none" until the theme fixes caps
-<Badge variant="light" tt="none">{t('new')}</Badge>
+  display: `// short words, shown as written
+<Badge variant="light">{t('new')}</Badge>
 // soft shadow, no border needed
 <Card>…</Card>
 <Paper p="md">…</Paper>
@@ -85,9 +85,7 @@ const CODE: Record<Tab, string> = {
 <Group gap="sm"><Loader size="sm" /><Text>{t('loading')}</Text></Group>
 <Skeleton height="1.5rem" radius="md" />
 <Modal opened={open} onClose={close} title={t('title')}>
-  …
-  // labelled close
-  <Button variant="default" onClick={close}>{t('close')}</Button>
+  … // the × already says "Close"
 </Modal>`,
   kit: `import { IconBubble, AppTile, OptionCard, Section, StateMessage } from '@zikim/ui';
 
@@ -315,17 +313,11 @@ function Display() {
     <Stack gap="xl">
       <Sample label={t('gallery.display.badges')}>
         <Group gap="sm">
-          <Badge tt="none">{t('gallery.display.filled')}</Badge>
-          <Badge variant="light" tt="none">
-            {t('gallery.display.light')}
-          </Badge>
-          <Badge variant="outline" tt="none">
-            {t('gallery.display.outline')}
-          </Badge>
-          <Badge variant="dot" tt="none">
-            {t('gallery.display.dot')}
-          </Badge>
-          <Badge color="sunset" variant="light" tt="none">
+          <Badge>{t('gallery.display.filled')}</Badge>
+          <Badge variant="light">{t('gallery.display.light')}</Badge>
+          <Badge variant="outline">{t('gallery.display.outline')}</Badge>
+          <Badge variant="dot">{t('gallery.display.dot')}</Badge>
+          <Badge color="sunset" variant="light">
             {t('gallery.display.accent')}
           </Badge>
         </Group>
@@ -425,20 +417,8 @@ function Feedback() {
           </Button>
         </Group>
       </Sample>
-      <Modal
-        opened={open}
-        onClose={() => setOpen(false)}
-        title={t('gallery.feedback.modalTitle')}
-        closeButtonProps={{ 'aria-label': t('common.close') }}
-      >
-        <Stack gap="lg">
-          <Text>{t('gallery.feedback.modalText')}</Text>
-          <Group justify="flex-end">
-            <Button variant="default" onClick={() => setOpen(false)}>
-              {t('common.close')}
-            </Button>
-          </Group>
-        </Stack>
+      <Modal opened={open} onClose={() => setOpen(false)} title={t('gallery.feedback.modalTitle')}>
+        <Text>{t('gallery.feedback.modalText')}</Text>
       </Modal>
     </Stack>
   );

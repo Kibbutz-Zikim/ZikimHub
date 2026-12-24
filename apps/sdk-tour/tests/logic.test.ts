@@ -11,6 +11,7 @@ describe('formatterFor', () => {
 
   it('uses words for yesterday, like useFormat()', () => {
     expect(formatterFor('en').relative(-1, 'day')).toBe('yesterday');
+    expect(formatterFor('he').relative(-1, 'hour')).toBe('לפני שעה');
   });
 });
 

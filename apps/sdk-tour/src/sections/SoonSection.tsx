@@ -31,7 +31,7 @@ export function SoonSection() {
           <Demo key={item.id} icon={item.icon} title={t(`soon.items.${item.id}.title`)}>
             <Stack gap="md">
               <Group>
-                <Badge variant="light" color="sunset" tt="none">
+                <Badge variant="light" color="sunset">
                   {t('soon.badge')}
                 </Badge>
               </Group>

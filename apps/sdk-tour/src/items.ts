@@ -46,8 +46,7 @@ export function validItems(records: AppRecord<TourItem>[]): AppRecord<TourItem>[
 
 /**
  * How long ago something was added, in a form that reads well in all four languages.
- * Hebrew writes one or two minutes or hours as "לפני שעה (1)" (a known issue), so the demo says
- * "just now", then the time of day, then whole days.
+ * "Just now", then the time of day, then whole days.
  */
 export type WhenAdded =
   { kind: 'now' } | { kind: 'today'; at: Date } | { kind: 'days'; days: number };

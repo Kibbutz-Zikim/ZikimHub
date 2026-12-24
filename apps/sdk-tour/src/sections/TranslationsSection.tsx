@@ -70,7 +70,8 @@ export function TranslationsSection() {
   const { t } = useAppT();
   const { locale } = useSettings();
   const format = useFormat();
-  const [count, setCount] = useState(2);
+  const [countField, setCountField] = useState<number | string>(2);
+  const count = Number(countField) || 0;
   // Start with text in the "other" direction, so the difference shows right away.
   const [typed, setTyped] = useState(() =>
     t('translations.direction.sample', { lng: locale === 'he' ? 'en' : 'he' }),
@@ -91,7 +92,7 @@ export function TranslationsSection() {
                 key={n}
                 variant={n === count ? 'filled' : 'default'}
                 aria-pressed={n === count}
-                onClick={() => setCount(n)}
+                onClick={() => setCountField(n)}
               >
                 {format.number(n)}
               </Button>
@@ -99,12 +100,12 @@ export function TranslationsSection() {
           </Group>
           <NumberInput
             label={t('translations.plurals.howMany')}
-            value={count}
+            value={countField}
             min={0}
             max={10_000_000}
             allowDecimal={false}
             allowNegative={false}
-            onChange={(v) => setCount(typeof v === 'number' ? v : 0)}
+            onChange={setCountField}
             maw="16rem"
           />
           <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
@@ -122,7 +123,7 @@ export function TranslationsSection() {
                     <Text fz="sm" c="dimmed">
                       {t('translations.plurals.form')}
                     </Text>
-                    <Badge variant="light" tt="none" ff="monospace" dir="ltr">
+                    <Badge variant="light" ff="monospace" dir="ltr">
                       {`_${pluralForm(l, count)}`}
                     </Badge>
                   </Group>
@@ -163,7 +164,7 @@ export function TranslationsSection() {
           <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
             <Paper p="md" bg="sand.0" shadow="none">
               <Stack gap="xs">
-                <Badge variant="light" color="green" tt="none">
+                <Badge variant="light" color="green">
                   {t('translations.direction.withAuto')}
                 </Badge>
                 <Text dir="auto" fz="lg" mih="1.6em">
@@ -173,7 +174,7 @@ export function TranslationsSection() {
             </Paper>
             <Paper p="md" bg="sand.0" shadow="none">
               <Stack gap="xs">
-                <Badge variant="light" color="red" tt="none">
+                <Badge variant="light" color="red">
                   {t('translations.direction.withoutAuto')}
                 </Badge>
                 <Text fz="lg" mih="1.6em">

@@ -83,24 +83,19 @@ and open the issue.
 - **Missing components:** no Chip, Menu, toast notification, Accordion, date picker or image
   picker. Build simple versions from `Button`, `Badge`, `Card` and `Group`, or use `TextInput` with
   `type="date"` / `type="time"`.
-- **Badge** text is upper-case in English, Spanish and Portuguese by default. Pass `tt="none"` until
-  the theme fixes it.
-- **Modal**'s close button is an icon without a label. Add a labelled "Close" `Button` inside the
-  modal as well.
 - **SegmentedControl** doesn't wrap, so long labels get cut off at large text sizes. Prefer
   `OptionCard`s in a `SimpleGrid` for choices.
 - **Button sizes:** keep the default size (48 px tall). Don't pass `size="md"` or smaller: it makes
   touch targets too small. The same goes for the small up/down arrows of `NumberInput`: offer
   `Button`s for "−" and "+" next to it when people will change the number often.
-- **Extra-large text, especially in Portuguese and Spanish:** `AppTile` text can overflow in two
-  columns, so switch grids to one column when `useSettings().textSize === 'xlarge'`.
-- **NumberInput** shows a negative number as "2-" in Hebrew. Pass `dir="ltr"` to it.
+- **Extra-large text, especially in Portuguese and Spanish:** long words in an
+  `AppTile` get split in two columns. Where that reads badly, switch the grid to one column when
+  `useSettings().textSize === 'xlarge'`.
 - **High contrast:** `Alert` keeps its tinted background and `Skeleton` is hard to see. Don't rely on
   them alone to carry meaning; the text must say it.
 - **Styling:** use kit props first (`variant`, `color`, `size`, spacing props like `p`, `mt`, `gap`).
   A small `style` or `styles` tweak inside your own component is acceptable when a prop can't do it.
   Don't add CSS files, global styles or hard-coded colours.
-- **Hebrew relative time:** `format.relative` shows "לפני שעה (1)" for one or two hours or minutes.
 
 ## Real money
 

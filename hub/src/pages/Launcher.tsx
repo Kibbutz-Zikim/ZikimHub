@@ -28,7 +28,7 @@ function greetingKey(hour: number) {
 
 export function Launcher({ apps }: { apps: RegisteredApp[] }) {
   const { t } = useTranslation('hub');
-  const { locale } = useSettings();
+  const { locale, textSize } = useSettings();
   const format = useFormat();
   const navigate = useNavigate();
   const now = new Date();
@@ -55,7 +55,11 @@ export function Launcher({ apps }: { apps: RegisteredApp[] }) {
       ) : (
         <Stack gap="md">
           <Title order={2}>{t('launcher.title')}</Title>
-          <SimpleGrid cols={{ base: 2, sm: 3, md: 4 }} spacing="md" verticalSpacing="md">
+          <SimpleGrid
+            cols={{ base: textSize === 'xlarge' ? 1 : 2, sm: 3, md: 4 }}
+            spacing="md"
+            verticalSpacing="md"
+          >
             {apps.map(({ manifest }) => (
               <AppTile
                 key={manifest.slug}

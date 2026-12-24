@@ -241,21 +241,21 @@ export function Profile({ apps }: { apps: RegisteredApp[] }) {
 
       <Section title={t('profile.roles')} icon="🏷️">
         <Group gap="sm">
-          <Badge size="lg" tt="none" variant="light">
+          <Badge size="lg" variant="light">
             {isChild ? t('profile.roleChild') : t('profile.roleMember')}
           </Badge>
           {me.isHubAdmin && (
-            <Badge size="lg" tt="none" color="sunset" variant="light">
+            <Badge size="lg" color="sunset" variant="light">
               {t('profile.roleHubAdmin')}
             </Badge>
           )}
           {isDeveloper && (
-            <Badge size="lg" tt="none" color="green" variant="light">
+            <Badge size="lg" color="green" variant="light">
               {t('people.developer')}
             </Badge>
           )}
           {me.appAdminOf.map((slug) => (
-            <Badge key={slug} size="lg" tt="none" color="green" variant="light">
+            <Badge key={slug} size="lg" color="green" variant="light">
               {t('profile.roleAppAdmin', { app: appName(slug) })}
             </Badge>
           ))}
@@ -281,7 +281,6 @@ export function Profile({ apps }: { apps: RegisteredApp[] }) {
         opened={confirmEverywhere}
         onClose={() => setConfirmEverywhere(false)}
         title={t('profile.everywhereTitle')}
-        closeButtonProps={{ 'aria-label': t('profile.cancel') }}
       >
         <Stack gap="md">
           <Text>{t('profile.everywhereText')}</Text>

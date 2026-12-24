@@ -4,7 +4,7 @@ Everything a sub-app can use, with an example. **Check here before building anyt
 (ADR 0012). If something you need is missing, see "Needing something the SDK doesn't have" in the
 `zikim-app` skill.
 
-Current version: **SDK 0.6.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
+Current version: **SDK 0.7.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## `@zikim/sdk`
 
@@ -16,7 +16,7 @@ Current version: **SDK 0.6.0**. Changes: [CHANGELOG.md](CHANGELOG.md).
 | `AppManifest`    | Type of `manifest.json`.                             | `manifest as AppManifest`                     |
 | `HubRole`        | `'member' \| 'child'`.                               | `manifest.roles.includes('child')`            |
 | `HubEnvironment` | `'dev' \| 'prod'`.                                   |                                               |
-| `SDK_VERSION`    | The SDK version string, for `manifest.sdkVersion`.   | `SDK_VERSION // "0.6.0"`                      |
+| `SDK_VERSION`    | The SDK version string, for `manifest.sdkVersion`.   | `SDK_VERSION // "0.7.0"`                      |
 | `AppContext`     | For tests only: provides `useApp()` outside the hub. | See the `zikim-app` skill, testing reference. |
 
 ### The signed-in person
@@ -99,8 +99,8 @@ Rules and good habits:
 | `format.number(value, options?)` | `format.number(12.5, { style: 'unit', unit: 'kilometer' })`          | "12.5 ק״מ"              |
 | `format.relative(value, unit)`   | `format.relative(3, 'day')`                                          | "בעוד 3 ימים"           |
 
-Options are the standard `Intl.DateTimeFormat` / `Intl.NumberFormat` options. Known issue:
-`format.relative` in Hebrew shows "לפני שעה (1)" for one or two hours or minutes.
+Options are the standard `Intl.DateTimeFormat` / `Intl.NumberFormat` options.
+Outside a component, or for a language other than the reader's: `formatRelative(locale, value, unit)`.
 
 ## `@zikim/ui`
 
@@ -130,10 +130,12 @@ Example: `<StateMessage icon="🍋" title={t('empty.title')} action={{ label: t(
 ### Standard building blocks
 
 Layout: `Box`, `Container`, `Stack`, `Group`, `Grid`, `SimpleGrid`, `Center`, `Divider`, `Paper`, `Card`.
-Text: `Title`, `Text`, `Anchor`, `List`, `Badge` (pass `tt="none"` for now).
+Text: `Title`, `Text`, `Anchor`, `List`, `Badge`.
 Actions and inputs: `Button`, `TextInput`, `Textarea`, `NumberInput`, `Select`, `Checkbox`,
 `Radio`, `Switch`, `SegmentedControl` (short labels only).
-Feedback and structure: `Alert`, `Loader`, `Skeleton`, `Modal`, `Tabs`, `Table`, `Image`.
+`NumberInput` gives `''` or `'-'` while someone types: keep that value in state
+(`useState<number | string>`) and convert it where you use it (`Number(value) || 0`).
+Feedback and structure: `Alert`, `Loader`, `Skeleton`, `Modal` (its × already says "Close", translated), `Tabs`, `Table`, `Image`.
 
 Not available yet: icons, Chip, Menu, toast notifications, Accordion, date picker, image
 picker. Also not yet in the SDK: navigation, uploads, notifications.

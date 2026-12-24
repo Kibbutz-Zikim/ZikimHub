@@ -1,2 +1,2 @@
 /** Keep in sync with package.json and CHANGELOG.md (ADR 0012). */
-export const SDK_VERSION = '0.6.0';
+export const SDK_VERSION = '0.7.0';

@@ -60,3 +60,13 @@ it('uses the Hebrew form for two', async () => {
   expect(screen.getByText('שני תפוחים בסל')).toBeVisible();
   expect(screen.getByText('2 apples in the basket')).toBeVisible();
 });
+
+it('lets people type a negative number', async () => {
+  const user = userEvent.setup();
+  await renderApp('en');
+  await user.click(await screen.findByRole('button', { name: /Formatting lab/ }));
+  const field = screen.getByRole('textbox', { name: 'How far from now' });
+  await user.clear(field);
+  await user.type(field, '-3');
+  expect(field).toHaveValue('-3');
+});

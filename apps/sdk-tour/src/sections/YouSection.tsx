@@ -99,14 +99,14 @@ function SignedIn({ me }: { me: CurrentUser }) {
         <Fact label={t('you.me.roles')}>
           <Group gap="xs">
             {me.roles.map((role) => (
-              <Badge key={role} variant="light" tt="none">
+              <Badge key={role} variant="light">
                 {t(`app.roles.${role}`)}
               </Badge>
             ))}
           </Group>
         </Fact>
         <Fact label={t('you.me.admin')}>
-          <Badge variant="light" color={me.isAppAdmin ? 'green' : 'gray'} tt="none">
+          <Badge variant="light" color={me.isAppAdmin ? 'green' : 'gray'}>
             {me.isAppAdmin ? `✅ ${t('you.me.adminYes')}` : t('you.me.adminNo')}
           </Badge>
         </Fact>

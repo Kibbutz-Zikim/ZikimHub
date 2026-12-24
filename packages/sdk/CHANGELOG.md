@@ -4,6 +4,21 @@ Written for the agents and people who build sub-apps (ADR 0012). Each entry says
 to update your app, and gives an example. Before working on an app, read every entry newer than
 its `manifest.json` `sdkVersion`, then set `sdkVersion` to the newest version.
 
+## 0.7.0 (2026-12-23)
+
+Fixes in the kit and the SDK. Your app gets them without any change:
+
+- **`Badge`** shows text as you wrote it, no longer in capitals.
+- **`Modal`**'s close button now says "Close" in the reader's language and is 48 px high.
+- **`AppTile`** breaks long words inside the tile at large text sizes.
+- **`NumberInput`** shows negative numbers correctly in Hebrew ("-2", not "2-").
+- **`format.relative`** in Hebrew no longer adds a digit: "לפני שעה", not "לפני שעה (1)".
+- **New:** `formatRelative(locale, value, unit)`, the same text for a language you choose.
+
+How to update: nothing to do. You can remove these workarounds: `tt="none"` on a `Badge`, an
+`aria-label` in a `Modal`'s `closeButtonProps`, and `dir="ltr"` on a `NumberInput`. To word the close button
+differently, pass `closeButtonProps={{ children: t('…') }}`.
+
 ## 0.6.0 (2026-12-23)
 
 - **New manifest field: `developerOnly`** (optional). `true` hides the app from everyone except

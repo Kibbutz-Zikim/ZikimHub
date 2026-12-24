@@ -64,8 +64,7 @@
     "copied": "Copiado"
   },
   "common": {
-    "yourLanguage": "Tu idioma",
-    "close": "Cerrar"
+    "yourLanguage": "Tu idioma"
   },
   "fruit": {
     "apple": "Manzana",
@@ -207,10 +206,6 @@
       "number": "Número",
       "unit": "Con unidad",
       "relative": "Desde ahora"
-    },
-    "knownIssue": {
-      "title": "Problema conocido",
-      "message": "En hebreo, una o dos horas o minutos salen como \"{{example}}\". Usa días o muestra la hora."
     }
   },
   "settings": {
@@ -341,7 +336,7 @@
       "modal": "Ventana",
       "openModal": "Abrir una ventana",
       "modalTitle": "Una ventana",
-      "modalText": "Añade un botón Cerrar con texto: el de la esquina es solo un icono."
+      "modalText": "El botón de cerrar de la esquina viene con la ventana, ya traducido."
     },
     "kit": {
       "bubbles": "IconBubble: arena, mar, atardecer",
