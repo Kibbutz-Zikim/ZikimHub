@@ -43,6 +43,8 @@ export type Service = {
   bookableUntil: string | null;
   eventTypeField: FieldMode;
   participantsField: FieldMode;
+  /** Missing in services saved before it existed: see `phoneMode`. */
+  phoneField?: FieldMode;
   rulesText: string;
   equipmentText: string;
   keyText: string;
@@ -77,6 +79,11 @@ export type BookingDetails = {
   serviceId: string;
   eventType: string;
   participants: number | null;
+  /**
+   * Only when the service asks for one and the person has none in their hub profile. Private like the
+   * rest of this record: never put it in `bookings`, which everyone can read.
+   */
+  phone?: string;
   managerNote: string;
   lang: Lang;
   /** The language of `managerNote`, once there is one. */
@@ -120,6 +127,7 @@ export function isService(v: unknown): v is Service {
     (v.bookableUntil === null || isDate(v.bookableUntil)) &&
     oneOf(FIELD_MODES, v.eventTypeField) &&
     oneOf(FIELD_MODES, v.participantsField) &&
+    (v.phoneField === undefined || oneOf(FIELD_MODES, v.phoneField)) &&
     [v.name, v.icon, v.rulesText, v.equipmentText, v.keyText, v.costText, v.moreText].every(isText)
   );
 }
@@ -151,6 +159,7 @@ export function isBookingDetails(v: unknown): v is BookingDetails {
     isId(v.serviceId) &&
     isText(v.eventType) &&
     (v.participants === null || isCount(v.participants)) &&
+    (v.phone === undefined || isText(v.phone)) &&
     isText(v.managerNote) &&
     oneOf(LANGS, v.lang) &&
     (v.noteLang === undefined || oneOf(LANGS, v.noteLang))

@@ -95,14 +95,18 @@
     "noteHint": "It is sent with the action you choose.",
     "formerMember": "Former member",
     "phone": "Phone",
-    "phoneNone": "No number in their profile",
-    "phoneFailed": "We couldn’t load the number."
+    "phoneNone": "No phone number",
+    "phoneFailed": "We couldn’t load the number.",
+    "phoneOptional": "Phone (optional)",
+    "phoneHint": "So the manager can call about the booking. Only the service managers can see this.",
+    "phoneFromProfile": "The manager will see the number in your profile. No need to write it again."
   },
   "fieldError": {
     "time": "Choose a time.",
     "eventType": "Write what the event is.",
     "participants": "Write how many people, at least 1.",
-    "agreed": "Read the rules and tick this box."
+    "agreed": "Read the rules and tick this box.",
+    "phone": "Write a full phone number, for example 0500000000."
   },
   "request": {
     "title": {
@@ -134,7 +138,7 @@
     "toHome": "Back to the start",
     "privacy": {
       "title": "Who can see this booking?",
-      "name": "In the app’s screens, only the service managers see who booked. But your name is saved with the time, and anyone signed in could find it outside the screens. The kind of event and the number of people are visible only to the managers.",
+      "name": "In the app’s screens, only the service managers see who booked. But your name is saved with the time, and anyone signed in could find it outside the screens. The kind of event, the number of people and the phone number are visible only to the managers.",
       "phone": "The service managers can also see the phone number in your profile.",
       "noPhone": "So the manager can call you, you can add a phone number in your profile. It’s optional."
     }

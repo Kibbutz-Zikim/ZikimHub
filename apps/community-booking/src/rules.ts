@@ -1,6 +1,14 @@
 /** The booking rules, as pure functions. They depend only on a service's settings, never on which service it is. */
 import type { AppRecord } from '@zikim/sdk';
-import type { Block, Booking, BookingRecord, BookingStatus, DayHours, Service } from './data';
+import type {
+  Block,
+  Booking,
+  BookingRecord,
+  BookingStatus,
+  DayHours,
+  FieldMode,
+  Service,
+} from './data';
 import {
   DAY_MINUTES,
   addDays,
@@ -210,17 +218,38 @@ export function canResidentCancel(record: BookingRecord, now: string): boolean {
 export type BookingForm = TimeRange & {
   eventType: string;
   participants: number | null;
+  phone: string;
 };
 
-export type FieldProblem = 'eventType' | 'participants';
+export type FieldProblem = 'eventType' | 'participants' | 'phone';
 
-export function fieldProblems(service: Service, form: BookingForm): FieldProblem[] {
+/** 9 to 15 digits, however people space them. */
+function isPhone(text: string): boolean {
+  return /^\+?\d{9,15}$/.test(text.replace(/[\s().-]/g, ''));
+}
+
+/** Whether the manager needs a number to call. By default yes for events, no for a game. */
+export function phoneMode(service: Service): FieldMode {
+  return service.phoneField ?? (service.eventTypeField === 'required' ? 'required' : 'off');
+}
+
+/** `hasPhone`: there is a number in their hub profile, so they don't have to write one. */
+export function fieldProblems(
+  service: Service,
+  form: BookingForm,
+  hasPhone = false,
+): FieldProblem[] {
   const problems: FieldProblem[] = [];
   if (service.eventTypeField === 'required' && !form.eventType.trim()) problems.push('eventType');
   const { participants } = form;
   const bad = participants !== null && !(Number.isInteger(participants) && participants > 0);
   const missing = service.participantsField === 'required' && participants === null;
   if (service.participantsField !== 'off' && (bad || missing)) problems.push('participants');
+  const mode = phoneMode(service);
+  const phone = form.phone.trim();
+  if (mode !== 'off' && !hasPhone && (phone ? !isPhone(phone) : mode === 'required')) {
+    problems.push('phone');
+  }
   return problems;
 }
 
