@@ -1,0 +1,447 @@
+{
+  "example": "Ejemplo",
+  "edit": "Editar",
+  "me": "Yo",
+  "formerMember": "Alguien que ya no está registrado",
+  "saveFailed": "No pudimos guardar y no cambió nada. Revisa tu conexión a internet e inténtalo de nuevo.",
+  "day": {
+    "today": "Hoy",
+    "tomorrow": "Mañana"
+  },
+  "kinds": {
+    "shop": "Tienda",
+    "clinic": "Consultorio",
+    "pool": "Piscina",
+    "post": "Correo",
+    "cafe": "Cafetería",
+    "pub": "Bar",
+    "library": "Biblioteca",
+    "office": "Secretaría",
+    "other": "Otro lugar"
+  },
+  "load": {
+    "errorTitle": "No pudimos cargar la información",
+    "errorMessage": "Revisa tu conexión a internet e inténtalo de nuevo.",
+    "retry": "Intentar de nuevo",
+    "old": "No pudimos actualizar. Es posible que esta información ya no esté al día."
+  },
+  "places": {
+    "title": "¿Qué está abierto ahora?",
+    "open": "Abierto",
+    "closed": "Cerrado",
+    "until": "Hasta las {{time}}",
+    "opensToday": "Abre hoy a las {{time}}",
+    "opensTomorrow": "Abre mañana a las {{time}}",
+    "opensOn": "Abre el {{day}} a las {{time}}",
+    "noHours": "Aún no sabemos cuándo abre",
+    "confirmed": "Horario revisado: {{when}}",
+    "stale": "⚠️ Horario revisado {{when}}. Confírmalo antes de ir.",
+    "staleManager": "⚠️ Horario revisado {{when}}. Conviene revisarlo y confirmarlo.",
+    "showWeek": "Ver horario",
+    "hideWeek": "Ocultar horario",
+    "special": "Horario especial",
+    "edit": "Actualizar horario",
+    "confirm": "El horario es correcto",
+    "emptyTitle": "Todavía no hay horarios",
+    "empty": "El equipo del tablón los añadirá pronto."
+  },
+  "events": {
+    "title": "Próximos eventos",
+    "today": "Hoy",
+    "week": "Esta semana",
+    "later": "Más adelante",
+    "cancelled": "Cancelado",
+    "emptyTitle": "Todavía no hay eventos próximos",
+    "view": "Cómo mostrarlos",
+    "list": "Lista",
+    "filterAudience": "Para quién",
+    "allAudiences": "Todos",
+    "noMatchTitle": "No hay eventos así por ahora",
+    "showAll": "Ver todos los eventos ({{number}})",
+    "open": "Ver detalles",
+    "signedUp": "✓ Te apuntaste",
+    "following": "🔔 Con avisos",
+    "filter": "🔎 Filtrar",
+    "hideFilter": "Cerrar el filtro",
+    "stopFilter": "Mostrar todo",
+    "dates": "🔁 {{number}} fechas",
+    "calendar": "Por semana",
+    "filterType": "Categoría",
+    "allTypes": "Todas",
+    "noMatch": "Prueba con otra categoría u otro público.",
+    "weekly": "🔁 Cada semana: {{day}}",
+    "empty": "Los eventos nuevos aparecerán aquí."
+  },
+  "notices": {
+    "title": "Avisos",
+    "important": "Aviso importante",
+    "by": "{{name}} · en el tablón hasta el {{date}}",
+    "emptyTitle": "No hay avisos por ahora",
+    "empty": "Los avisos nuevos aparecerán aquí.",
+    "noOther": "No hay más avisos."
+  },
+  "form": {
+    "save": "Guardar cambios",
+    "noContactHelp": "Sin números de teléfono ni correos electrónicos.",
+    "noContact": "Aquí hay un teléfono o un correo. Quítalo para continuar.",
+    "titleMissing": "Escribe un título.",
+    "typeMissing": "Elige una categoría.",
+    "dayMissing": "Elige una fecha.",
+    "timeMissing": "Elige una hora.",
+    "dayPassed": "Esa fecha ya pasó. Elige una posterior.",
+    "untilBefore": "El último día debe ser posterior al primero.",
+    "back": "Volver al tablón"
+  },
+  "leave": {
+    "title": "¿Salir sin guardar?",
+    "message": "Lo que escribiste aquí aún no se guardó.",
+    "stay": "Seguir editando",
+    "leave": "Salir sin guardar"
+  },
+  "eventForm": {
+    "edit": "Editar evento",
+    "what": "¿Qué es?",
+    "title": "Nombre del evento",
+    "titleMissing": "Escribe el nombre del evento.",
+    "place": "¿Dónde? (opcional)",
+    "details": "Más detalles (opcional)",
+    "when": "¿Cuándo?",
+    "day": "Fecha",
+    "from": "Empieza a las",
+    "to": "Termina a las (opcional)",
+    "sameTime": "Termina a la misma hora que empieza.",
+    "nextMorning": "Atención: termina al día siguiente, a las {{time}}.",
+    "nextMorning_day": "Atención: termina al día siguiente, {{day}}, a las {{time}}.",
+    "more": "Más detalles",
+    "signedUp": "Se apuntaron: {{people}}. Verán que se eliminó del tablón.",
+    "until": "Último día (opcional)",
+    "publish": "Publicar evento",
+    "removeTitle": "¿Se añadió por error?",
+    "who": "¿Para quién es?",
+    "whoHelp": "Puedes elegir varios. Si no eliges nada, es para todos.",
+    "signup": "Se puede apuntar en el tablón",
+    "signupHelp": "Quien se apunta ve un recordatorio el día antes y cualquier cambio, así que no hace falta volver a escribir en el grupo.",
+    "type": "Categoría",
+    "firstDay": "Primera fecha",
+    "repeats": {
+      "once": "Una sola vez",
+      "weekly": "Cada semana",
+      "dates": "En varias fechas"
+    },
+    "nextDay": "Fecha {{number}}",
+    "addDay": "Añadir una fecha",
+    "removeDay": "Quitar",
+    "removeDayNumber": "Quitar la fecha {{number}}",
+    "new": "Evento nuevo",
+    "copyHelp": "Los detalles se copiaron del otro evento. Elige una fecha nueva.",
+    "typeHelp": "Los residentes encuentran eventos y reciben avisos por categoría.",
+    "host": "¿Quién lo organiza? (opcional)",
+    "hostHelp": "Una persona o un grupo, para saber a quién preguntar.",
+    "removeHelp": "Si solo no se va a hacer, mejor cancélalo en la página del evento, para que todos lo vean. Elimina los que se añadieron por error."
+  },
+  "noticeForm": {
+    "edit": "Editar aviso",
+    "what": "¿Cuál es el aviso?",
+    "title": "Título",
+    "details": "Más detalles (opcional)",
+    "until": "Mostrar hasta",
+    "untilHelp": "Después de esta fecha, el aviso se quita del tablón.",
+    "important": "Importante: mostrar al principio del tablón",
+    "publish": "Publicar aviso",
+    "new": "Aviso nuevo"
+  },
+  "placeForm": {
+    "new": "Lugar nuevo",
+    "edit": "Actualizar horario: {{name}}",
+    "what": "¿Qué lugar?",
+    "kind": "Tipo de lugar",
+    "name": "Otro nombre (opcional)",
+    "nameNeeded": "Nombre del lugar",
+    "nameHelp": "Por ejemplo: Consultorio, enfermería",
+    "nameMissing": "Escribe el nombre del lugar.",
+    "note": "Una nota fija (opcional)",
+    "noteHelp": "Por ejemplo: análisis de sangre los lunes",
+    "week": "Una semana normal",
+    "weekHelp": "Si cierra después de medianoche, escribe la hora de cierre.",
+    "openOn": "Abre: {{day}}",
+    "from": "Abre",
+    "to": "Cierra",
+    "addRange": "Añadir más horas ese día",
+    "removeRange": "Quitar este horario",
+    "copyWeek": "Mismo horario hasta el jueves",
+    "timesMissing": "Escribe la hora de apertura y la de cierre.",
+    "specials": "Festivos y cambios",
+    "specialsHelp": "En estas fechas, este horario reemplaza al de la semana normal.",
+    "specialFrom": "Desde",
+    "specialUntil": "Hasta (opcional)",
+    "specialOpen": "Abierto, pero con otro horario",
+    "specialNote": "Motivo (opcional)",
+    "specialAdd": "Añadir un festivo o cambio",
+    "specialRemove": "Quitar este cambio",
+    "save": "Guardar horario"
+  },
+  "remove": {
+    "title": "Eliminar",
+    "button": "Eliminar del tablón",
+    "askTitle": "¿Eliminar del tablón?",
+    "ask": "No se puede deshacer.",
+    "confirm": "Eliminar",
+    "keep": "Dejar en el tablón"
+  },
+  "saved": {
+    "event": "Tu evento ya está en el tablón.",
+    "notice": "Tu aviso ya está en el tablón.",
+    "changed": "Tus cambios se guardaron.",
+    "cancelled": "El evento está marcado como cancelado.",
+    "restored": "El evento sí se hará.",
+    "removed": "Se eliminó del tablón.",
+    "hours": "El horario se guardó."
+  },
+  "summary": {
+    "button": "Preparar un resumen semanal",
+    "title": "Resumen semanal",
+    "label": "Texto para enviar",
+    "help": "Puedes cambiarlo, copiarlo y pegarlo en tu grupo de chat.",
+    "copy": "Copiar el texto",
+    "copied": "Copiado. Ahora pégalo en tu grupo.",
+    "failed": "No se pudo copiar. Selecciona el texto y cópialo.",
+    "heading": "Esta semana en el kibutz",
+    "hours": "Cambios de horario",
+    "nothing": "No hay eventos ni cambios esta semana.",
+    "why": "Un texto listo para pegar en el grupo, una vez por semana."
+  },
+  "trial": {
+    "title": "Versión de prueba",
+    "fill": "Llenar con ejemplos",
+    "clear": "Quitar los ejemplos",
+    "message": "Llena el tablón con ejemplos para probarlo y quítalos después. Llevan la palabra \"Ejemplo\"."
+  },
+  "examples": {
+    "clinicNote": "Análisis de sangre los lunes por la mañana",
+    "cafeClosed": "Cerrado por un evento privado",
+    "yoga": {
+      "title": "Clase de yoga",
+      "place": "El estudio"
+    },
+    "kidsCafe": {
+      "title": "Café del jardín: café para padres y manualidades para niños",
+      "place": "El césped"
+    },
+    "babies": {
+      "title": "Encuentro de padres y bebés",
+      "place": "La sala de actividades"
+    },
+    "fitness": {
+      "title": "Entrenamiento para jóvenes",
+      "place": "La cancha"
+    },
+    "market": {
+      "title": "Mercado de verduras local",
+      "place": "La plaza"
+    },
+    "lanterns": {
+      "title": "Paseo con faroles y fogata",
+      "place": "La arboleda",
+      "reason": "Por la lluvia. La nueva fecha se publicará aquí."
+    },
+    "barTalk": {
+      "title": "Noche en el bar: una historia personal",
+      "place": "El bar",
+      "details": "Alguien invitado cuenta su historia, escuchamos y hay cerveza. Apúntate para saber cuántas sillas preparar."
+    },
+    "party": {
+      "title": "Fiesta de los años 80",
+      "place": "El club"
+    },
+    "cleanup": {
+      "title": "Mañana de limpieza en la playa",
+      "place": "Nos vemos en el aparcamiento",
+      "details": "Trae gorra, agua y zapatos cerrados. Habrá guantes y bolsas."
+    },
+    "macrame": {
+      "title": "Taller de macramé para principiantes",
+      "place": "El estudio"
+    },
+    "talk": {
+      "title": "Café y charla: las aves de nuestra costa",
+      "place": "La biblioteca"
+    },
+    "water": {
+      "title": "Mañana no habrá agua por la mañana",
+      "details": "De 9:00 a 11:00, por una reparación en la tubería principal."
+    },
+    "garden": {
+      "title": "El huerto comunitario busca ayuda",
+      "details": "Nos vemos en el huerto el viernes por la mañana. Trae gorra y agua."
+    }
+  },
+  "types": {
+    "community": "Encuentro",
+    "culture": "Cultura",
+    "party": "Fiesta",
+    "sport": "Deporte",
+    "craft": "Taller",
+    "holiday": "Festividad",
+    "market": "Mercado y comida",
+    "volunteer": "Voluntariado"
+  },
+  "audiences": {
+    "everyone": "Para todos",
+    "babies": "Bebés y padres",
+    "families": "Niños y familias",
+    "youth": "Jóvenes",
+    "adults": "Adultos",
+    "seniors": "Mayores",
+    "women": "Mujeres",
+    "men": "Hombres"
+  },
+  "eventPage": {
+    "for": "Para: {{who}}",
+    "by": "Publicado por {{name}}",
+    "mine": "Publicado por ti",
+    "over": "Este evento ya pasó.",
+    "gone": "Este evento ya no está en el tablón",
+    "goneHelp": "Alguien del equipo del tablón lo eliminó.",
+    "dates": "Próximas fechas: {{dates}}",
+    "host": "Organiza: {{name}}",
+    "edit": "Editar el evento",
+    "manage": "Gestionar este evento",
+    "copy": "Copiar en un evento nuevo",
+    "cancel": "Cancelar el evento del {{day}}",
+    "cancelHelp": "Se queda en el tablón, marcado como cancelado, y quienes se apuntaron lo ven en \"Novedades para ti\".",
+    "cancelOne": "Solo se cancela esta fecha; las demás siguen. Quienes se apuntaron lo ven en \"Novedades para ti\".",
+    "reason": "¿Por qué? (opcional)",
+    "confirmCancel": "Cancelar el evento",
+    "keep": "No cancelar",
+    "restore": "Sí se hará: {{day}}",
+    "restoreHelp": "Se quita \"Cancelado\" y quienes se apuntaron lo ven en \"Novedades para ti\"."
+  },
+  "forYou": {
+    "title": "Novedades para ti",
+    "seen": "Visto, ocultar",
+    "removed": "Eliminado",
+    "cancelled": "Cancelado",
+    "changed": "Cambió",
+    "soon": "Recordatorio",
+    "new": "Evento nuevo",
+    "changes": {
+      "time": "Cambió la hora o la fecha.",
+      "place": "Cambió el lugar: {{place}}",
+      "status": "Sí se hará.",
+      "dates": "Cambiaron las fechas."
+    },
+    "toCalendar": "Añadir a mi calendario ({{number}})",
+    "calendarHelp": "Eventos que pediste y que aún no están en tu calendario o que cambiaron de hora.",
+    "inCalendar": "Si ya está en tu calendario, borra ahí la entrada anterior: el calendario no se actualiza solo."
+  },
+  "calendar": {
+    "week": "{{from}} – {{until}}",
+    "previous": "Semana anterior",
+    "next": "Semana siguiente",
+    "thisWeek": "Volver a esta semana",
+    "legend": "Categorías de esta semana",
+    "none": "Sin eventos"
+  },
+  "calendarFile": {
+    "also": "Ofrecerme añadirlos a mi calendario",
+    "reminder": "¿Cuándo avisarte?",
+    "remind": {
+      "hour": "1 hora antes",
+      "twoHours": "2 horas antes",
+      "day": "1 día antes",
+      "none": "Sin aviso"
+    },
+    "button": "Añadir al calendario",
+    "opened": "Si tu calendario no se abrió, abre el archivo descargado. El calendario no se actualiza solo: los cambios aparecen en el tablón.",
+    "count": "Eventos enviados a tu calendario: {{number}}. Si no se abrió, abre el archivo descargado.",
+    "offer": "¿Añadirlo también a tu calendario?",
+    "google": "Google Calendar",
+    "other": "Calendario de iPhone o PC",
+    "help": "Aparece un botón que añade tus eventos a tu calendario. Te avisa aunque el tablón esté cerrado."
+  },
+  "categories": {
+    "title": "Más como este",
+    "help": "Elige una categoría una vez y sus eventos nuevos aparecerán arriba de tu tablón.",
+    "subscribe": "Recibir avisos: {{name}}",
+    "stop": "✓ Recibes avisos: {{name}} · Dejar",
+    "done": "Ahora recibes avisos de {{name}}.",
+    "stopped": "Ya no recibes avisos de {{name}}. Los eventos que ya están en tu calendario se quedan ahí."
+  },
+  "signup": {
+    "title": "Apuntarse",
+    "updatesTitle": "Avisos sobre este evento",
+    "which": "¿Para qué fechas?",
+    "one": "Solo el {{day}}",
+    "every": "Todas las veces",
+    "everyInstead": "Apuntarme a todas las veces",
+    "howMany": "¿Cuántas personas van?",
+    "button": "Apuntarme",
+    "privacy": "Tu nombre y el número de personas se mostrarán aquí a todos los que usan el tablón.",
+    "onlyUpdates": "Solo recibir avisos, sin apuntarme",
+    "updates": "Recibir avisos del evento",
+    "private": "Los avisos son privados: tu nombre no aparecerá en el evento.",
+    "done": "Te apuntaste: {{people}}",
+    "doneEvery": "Te apuntaste a todas las veces: {{people}}",
+    "following": "Recibes avisos sobre este evento.",
+    "doneHelp": "El tablón te mostrará un aviso el día anterior y cualquier cambio de hora o lugar.",
+    "total": "Van: {{people}}",
+    "nobody": "Todavía no se apuntó nadie.",
+    "cancel": "Cancelar mi inscripción",
+    "stop": "Dejar de recibir avisos",
+    "left": "Cancelado. Si el evento ya está en tu calendario, bórralo ahí.",
+    "fewer": "Una persona menos",
+    "more": "Una persona más",
+    "change": "Actualizar el número de personas",
+    "changed": "El número de personas está actualizado.",
+    "away": "Te apuntaste a todas las veces, menos el {{day}}.",
+    "skip": "No puedo ir el {{day}}",
+    "skipped": "Anotado: no vas el {{day}}. Sigues en las demás fechas.",
+    "comeAfterAll": "Sí puedo ir el {{day}}",
+    "cancelEvery": "Cancelar todas mis fechas",
+    "people_one": "{{count}} persona",
+    "people_many": "{{count}} personas",
+    "people_other": "{{count}} personas"
+  },
+  "subscriptions": {
+    "button": "Elegir avisos",
+    "title": "Mis avisos",
+    "help": "Elige una vez lo que te interesa. Los eventos nuevos, recordatorios y cambios aparecen arriba del tablón, en \"Novedades para ti\". Cada elección se guarda al momento.",
+    "types": "Por categoría",
+    "audiences": "Por público",
+    "calendar": "Mi calendario",
+    "events": "Mis eventos",
+    "done": "Listo, volver al tablón",
+    "privacy": "Es privado: solo tú y el equipo del tablón pueden verlo.",
+    "again": "Añadir otra vez todos los eventos al calendario",
+    "againHelp": "Si el calendario no se abrió o en un teléfono nuevo. Lo que ya está en tu calendario puede aparecer dos veces."
+  },
+  "manage": {
+    "title": "Gestionar el tablón",
+    "onlyManagers": "Solo el equipo del tablón ve esta parte.",
+    "addEvent": "Añadir un evento",
+    "open": "Todas las opciones de gestión",
+    "ask": "¿Quieres publicar algo? Díselo a alguien del equipo del tablón.",
+    "add": "Añadir al tablón",
+    "newEvent": "Evento nuevo",
+    "newEventHelp": "Una vez, cada semana o en varias fechas.",
+    "newNotice": "Aviso nuevo",
+    "newPlace": "Lugar y horario",
+    "events": "Eventos en el tablón",
+    "noEvents": "Añade el primer evento aquí arriba.",
+    "copy": "Copiar",
+    "showAll": "Ver todo ({{number}})",
+    "showOver": "Eventos pasados ({{number}})",
+    "hideOver": "Ocultar eventos pasados",
+    "showOld": "Avisos pasados ({{number}})",
+    "hideOld": "Ocultar avisos pasados",
+    "places": "Horarios",
+    "noPlaces": "Todavía no hay lugares en el tablón."
+  },
+  "share": {
+    "button": "Compartir el evento",
+    "signup": "Detalles e inscripción en el tablón comunitario:",
+    "details": "Detalles en el tablón comunitario:",
+    "copied": "Copiado. Ahora pégalo en un mensaje.",
+    "failed": "No se pudo copiar. Inténtalo de nuevo."
+  }
+}
