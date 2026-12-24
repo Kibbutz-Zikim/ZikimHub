@@ -1,0 +1,20 @@
+{
+  "slug": "zikmarket",
+  "kind": "internal",
+  "name": {
+    "he": "זיקמרקט",
+    "en": "ZikMarket",
+    "es": "ZikMarket",
+    "pt": "ZikMarket"
+  },
+  "description": {
+    "he": "המרקטפלייס הקהילתי של קיבוץ זיקים — קונים, מוכרים, משאילים ועוזרים בין שכנים",
+    "en": "The Kibbutz Zikim community marketplace — buy, sell, lend and help neighbours",
+    "es": "El mercado comunitario del Kibutz Zikim — comprar, vender, prestar y ayudar entre vecinos",
+    "pt": "O mercado comunitário do Kibutz Zikim — comprar, vender, emprestar e ajudar vizinhos"
+  },
+  "icon": "🛍️",
+  "sdkVersion": "0.11.0",
+  "environments": ["dev"],
+  "roles": ["member"]
+}
