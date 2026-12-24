@@ -1,6 +1,6 @@
 # 0004 — Supabase backend, Cloudflare Pages hosting, $0 budget
 
-**Status:** Accepted (2026-12-19)
+**Status:** Accepted (2026-12-19). The hosting part is replaced by [ADR 0017](0017-github-pages-and-moving-later.md): GitHub Pages for now.
 
 ## Context
 

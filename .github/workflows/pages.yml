@@ -1,5 +1,5 @@
 # Showcase site on GitHub Pages: shows the organizers the hub's look and feel.
-# Final hosting is still an open topic (docs/open-topics.md); ADR 0004 is unchanged.
+# Hosting: ADR 0017. The residents' app will get its own host name, not a folder next to this one.
 # Built as the dev environment, so the "development environment" strip is shown and
 # dev-only demo apps are included. It talks to the dev Supabase project (fake data): sign in
 # with an allowlisted email or a dev test account.

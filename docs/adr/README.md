@@ -23,3 +23,4 @@ To change a decision, add a new ADR that supersedes the old one. Don't rewrite h
 | [0014](0014-no-real-money.md)                 | No real money; wallet uses the kibbutz account system        | Proposed |
 | [0015](0015-app-data-record-store.md)         | App data: a shared record store first, per-app schemas later | Accepted |
 | [0016](0016-admin-apps-and-developer-mode.md) | Built-in admin apps and developer mode                       | Accepted |
+| [0017](0017-github-pages-and-moving-later.md) | GitHub Pages for now, and how we'd move later                | Accepted |

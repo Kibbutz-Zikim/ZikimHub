@@ -5,8 +5,8 @@
 
 ## Before anything goes wrong
 
-- [ ] At least 2 hub owners have Supabase, Cloudflare and GitHub admin access, with 2FA turned on.
-- [ ] At least 2 hub owners hold the `age` backup **private key**, offline (a password manager plus a printed copy).
+- [ ] At least 2 hub owners have Supabase and GitHub admin access, with 2FA turned on.
+- [ ] All 3 hub owners (at least 2 at any time) hold the `age` backup **private key**, offline (a password manager plus a printed copy).
 - [ ] The nightly backup workflow is green, and the last restore drill is less than 35 days old.
 - [ ] This runbook is linked from the README, and owners know where it is.
 
@@ -27,8 +27,8 @@
 
 ### B. Bad deploy (the whole hub is broken)
 
-1. Cloudflare Pages → the project → Deployments → **roll back** to the last good deployment (instant).
-2. Revert the bad commit on `main`.
+1. Revert the bad commit on `main`. The site redeploys by itself in a few minutes (ADR 0017).
+2. If that fails, start the deploy workflow by hand: GitHub → Actions → the Pages workflow → **Run workflow**.
 
 ### C. Bad migration: data corrupted or lost
 
@@ -53,14 +53,14 @@
 1. Supabase dashboard → the project → **Restore**.
 2. Check why the keep-alive workflow failed, and fix it.
 
-### F. Lost access to the Supabase, Cloudflare or GitHub account
+### F. Lost access to the Supabase or GitHub account
 
 1. Another hub owner with access takes over and removes the lost account's access.
-2. If **no one** has access: create new accounts and follow D (with backups from the private repo) plus a new Cloudflare project. This is why we keep 2 or more owners everywhere.
+2. If **no one** has access: create new accounts and follow D (with backups from the private repo) plus a new website address. This is why we keep 2 or more owners everywhere.
 
-### G. Leaked secret (service-role key, SMTP password, Cloudflare token)
+### G. Leaked secret (service-role key, SMTP password)
 
-1. **Rotate it immediately** at the provider (Supabase → API settings; Google account → app passwords; Cloudflare → API tokens).
+1. **Rotate it immediately** at the provider (Supabase → API settings; Google account → app passwords).
 2. Update the GitHub Actions secrets.
 3. Check the Supabase logs for misuse during the exposure window. If personal data may have been exposed, follow H.
 
