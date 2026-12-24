@@ -1,0 +1,253 @@
+import { useState } from 'react';
+import { useAppT, useCollection, useSettings } from '@zikim/sdk';
+import {
+  Alert,
+  Button,
+  Card,
+  Group,
+  IconBubble,
+  Section,
+  Select,
+  Stack,
+  StateMessage,
+  Text,
+} from '@zikim/ui';
+import type { CustomerSource } from '../customerSource';
+import { PURCHASES, type Product, type Purchase } from '../data';
+import { cartLines, isBlocked, totalOf, type Cart } from '../logic';
+import {
+  AdultsBadge,
+  HubListClosed,
+  isolate,
+  ListIsFull,
+  LoadFailed,
+  LoadingRows,
+  SaveFailed,
+  useMoney,
+  useSaving,
+} from '../parts';
+import { CustomerName } from './Customers';
+import type { ProductList } from './SellerSide';
+
+export function Sell({
+  customers: source,
+  products,
+  onAddCustomer,
+  onAddProduct,
+}: {
+  customers: CustomerSource;
+  products: ProductList;
+  onAddCustomer: () => void;
+  onAddProduct: () => void;
+}) {
+  const { t } = useAppT();
+  const { locale } = useSettings();
+  const money = useMoney();
+  const purchases = useCollection<Purchase>(PURCHASES);
+  const { busy, failed, run } = useSaving();
+  const [customerId, setCustomerId] = useState<string | null>(null);
+  const [cart, setCart] = useState<Cart>({});
+  const [saved, setSaved] = useState<{ name: string; total: number } | null>(null);
+
+  const { customers } = source;
+  const onSale = products.list
+    .filter((p) => p.data.active)
+    .sort((a, b) => a.data.name.localeCompare(b.data.name, locale));
+  const customer = customers.find((c) => c.id === customerId) ?? null;
+  const lines = cartLines(cart, onSale, customer);
+  const total = totalOf(lines);
+
+  function change(productId: string, by: number) {
+    setSaved(null);
+    setCart((now) => ({ ...now, [productId]: Math.max(0, (now[productId] ?? 0) + by) }));
+  }
+
+  async function save() {
+    if (!customer || lines.length === 0) return;
+    const purchase: Purchase = {
+      customerId: customer.id,
+      customerName: customer.name,
+      lines,
+      voided: false,
+    };
+    // On failure the customer and the products stay chosen, to try again.
+    if (!(await run(() => purchases.add(purchase, { visibility: 'private' })))) return;
+    setSaved({ name: customer.name, total });
+    setCart({});
+    setCustomerId(null);
+  }
+
+  const failedToLoad = source.status === 'error' || products.status === 'error';
+  if (failedToLoad) {
+    return (
+      <LoadFailed
+        onRetry={() => {
+          source.reload();
+          products.reload();
+        }}
+      />
+    );
+  }
+  if (source.status === 'loading' && customers.length === 0) return <LoadingRows />;
+  if (products.status === 'loading' && products.list.length === 0) return <LoadingRows />;
+  if (onSale.length === 0) {
+    return (
+      <StateMessage
+        icon="🏷️"
+        title={t('sell.noProducts')}
+        message={t('sell.noProductsHint')}
+        action={{ label: t('sell.toProducts'), onClick: onAddProduct }}
+      />
+    );
+  }
+  if (customers.length === 0) {
+    return (
+      <StateMessage
+        icon="👥"
+        title={t('sell.noCustomers')}
+        message={t('sell.noCustomersHint')}
+        action={{ label: t('sell.toCustomers'), onClick: onAddCustomer }}
+      />
+    );
+  }
+
+  return (
+    <Stack gap="lg">
+      <div aria-live="polite">
+        {saved && (
+          <Alert color="green" variant="light">
+            <Text>{t('sell.saved', { name: isolate(saved.name), total: money(saved.total) })}</Text>
+          </Alert>
+        )}
+      </div>
+
+      <Section title={t('sell.who')} icon="👤">
+        <Select
+          label={t('sell.customer')}
+          placeholder={t('sell.customerPlaceholder')}
+          searchable
+          clearable={false}
+          nothingFoundMessage={t('customers.noMatch')}
+          data={[...customers]
+            .sort((a, b) => a.name.localeCompare(b.name, locale))
+            .map((c) => ({
+              value: c.id,
+              label: c.child ? t('sell.childOption', { name: c.name }) : c.name,
+            }))}
+          value={customerId}
+          onChange={(value) => {
+            setSaved(null);
+            setCustomerId(value);
+          }}
+        />
+        {customer && (
+          <Group>
+            <CustomerName customer={customer} />
+          </Group>
+        )}
+        {customer && !customer.canBeCharged && <Text>{t('sell.noApproval')}</Text>}
+        {source.hubListClosed && <HubListClosed />}
+        {source.full && <ListIsFull />}
+      </Section>
+
+      <Section title={t('sell.what')} icon="🍻">
+        {products.full && <ListIsFull />}
+        <Stack gap="sm" component="ul" m={0} p={0} style={{ listStyle: 'none' }}>
+          {onSale.map(({ id, data }) => (
+            <ProductRow
+              key={id}
+              product={data}
+              qty={cart[id] ?? 0}
+              blocked={isBlocked(data, customer)}
+              onChange={(by) => change(id, by)}
+            />
+          ))}
+        </Stack>
+      </Section>
+
+      <Card>
+        <Stack gap="md">
+          <Group justify="space-between" aria-live="polite">
+            <Text fw={600} fz="lg">
+              {t('sell.total')}
+            </Text>
+            <Text fw={700} fz="xl">
+              {money(total)}
+            </Text>
+          </Group>
+          {failed && <SaveFailed />}
+          {(!customer || lines.length === 0) && (
+            <Text c="dimmed">{t(customer ? 'sell.chooseProducts' : 'sell.chooseCustomer')}</Text>
+          )}
+          <Button
+            loading={busy}
+            disabled={!customer || lines.length === 0}
+            onClick={() => void save()}
+          >
+            {t('sell.save')}
+          </Button>
+        </Stack>
+      </Card>
+    </Stack>
+  );
+}
+
+function ProductRow({
+  product,
+  qty,
+  blocked,
+  onChange,
+}: {
+  product: Product;
+  qty: number;
+  blocked: boolean;
+  onChange: (by: number) => void;
+}) {
+  const { t } = useAppT();
+  const money = useMoney();
+  return (
+    <Card component="li" shadow="none" bg="sand.0" padding="md">
+      <Group justify="space-between" gap="md">
+        <Group gap="md" wrap="nowrap" miw={0} style={{ flex: '1 1 12rem' }}>
+          <IconBubble size="md">{product.emoji}</IconBubble>
+          <Stack gap={2} miw={0} style={{ overflowWrap: 'anywhere' }}>
+            <Group gap="xs">
+              <Text fw={600}>
+                <bdi>{product.name}</bdi>
+              </Text>
+              {product.adultsOnly && <AdultsBadge />}
+            </Group>
+            <Text c="dimmed">{money(product.priceAgorot)}</Text>
+          </Stack>
+        </Group>
+        {blocked ? (
+          <Text fw={600}>{t('sell.notForChildren')}</Text>
+        ) : (
+          <Group gap="sm">
+            {qty > 0 && (
+              <>
+                <Button
+                  variant="default"
+                  aria-label={t('sell.lessOf', { name: product.name })}
+                  onClick={() => onChange(-1)}
+                >
+                  {t('sell.less')}
+                </Button>
+                <Text fw={700} fz="lg" miw="2ch" ta="center" aria-live="polite">
+                  {qty}
+                </Text>
+              </>
+            )}
+            <Button
+              variant="light"
+              aria-label={t('sell.moreOf', { name: product.name })}
+              onClick={() => onChange(1)}
+            >
+              {t('sell.more')}
+            </Button>
+          </Group>
+        )}
+      </Group>
+    </Card>
+  );
+}
