@@ -26,7 +26,7 @@ What the SDK and UI kit offer: [packages/sdk/CATALOG.md](packages/sdk/CATALOG.md
 ## Docs
 
 - [Architecture decisions (ADRs)](docs/adr/README.md)
-- [Bugs, ideas and open work](https://github.com/Kibbutz-Zikim/ZikimHub/issues) ([report something](https://github.com/Kibbutz-Zikim/ZikimHub/issues/new/choose))
+- [Project board](https://github.com/orgs/Kibbutz-Zikim/projects/1/views/2): bugs, ideas and open work ([report something](https://github.com/Kibbutz-Zikim/ZikimHub/issues/new/choose))
 - [Roadmap](docs/roadmap.md)
 - [Open topics](docs/open-topics.md)
 - [Cost watch ($0 budget)](docs/cost-watch.md)

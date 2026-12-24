@@ -40,7 +40,7 @@ The goal for the hackathon is not a finished hub. It's a hub that participants' 
 ## Open work
 
 Bugs, ideas and everything left to do are tracked as [GitHub issues](https://github.com/Kibbutz-Zikim/ZikimHub/issues) (since 2026-12-24), so this
-page no longer lists them:
+page no longer lists them. The [project board](https://github.com/orgs/Kibbutz-Zikim/projects/1/views/2) shows what's to do, in progress and done.
 
 - [Needed before real residents join](https://github.com/Kibbutz-Zikim/ZikimHub/issues?q=is%3Aissue+is%3Aopen+label%3Abefore-launch): the gate to
   production.
