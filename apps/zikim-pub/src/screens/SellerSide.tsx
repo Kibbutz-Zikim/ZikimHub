@@ -3,6 +3,7 @@ import { useAppT, useRecords } from '@zikim/sdk';
 import { Tabs } from '@zikim/ui';
 import { useCustomers } from '../customerSource';
 import { MAX_RECORDS, PRODUCTS, validProducts, type Product } from '../data';
+import { useSyncAllOnOpen } from '../statements';
 import { Customers } from './Customers';
 import { Products } from './Products';
 import { ReportScreen } from './ReportScreen';
@@ -17,6 +18,7 @@ export function SellerSide() {
   const { t } = useAppT();
   const [tab, setTab] = useState<Tab>('sell');
   const customers = useCustomers();
+  useSyncAllOnOpen();
   const loaded = useRecords<Product>(PRODUCTS, { limit: MAX_RECORDS });
   const products = {
     status: loaded.status,

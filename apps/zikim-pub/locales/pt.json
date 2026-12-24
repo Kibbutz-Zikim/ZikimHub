@@ -1,8 +1,4 @@
 {
-  "staffOnly": {
-    "title": "Esta área é para a equipe do pub",
-    "message": "Em breve haverá aqui uma área para clientes."
-  },
   "tabs": {
     "sell": "Vender",
     "customers": "Clientes",
@@ -152,5 +148,27 @@
     },
     "done_one": "O arquivo está pronto: 1 cliente, {{total}}, de {{from}} a {{to}}.",
     "done_other": "O arquivo está pronto: {{count}} clientes, {{total}}, de {{from}} a {{to}}."
+  },
+  "signIn": {
+    "title": "Entre para ver as suas compras",
+    "message": "Aqui aparecerão as suas compras no pub."
+  },
+  "sides": {
+    "label": "O que mostrar?",
+    "seller": "Gerenciar o pub",
+    "mine": "Minhas compras"
+  },
+  "mine": {
+    "title": "Minhas compras",
+    "about": "Esta lista é privada: só você, a equipe do pub e os administradores do hub podem vê-la.",
+    "lastMonth": "Ver o último mês",
+    "refresh": "Atualizar",
+    "empty": "Ainda não há compras aqui",
+    "emptyHint": "As compras anteriores aparecem depois que a equipe do pub abrir o app.",
+    "noApproval": "As compras só aparecem para quem tem autorização de cobrança. Você pode pedi-la a um administrador do hub.",
+    "noneInRange": "Não há compras nessas datas.",
+    "older": "Esta lista começa em {{date}}. Pergunte à equipe do pub sobre compras anteriores.",
+    "total_one": "1 compra",
+    "total_other": "{{count}} compras"
   }
 }

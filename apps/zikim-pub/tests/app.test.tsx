@@ -18,7 +18,14 @@ import { ZikimProvider, uiResources } from '@zikim/ui';
 import manifest from '../manifest.json';
 import App from '../src/index';
 import { dayOf } from '../src/report';
-import { CUSTOMERS, PRODUCTS, PURCHASES, type Product, type Purchase } from '../src/data';
+import {
+  CUSTOMERS,
+  PRODUCTS,
+  PURCHASES,
+  STATEMENTS,
+  type Product,
+  type Purchase,
+} from '../src/data';
 
 // jsdom lacks it, and the kit's Select calls it.
 Element.prototype.scrollIntoView ??= () => {};
@@ -123,7 +130,7 @@ describe('who sees the seller side', () => {
     ['a member', PERSON],
     ['the admin of another app', { ...PERSON, appAdminOf: ['library'] }],
     ['a hub admin who is not a pub admin', { ...PERSON, isHubAdmin: true }],
-  ])('is closed to %s, and loads nothing', async (_who, user) => {
+  ])('is closed to %s, and loads nothing of the pub', async (_who, user) => {
     const lists: string[] = [];
     const data = createLocalDataBackend(PERSON.id);
     await renderApp({
@@ -131,9 +138,10 @@ describe('who sees the seller side', () => {
       environments: ['dev', 'prod'],
       data: { ...data, list: (app, name, o) => (lists.push(name), data.list(app, name, o)) },
     });
-    expect(screen.getByText('This area is for the pub team')).toBeVisible();
+    expect(await screen.findByText(user ? 'No purchases here yet' : /Sign in/)).toBeVisible();
     expect(screen.queryByRole('tab')).toBeNull();
-    expect(lists).toEqual([]);
+    // Only the person's own statement, never products, customers or purchases.
+    expect(lists.filter((name) => name !== STATEMENTS)).toEqual([]);
   });
 
   it('is open to any signed-in person while the app is dev-only, for testing', async () => {

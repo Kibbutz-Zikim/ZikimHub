@@ -1,12 +1,5 @@
 import { useMemo, useState } from 'react';
-import {
-  useAppT,
-  useCollection,
-  useFormat,
-  useRecords,
-  useSettings,
-  type AppRecord,
-} from '@zikim/sdk';
+import { useAppT, useCollection, useRecords, useSettings, type AppRecord } from '@zikim/sdk';
 import { Avatar, Badge, Button, Card, Group, Section, Select, Stack, Text, Title } from '@zikim/ui';
 import {
   FAMILIES,
@@ -35,6 +28,8 @@ import {
   useMoney,
   useSaving,
 } from '../parts';
+import { PurchaseCard, useWhen } from '../PurchaseCard';
+import { useStatementSync } from '../statements';
 import { usePurchases } from '../usePurchases';
 import { CustomerName } from './Customers';
 
@@ -109,12 +104,14 @@ function PurchaseHistory({ customer, purchases }: { customer: Customer; purchase
   const { t } = useAppT();
   const money = useMoney();
   const collection = useCollection<Purchase>(PURCHASES);
+  const syncStatement = useStatementSync();
   const { busy, failed, run } = useSaving();
   const records = purchases.history[customer.id];
 
   async function setVoided(record: AppRecord<Purchase>, voided: boolean) {
-    if (await run(() => collection.update(record.id, { ...record.data, voided })))
-      purchases.reload();
+    if (!(await run(() => collection.update(record.id, { ...record.data, voided })))) return;
+    void syncStatement(customer.id);
+    purchases.reload();
   }
 
   return (
@@ -162,51 +159,27 @@ function PurchaseRow({
 }) {
   const { t } = useAppT();
   const money = useMoney();
-  const format = useFormat();
   const { lines, voided } = record.data;
-  const at = new Date(record.createdAt);
-  const when = t('history.when', {
-    date: format.date(at, { day: 'numeric', month: 'long', year: 'numeric' }),
-    time: format.time(at),
-  });
+  const when = useWhen()(record.createdAt);
   const total = money(totalOf(lines));
   return (
-    <Card component="li" shadow="none" bg="sand.0" padding="md">
-      <Stack gap="xs">
-        <Group justify="space-between" gap="xs">
-          <Text fw={600}>{when}</Text>
-          <Group gap="xs">
-            {voided && <Badge variant="outline">{t('history.voided')}</Badge>}
-            <Text fw={700} td={voided ? 'line-through' : undefined}>
-              {total}
-            </Text>
-          </Group>
-        </Group>
-        {lines.map((line) => (
-          <Group key={line.productId} justify="space-between" gap="xs">
-            <Text style={{ overflowWrap: 'anywhere' }}>
-              <bdi>{line.name}</bdi>
-            </Text>
-            <Text>{t('history.line', { qty: line.qty, price: money(line.priceAgorot) })}</Text>
-          </Group>
-        ))}
-        <Text c="dimmed" fz="sm">
-          {t('history.soldBy', { name: isolate(record.ownerName ?? t('history.formerMember')) })}
-        </Text>
-        <Group>
-          <Button
-            variant="subtle"
-            ms={FLUSH}
-            color={voided ? undefined : 'red'}
-            disabled={busy}
-            aria-label={t(voided ? 'history.restoreOf' : 'history.voidOf', { when, total })}
-            onClick={() => onVoid(!voided)}
-          >
-            {t(voided ? 'history.restore' : 'history.void')}
-          </Button>
-        </Group>
-      </Stack>
-    </Card>
+    <PurchaseCard purchase={{ at: record.createdAt, lines, voided }}>
+      <Text c="dimmed" fz="sm">
+        {t('history.soldBy', { name: isolate(record.ownerName ?? t('history.formerMember')) })}
+      </Text>
+      <Group>
+        <Button
+          variant="subtle"
+          ms={FLUSH}
+          color={voided ? undefined : 'red'}
+          disabled={busy}
+          aria-label={t(voided ? 'history.restoreOf' : 'history.voidOf', { when, total })}
+          onClick={() => onVoid(!voided)}
+        >
+          {t(voided ? 'history.restore' : 'history.void')}
+        </Button>
+      </Group>
+    </PurchaseCard>
   );
 }
 

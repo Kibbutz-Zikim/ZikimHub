@@ -1,8 +1,4 @@
 {
-  "staffOnly": {
-    "title": "This area is for the pub team",
-    "message": "An area for customers is coming soon."
-  },
   "tabs": {
     "sell": "Sell",
     "customers": "Customers",
@@ -152,5 +148,27 @@
     },
     "done_one": "Your file is ready: 1 customer, {{total}}, {{from}} to {{to}}.",
     "done_other": "Your file is ready: {{count}} customers, {{total}}, {{from}} to {{to}}."
+  },
+  "signIn": {
+    "title": "Sign in to see your purchases",
+    "message": "Your pub purchases will appear here."
+  },
+  "sides": {
+    "label": "What to show?",
+    "seller": "Run the pub",
+    "mine": "My purchases"
+  },
+  "mine": {
+    "title": "My purchases",
+    "about": "This list is private: only you, the pub team and hub admins can see it.",
+    "lastMonth": "Show the last month",
+    "refresh": "Refresh",
+    "empty": "No purchases here yet",
+    "emptyHint": "Earlier purchases appear after the pub team opens the app.",
+    "noApproval": "Purchases appear here only for people with charge approval. You can ask a hub admin for it.",
+    "noneInRange": "No purchases on these dates.",
+    "older": "This list starts on {{date}}. Ask the pub team about earlier purchases.",
+    "total_one": "1 purchase",
+    "total_other": "{{count}} purchases"
   }
 }

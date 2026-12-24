@@ -27,6 +27,7 @@ import {
   useSaving,
 } from '../parts';
 import { dayOf } from '../report';
+import { useStatementSync } from '../statements';
 import { CustomerName } from './Customers';
 import type { ProductList } from './SellerSide';
 
@@ -49,6 +50,7 @@ export function Sell({
   const { locale } = useSettings();
   const money = useMoney();
   const purchases = useCollection<Purchase>(PURCHASES);
+  const syncStatement = useStatementSync();
   const { busy, failed, run } = useSaving();
   const [customerId, setCustomerId] = useState<string | null>(null);
   const [cart, setCart] = useState<Cart>({});
@@ -78,6 +80,7 @@ export function Sell({
     };
     // On failure the customer and the products stay chosen, to try again.
     if (!(await run(() => purchases.add(purchase, { visibility: 'private' })))) return;
+    void syncStatement(customer.id);
     setSaved({ name: customer.name, total });
     setCart({});
     setCustomerId(null);

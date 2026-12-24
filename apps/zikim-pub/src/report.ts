@@ -30,6 +30,17 @@ export function daysBetween(from: string, to: string, around = 0): string[] {
   return days;
 }
 
+/** The same day a month earlier, or that month's last day (31 March gives 28 February). */
+export function monthBefore(day: string): string {
+  const date = startOf(day);
+  const dayOfMonth = date.getDate();
+  date.setDate(1);
+  date.setMonth(date.getMonth() - 1);
+  const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+  date.setDate(Math.min(dayOfMonth, lastDay));
+  return dayOf(date);
+}
+
 export type RangeProblem = 'missing' | 'order' | 'tooLong';
 
 export function rangeProblem(from: string, to: string): RangeProblem | null {

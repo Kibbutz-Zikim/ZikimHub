@@ -1,22 +1,42 @@
-import { useApp, useAppT, useSettings } from '@zikim/sdk';
-import { Page, PageHeader, StateMessage } from '@zikim/ui';
+import { useState } from 'react';
+import { useApp, useAppT, useCurrentUser, useSettings } from '@zikim/sdk';
+import { Page, PageHeader, SegmentedControl, StateMessage } from '@zikim/ui';
 import { useIsPubAdmin } from './access';
+import { MyPurchases } from './screens/MyPurchases';
 import { SellerSide } from './screens/SellerSide';
 
-/** The pub: its admins run sales here. The customers' side comes later. */
+type Side = 'seller' | 'mine';
+
+/** The pub: residents see their own purchases, and its admins also run sales. */
 export default function App() {
   const { t } = useAppT();
   const { manifest } = useApp();
   const { locale } = useSettings();
+  const me = useCurrentUser();
   const isPubAdmin = useIsPubAdmin();
+  const [side, setSide] = useState<Side>('seller');
 
   return (
     <Page>
       <PageHeader title={manifest.name[locale]} description={manifest.description[locale]} />
-      {isPubAdmin ? (
+      {isPubAdmin && (
+        <SegmentedControl
+          fullWidth
+          aria-label={t('sides.label')}
+          data={[
+            { value: 'seller', label: t('sides.seller') },
+            { value: 'mine', label: t('sides.mine') },
+          ]}
+          value={side}
+          onChange={(value) => setSide(value as Side)}
+        />
+      )}
+      {!me ? (
+        <StateMessage icon="🍻" title={t('signIn.title')} message={t('signIn.message')} />
+      ) : isPubAdmin && side === 'seller' ? (
         <SellerSide />
       ) : (
-        <StateMessage icon="🍻" title={t('staffOnly.title')} message={t('staffOnly.message')} />
+        <MyPurchases key={me.id} me={me} />
       )}
     </Page>
   );

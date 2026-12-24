@@ -1,5 +1,5 @@
 /** The pub's rules, without any screens: prices, the cart, 18+ and families. */
-import type { Family, Product, Purchase, PurchaseLine } from './data';
+import type { Family, Product, PurchaseLine } from './data';
 
 export type Customer = {
   id: string;
@@ -51,12 +51,14 @@ export function cartLines(
     }));
 }
 
-export function totalOf(lines: readonly PurchaseLine[]): number {
+export function totalOf(lines: readonly Pick<PurchaseLine, 'priceAgorot' | 'qty'>[]): number {
   return lines.reduce((sum, line) => sum + line.priceAgorot * line.qty, 0);
 }
 
 /** The sum of purchases that weren't cancelled. */
-export function sumPurchases(purchases: readonly Purchase[]): number {
+export function sumPurchases(
+  purchases: readonly { lines: Pick<PurchaseLine, 'priceAgorot' | 'qty'>[]; voided: boolean }[],
+): number {
   return purchases.reduce((sum, p) => sum + (p.voided ? 0 : totalOf(p.lines)), 0);
 }
 

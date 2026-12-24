@@ -8,6 +8,7 @@ export const PRODUCTS = 'products';
 export const CUSTOMERS = 'customers';
 export const FAMILIES = 'families';
 export const PURCHASES = 'purchases';
+export const STATEMENTS = 'statements';
 
 /** The most records the SDK returns for one list. */
 export const MAX_RECORDS = 500;
@@ -60,3 +61,21 @@ export const validPurchases = (records: AppRecord<Purchase>[]) =>
       Array.isArray(data.lines) &&
       data.lines.every((l) => isText(l?.name) && isCount(l.priceAgorot) && isCount(l.qty)),
   );
+
+export type StatementEntry = {
+  /** ISO timestamp of the purchase. */
+  at: string;
+  lines: Pick<PurchaseLine, 'name' | 'priceAgorot' | 'qty'>[];
+  voided: boolean;
+};
+
+/** A customer's own copy of their purchases. See statements.ts for why it exists. */
+export type Statement = {
+  customerId: string;
+  /** Newest first. */
+  entries: StatementEntry[];
+  /** The latest change it includes, or null until the seller's side filled it. */
+  upTo: string | null;
+  /** False when older purchases didn't fit. */
+  complete: boolean;
+};

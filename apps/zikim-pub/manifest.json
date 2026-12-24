@@ -8,10 +8,10 @@
     "pt": "Pub de Zikim"
   },
   "description": {
-    "he": "מכירות, מוצרים ולקוחות",
-    "en": "Sales, products and customers",
-    "es": "Ventas, productos y clientes",
-    "pt": "Vendas, produtos e clientes"
+    "he": "הרכישות שלך בפאב",
+    "en": "Your purchases at the pub",
+    "es": "Tus compras en el pub",
+    "pt": "As suas compras no pub"
   },
   "icon": "🍻",
   "sdkVersion": "0.9.0",
