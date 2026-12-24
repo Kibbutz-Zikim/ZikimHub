@@ -12,7 +12,7 @@ export const BOOKINGS = 'bookings';
 export const BOOKING_DETAILS = 'booking-details';
 
 const LANGS = ['he', 'en', 'es', 'pt'] as const;
-const FIELD_MODES = ['off', 'optional', 'required'] as const;
+export const FIELD_MODES = ['off', 'optional', 'required'] as const;
 const STATUSES = ['pending', 'approved', 'rejected', 'cancelled'] as const;
 
 export type Lang = (typeof LANGS)[number];

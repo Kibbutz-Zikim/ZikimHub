@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -240,4 +240,51 @@ describe('a manager', () => {
     expect(await screen.findByText('You don’t manage any services yet')).toBeVisible();
     expect(screen.queryByText(/Test hall/)).toBeNull();
   });
+
+  it('changes the settings, and sees the bookings that a closure touches', async () => {
+    await hallWithRequest();
+    await renderApp(MANAGER);
+    await press('Manage');
+    await press(/Test hall/);
+    await userEvent.click(await screen.findByRole('tab', { name: 'Settings' }));
+
+    await press('Open: Name and information');
+    const name = await screen.findByLabelText('The name everyone will see');
+    await userEvent.clear(name);
+    await press('Save changes');
+    expect(await screen.findByText('Write a name.')).toBeVisible();
+    await userEvent.type(name, 'Big hall');
+    await press('Save changes');
+    expect(await screen.findByText('Your changes were saved.')).toBeVisible();
+    await press('Back');
+
+    // Back on the settings, not on the list.
+    await press('Open: Closures');
+    fireEvent.change(await screen.findByLabelText('First day'), {
+      target: { value: '2026-12-31' },
+    });
+    await press('Close at this time');
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByText('Tester u1')).toBeVisible();
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Save anyway' }));
+    expect(await screen.findByText('All day')).toBeVisible();
+    const [service] = await person('manager-1').store.services.list();
+    expect(service?.data.name).toBe('Big hall');
+  }, 20_000);
+
+  it('stops a service, and residents no longer see it', async () => {
+    await person('manager-1', true).store.services.add(HALL);
+    const { unmount } = await renderApp(MANAGER);
+    await press('Manage');
+    await press(/Test hall/);
+    await userEvent.click(await screen.findByRole('tab', { name: 'Settings' }));
+    await press('Stop the service');
+    const dialog = await screen.findByRole('dialog');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Stop the service' }));
+    expect(await screen.findByRole('button', { name: 'Start the service' })).toBeVisible();
+    unmount();
+
+    await renderApp(RESIDENT);
+    expect(await screen.findByText('Nothing to book yet')).toBeVisible();
+  }, 20_000);
 });

@@ -14,6 +14,7 @@ import { MyBookings } from './screens/MyBookings';
 import { NewService } from './screens/NewService';
 import { RequestBooking } from './screens/RequestBooking';
 import { ServiceScreen } from './screens/ServiceScreen';
+import { SettingsScreen } from './settings-screens/SettingsScreen';
 import { parentOf, type View } from './view';
 
 export default function App() {
@@ -100,7 +101,13 @@ function Screen({
       );
     case 'manage':
       return service && canManageService(service, me) ? (
-        <ManageService {...props} service={service} />
+        <ManageService {...props} service={service} tab={view.tab} onChanged={reloadServices} />
+      ) : (
+        <Closed onBack={onBack} />
+      );
+    case 'settings':
+      return service && canManageService(service, me) ? (
+        <SettingsScreen {...props} service={service} part={view.part} onChanged={reloadServices} />
       ) : (
         <Closed onBack={onBack} />
       );

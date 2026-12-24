@@ -1,6 +1,6 @@
 /** The booking rules, as pure functions. They depend only on a service's settings, never on which service it is. */
 import type { AppRecord } from '@zikim/sdk';
-import type { Block, Booking, BookingRecord, BookingStatus, Service } from './data';
+import type { Block, Booking, BookingRecord, BookingStatus, DayHours, Service } from './data';
 import {
   DAY_MINUTES,
   addDays,
@@ -74,6 +74,42 @@ function isInDateRange(service: Service, date: string): boolean {
     (service.bookableFrom === null || date >= service.bookableFrom) &&
     (service.bookableUntil === null || date <= service.bookableUntil)
   );
+}
+
+/** The first day whose hours run into the next day's opening, or -1. */
+export function overlappingDay(weekly: DayHours[]): number {
+  return weekly.findIndex((hours, day) => {
+    const next = weekly[(day + 1) % 7];
+    return Boolean(hours && next && hours.close <= hours.open && hours.close > next.open);
+  });
+}
+
+/**
+ * Closing whole days, `from` to `to` inclusive. An evening that runs past midnight belongs to the day
+ * it began on: closing Friday closes Friday night, and leaves Thursday night open to its end.
+ */
+export function closedDays(service: Service, from: string, to: string): TimeRange {
+  const midnight = (date: string) => `${date}T00:00`;
+  const nightEnd = (date: string) => {
+    const end = openingOn(service, date)?.end;
+    const next = midnight(addDays(date, 1));
+    return end && end > next ? end : next;
+  };
+  return { start: nightEnd(addDays(from, -1)), end: nightEnd(to) };
+}
+
+/** The dates of a block that closes whole days, or `null` when it closes only some hours. */
+export function wholeDaysOf(
+  service: Service,
+  block: TimeRange,
+): { from: string; to: string } | null {
+  const from = dateOf(block.start);
+  for (const to of [addDays(dateOf(block.end), -1), dateOf(block.end)]) {
+    if (to < from) continue;
+    const { start, end } = closedDays(service, from, to);
+    if (start === block.start && end === block.end) return { from, to };
+  }
+  return null;
 }
 
 // ---- Is this time allowed? ----

@@ -94,11 +94,14 @@ export const REVEAL = { ref: reveal, style: { scrollMarginBlock: '6rem' } };
 /** On a phone the calendar uses the card's side padding too, so "Fechado" fits in a day. */
 export const CALENDAR_MARGIN = { base: '-0.9rem', sm: 0 };
 
-/** For fields people write in: the text's own direction once there is some, the page's until then. */
-export const writing = (value: string) => ({
-  dir: value ? 'auto' : undefined,
-  styles: { input: { textAlign: 'start' as const } },
-});
+/**
+ * For fields people write in: the direction of the first letter, or the page's while there is none.
+ * `dir="auto"` doesn't work here, because the kit puts it around the field and not on it.
+ */
+export function writing(value: string): { dir?: 'rtl' | 'ltr' } {
+  const first = /\p{L}/u.exec(value)?.[0];
+  return first ? { dir: /[\u0590-\u08ff]/.test(first) ? 'rtl' : 'ltr' } : {};
+}
 
 /** A labelled line of a booking or a summary. */
 export function Fact({ label, children }: { label: string; children: ReactNode }) {

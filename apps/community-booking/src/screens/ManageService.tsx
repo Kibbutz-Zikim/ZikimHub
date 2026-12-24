@@ -21,12 +21,18 @@ import type { ScreenProps } from '../index';
 import { CALENDAR_MARGIN, Loaded, StatusBadge, When, isolate } from '../parts';
 import { isExpired, isUpcoming, overlaps } from '../rules';
 import { MonthCalendar, type DayInfo } from '../shared-candidate/MonthCalendar';
+import type { ManageTab } from '../view';
+import { SettingsHome } from '../settings-screens/SettingsHome';
 import { addDays, dateOf, monthOf, nowInIsrael } from '../time';
 
 type Props = ScreenProps & { service: ServiceRecord };
 
 /** For the service's manager only; `Screen` checks before opening it. */
-export function ManageService(props: Props) {
+export function ManageService({
+  tab = 'list',
+  onChanged,
+  ...props
+}: Props & { tab?: ManageTab; onChanged: () => void }) {
   const { service, onBack } = props;
   const { t } = useAppT();
   return (
@@ -36,7 +42,7 @@ export function ManageService(props: Props) {
         description={t('manage.service')}
         onBack={onBack}
       />
-      <Tabs defaultValue="list" keepMounted={false}>
+      <Tabs defaultValue={tab} keepMounted={false}>
         <Tabs.List grow mb="lg">
           <Tabs.Tab value="list" mih={48}>
             <Text span>{t('manage.list')}</Text>
@@ -44,12 +50,18 @@ export function ManageService(props: Props) {
           <Tabs.Tab value="calendar" mih={48}>
             <Text span>{t('manage.calendar')}</Text>
           </Tabs.Tab>
+          <Tabs.Tab value="settings" mih={48}>
+            <Text span>{t('settings.title')}</Text>
+          </Tabs.Tab>
         </Tabs.List>
         <Tabs.Panel value="list">
           <Requests {...props} />
         </Tabs.Panel>
         <Tabs.Panel value="calendar">
           <BookingCalendar {...props} />
+        </Tabs.Panel>
+        <Tabs.Panel value="settings">
+          <SettingsHome {...props} onChanged={onChanged} />
         </Tabs.Panel>
       </Tabs>
     </Stack>

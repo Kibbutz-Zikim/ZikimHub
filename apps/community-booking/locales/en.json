@@ -98,7 +98,7 @@
     "eventType": "Write what the event is.",
     "participants": "Write how many people, at least 1.",
     "agreed": "Read the rules and tick this box.",
-    "phone": "Write a full phone number, for example 050-000-0000."
+    "phone": "Write a full phone number, for example 0500000000."
   },
   "request": {
     "title": {
@@ -246,5 +246,113 @@
       "notASlot": "Choose one of the times shown.",
       "blocked": "The place is closed at this time."
     }
+  },
+  "settings": {
+    "title": "Settings",
+    "open": "Open",
+    "openPart": "Open: {{part}}",
+    "save": "Save changes",
+    "saved": "Your changes were saved.",
+    "wrongDates": "The last date must be after the first.",
+    "parts": {
+      "info": {
+        "title": "Name and information",
+        "about": "Name, icon, rules, equipment, key and cost"
+      },
+      "hours": {
+        "title": "Days and hours",
+        "about": "When it’s open, and which dates can be booked"
+      },
+      "booking": {
+        "title": "How people book",
+        "about": "Approval, booking length and what the form asks"
+      },
+      "closures": {
+        "title": "Closures",
+        "about": "Days or hours when the place is closed"
+      }
+    },
+    "affected": {
+      "title": "This change affects bookings",
+      "message": "These bookings don’t fit the change. They won’t be cancelled by themselves. After saving, you can move or cancel them in the list of bookings.",
+      "partial": "There are too many bookings, so this list may be incomplete.",
+      "save": "Save anyway"
+    },
+    "active": {
+      "title": "Taking bookings",
+      "on": "The service is active and can be booked.",
+      "off": "The service is not active, and residents don’t see it. Bookings already made are still kept.",
+      "stop": "Stop the service",
+      "stopTitle": "Stop this service?",
+      "stopMessage": "Nobody will be able to send new bookings. Existing ones stay, and you can start the service again at any time.",
+      "start": "Start the service"
+    },
+    "info": {
+      "look": "Name and icon",
+      "icon": "Icon",
+      "hint": "This is what people see when they book. An empty field isn’t shown. Don’t write phone numbers here.",
+      "lang": "Which language are the texts in?",
+      "langHint": "So people who read another language can be offered a translation."
+    },
+    "hours": {
+      "week": "Opening hours",
+      "open": "Opens",
+      "close": "Closes",
+      "copy": "Copy to every day",
+      "clash": "This day closes after the next one has already opened. Change one of the times.",
+      "dates": "Dates that can be booked",
+      "datesHint": "Leave empty for no limit.",
+      "from": "First date",
+      "until": "Last date",
+      "noLimit": "No limit",
+      "clear": "Remove limit",
+      "clearLabel": "Remove limit: {{field}}"
+    },
+    "booking": {
+      "approval": "Who approves?",
+      "length": "How long is a booking?",
+      "free": {
+        "title": "Free choice of hours",
+        "about": "The person chooses start and end"
+      },
+      "slots": {
+        "title": "Fixed times",
+        "about": "Every booking is the same length"
+      },
+      "slotMinutes": "Length of each booking",
+      "maxMinutes": "Longest booking",
+      "hours_one": "1 hour",
+      "hours_other": "{{count}} hours",
+      "minutes_one": "1 minute",
+      "minutes_other": "{{count}} minutes",
+      "overnight": "Bookings can run past midnight",
+      "overnightHint": "Only if the place is open at those hours.",
+      "fields": "What does the form ask?",
+      "mode": {
+        "off": "Don’t ask",
+        "optional": "Optional",
+        "required": "Required"
+      }
+    }
+  },
+  "closures": {
+    "add": "New closure",
+    "days": "Whole days",
+    "hours": "Some hours",
+    "from": "First day",
+    "to": "Last day (optional)",
+    "dateMissing": "Choose a date.",
+    "fromTime": "From",
+    "toTime": "Until",
+    "reason": "Reason (optional)",
+    "reasonHint": "Everyone will see this, so don’t write names here.",
+    "save": "Close at this time",
+    "list": "Upcoming closures",
+    "none": "No upcoming closures.",
+    "allDay": "All day",
+    "range": "{{from}} to {{to}}",
+    "remove": "Remove closure",
+    "removeTitle": "Remove this closure?",
+    "removeMessage": "People will be able to book this time again."
   }
 }

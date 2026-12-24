@@ -17,7 +17,14 @@ import type { ServiceRecord } from '../data';
 import { useServiceTimes, useWhen, type ServiceTimes } from '../hooks';
 import type { ScreenProps } from '../index';
 import { CALENDAR_MARGIN, Loaded, ServiceInfo, isolate } from '../parts';
-import { dayState, daySegments, overlaps, type DayState, type SegmentKind } from '../rules';
+import {
+  dayState,
+  daySegments,
+  openingOn,
+  overlaps,
+  type DayState,
+  type SegmentKind,
+} from '../rules';
 import { MonthCalendar, type DayInfo } from '../shared-candidate/MonthCalendar';
 import { addDays, dateOf, monthOf, nowInIsrael } from '../time';
 
@@ -152,8 +159,12 @@ function Day({
     (segment) => segment.kind !== 'past',
   );
   const open = complete && segments.some((s) => s.kind === 'free' || s.kind === 'pending');
-  const wholeDay = { start: `${date}T00:00`, end: `${addDays(date, 1)}T00:00` };
-  const reasons = blocks.filter((block) => block.reason.trim() && overlaps(block, wholeDay));
+  // Of this day's own hours: a closure that ran past midnight belongs to the day before.
+  const shown = openingOn(data, date) ?? {
+    start: `${date}T00:00`,
+    end: `${addDays(date, 1)}T00:00`,
+  };
+  const reasons = blocks.filter((block) => block.reason.trim() && overlaps(block, shown));
 
   return (
     <Section title={when.day(date)} icon="🕐">

@@ -98,7 +98,7 @@
     "eventType": "Escreva qual é o evento.",
     "participants": "Escreva quantas pessoas, pelo menos 1.",
     "agreed": "Leia as regras e marque esta caixa.",
-    "phone": "Escreva um número completo, por exemplo 050-000-0000."
+    "phone": "Escreva um número completo, por exemplo 0500000000."
   },
   "request": {
     "title": {
@@ -246,5 +246,115 @@
       "notASlot": "Escolha um dos horários mostrados.",
       "blocked": "O espaço está fechado nesse horário."
     }
+  },
+  "settings": {
+    "title": "Ajustes",
+    "open": "Abrir",
+    "openPart": "Abrir: {{part}}",
+    "save": "Salvar alterações",
+    "saved": "As alterações foram salvas.",
+    "wrongDates": "A última data deve ser depois da primeira.",
+    "parts": {
+      "info": {
+        "title": "Nome e informações",
+        "about": "Nome, ícone, regras, equipamentos, chave e custo"
+      },
+      "hours": {
+        "title": "Dias e horários",
+        "about": "Quando abre e quais datas podem ser reservadas"
+      },
+      "booking": {
+        "title": "Como se reserva",
+        "about": "Aprovação, duração e o que o formulário pergunta"
+      },
+      "closures": {
+        "title": "Fechamentos",
+        "about": "Dias ou horários em que o lugar está fechado"
+      }
+    },
+    "affected": {
+      "title": "Esta mudança afeta reservas",
+      "message": "Estas reservas não combinam com a mudança. Elas não serão canceladas sozinhas. Depois de salvar, você pode mudá-las ou cancelá-las na lista de reservas.",
+      "partial": "Há reservas demais, então esta lista pode estar incompleta.",
+      "save": "Salvar mesmo assim"
+    },
+    "active": {
+      "title": "Receber reservas",
+      "on": "O serviço está ativo e pode ser reservado.",
+      "off": "O serviço não está ativo e os moradores não o veem. As reservas já feitas continuam guardadas.",
+      "stop": "Desativar serviço",
+      "stopTitle": "Desativar este serviço?",
+      "stopMessage": "Ninguém poderá enviar novas reservas. As existentes continuam, e você pode ativá-lo de novo quando quiser.",
+      "start": "Ativar serviço"
+    },
+    "info": {
+      "look": "Nome e ícone",
+      "icon": "Ícone",
+      "hint": "É isto que as pessoas veem ao reservar. Um campo vazio não aparece. Não escreva telefones aqui.",
+      "lang": "Em que idioma estão os textos?",
+      "langHint": "Assim é possível oferecer uma tradução a quem lê em outro idioma."
+    },
+    "hours": {
+      "week": "Quando abre",
+      "open": "Abre",
+      "close": "Fecha",
+      "copy": "Copiar para todos os dias",
+      "clash": "Este dia fecha quando o seguinte já abriu. Mude um dos horários.",
+      "dates": "Datas para reservar",
+      "datesHint": "Deixe vazio para não ter limite.",
+      "from": "Primeira data",
+      "until": "Última data",
+      "noLimit": "Sem limite",
+      "clear": "Remover limite",
+      "clearLabel": "Remover limite: {{field}}"
+    },
+    "booking": {
+      "approval": "Quem aprova?",
+      "length": "Quanto dura uma reserva?",
+      "free": {
+        "title": "Horários à escolha",
+        "about": "A pessoa escolhe início e fim"
+      },
+      "slots": {
+        "title": "Horários fixos",
+        "about": "Todas as reservas têm a mesma duração"
+      },
+      "slotMinutes": "Duração de cada reserva",
+      "maxMinutes": "Reserva mais longa",
+      "hours_one": "1 hora",
+      "hours_many": "{{count}} horas",
+      "hours_other": "{{count}} horas",
+      "minutes_one": "1 minuto",
+      "minutes_many": "{{count}} minutos",
+      "minutes_other": "{{count}} minutos",
+      "overnight": "Dá para reservar depois da meia-noite",
+      "overnightHint": "Só se o lugar estiver aberto nesse horário.",
+      "fields": "O que o formulário pergunta?",
+      "mode": {
+        "off": "Não perguntar",
+        "optional": "Opcional",
+        "required": "Obrigatório"
+      }
+    }
+  },
+  "closures": {
+    "add": "Novo fechamento",
+    "days": "Dias inteiros",
+    "hours": "Só algumas horas",
+    "from": "Primeiro dia",
+    "to": "Último dia (opcional)",
+    "dateMissing": "Escolha uma data.",
+    "fromTime": "Das",
+    "toTime": "Até",
+    "reason": "Motivo (opcional)",
+    "reasonHint": "Todos vão ver isto, então não escreva nomes.",
+    "save": "Fechar neste horário",
+    "list": "Próximos fechamentos",
+    "none": "Não há fechamentos próximos.",
+    "allDay": "O dia todo",
+    "range": "{{from}} até {{to}}",
+    "remove": "Remover fechamento",
+    "removeTitle": "Remover este fechamento?",
+    "removeMessage": "Será possível reservar de novo neste horário."
   }
 }

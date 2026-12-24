@@ -89,7 +89,7 @@ export function loadBlocks(store: Store, serviceId: string) {
   return listAll(store.blocks, isBlock, { where: { serviceId } });
 }
 
-async function getService(store: Store, id: string): Promise<ServiceRecord | null> {
+export async function getService(store: Store, id: string): Promise<ServiceRecord | null> {
   const record = await store.services.get(id);
   return record && isService(record.data) ? record : null;
 }
@@ -130,13 +130,15 @@ export type Refusal =
 
 export type Outcome<T = object> = ({ ok: true } & T) | Refusal;
 
-const refuse = (reason: Exclude<Refusal['reason'], 'fields' | 'time'>): Refusal => ({
+export const refuse = (reason: Exclude<Refusal['reason'], 'fields' | 'time'>): Refusal => ({
   ok: false,
   reason,
 });
 
 /** A lost connection becomes an answer the screen can show, never an unhandled error. */
-async function guarded<T>(work: () => Promise<Outcome<T>>): Promise<Outcome<T>> {
+export async function guarded<T, Other = never>(
+  work: () => Promise<Outcome<T> | Other>,
+): Promise<Outcome<T> | Other> {
   try {
     return await work();
   } catch {
