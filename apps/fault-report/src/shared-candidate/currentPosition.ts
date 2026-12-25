@@ -6,8 +6,11 @@ export type Position = {
   accuracy: number;
 };
 
-/** `denied`: the person, or their device's settings, said no. `failed`: it couldn't be found. */
-export type PositionProblem = 'denied' | 'failed';
+/**
+ * `denied`: this site has no permission. `blockedByDevice`: the site has it, but the device doesn't let
+ * the browser itself use location. `failed`: the place couldn't be found.
+ */
+export type PositionProblem = 'denied' | 'blockedByDevice' | 'failed';
 
 const PERMISSION_DENIED = 1;
 
@@ -21,10 +24,20 @@ export function currentPosition(): Promise<Position | PositionProblem> {
           longitude: round(coords.longitude),
           accuracy: Math.ceil(coords.accuracy),
         }),
-      (error) => resolve(error.code === PERMISSION_DENIED ? 'denied' : 'failed'),
+      (error) => resolve(error.code === PERMISSION_DENIED ? whoDenied() : 'failed'),
       { enableHighAccuracy: true, timeout: 15_000, maximumAge: 0 },
     );
   });
+}
+
+/** The browser gives the same error for both, so ask it whether this site has permission. */
+async function whoDenied(): Promise<PositionProblem> {
+  try {
+    const { state } = await navigator.permissions.query({ name: 'geolocation' });
+    return state === 'granted' ? 'blockedByDevice' : 'denied';
+  } catch {
+    return 'denied'; // older browsers can't tell
+  }
 }
 
 /** Five decimals are about one metre. */

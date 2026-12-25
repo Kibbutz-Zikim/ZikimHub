@@ -24,14 +24,20 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 /** Stands in for the device's location service. */
-function stubLocation(answer: Partial<GeolocationCoordinates> | 'denied') {
+function stubLocation(
+  answer: Partial<GeolocationCoordinates> | 'denied',
+  sitePermission: PermissionState = 'denied',
+) {
   const getCurrentPosition = vi.fn((found: PositionCallback, failed: PositionErrorCallback) => {
     if (answer === 'denied') failed({ code: 1 } as GeolocationPositionError);
     else found({ coords: answer } as GeolocationPosition);
   });
   vi.stubGlobal(
     'navigator',
-    Object.assign(Object.create(navigator), { geolocation: { getCurrentPosition } }),
+    Object.assign(Object.create(navigator), {
+      geolocation: { getCurrentPosition },
+      permissions: { query: async () => ({ state: sitePermission }) },
+    }),
   );
   return getCurrentPosition;
 }
@@ -255,4 +261,12 @@ it('shows a new manager only what they have not seen', async () => {
   await renderApp(MANAGER, { firstTime: true });
   await user.click(button('How does it work?'));
   expect(await screen.findByText('Step 1 of 6')).toBeVisible();
+});
+
+it('says when the device blocks location although the site is allowed', async () => {
+  const user = userEvent.setup();
+  stubLocation('denied', 'granted');
+  await renderApp(RESIDENT);
+  await user.click(button('Add exact location'));
+  expect(await screen.findByText(/Your device doesn't let the browser/)).toBeVisible();
 });

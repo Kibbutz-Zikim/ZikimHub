@@ -173,6 +173,8 @@ export function MapButton({ position }: { position: Position }) {
       target="_blank"
       rel="noreferrer"
       variant="light"
+      // The kit centres the text of a button, but not of a link that looks like one.
+      style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
       leftSection={<span aria-hidden>📍</span>}
     >
       {t('position.openMap')}

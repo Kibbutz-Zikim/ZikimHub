@@ -127,7 +127,8 @@
     "remove": "Remove the location",
     "openMap": "Open in a map",
     "denied": "Location isn't allowed. You can allow it in your phone or browser settings, or just write where the fault is.",
-    "failed": "We couldn't find your location. Try again, or just write where the fault is."
+    "failed": "We couldn't find your location. Try again, or just write where the fault is.",
+    "blockedByDevice": "Your device doesn't let the browser use your location. Turn on location for the browser in the device's settings, under privacy, and try again. You can also just write where the fault is."
   },
   "tutorial": {
     "button": "How does it work?",

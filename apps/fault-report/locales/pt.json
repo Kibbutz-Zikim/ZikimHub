@@ -127,7 +127,8 @@
     "remove": "Remover a localização",
     "openMap": "Abrir no mapa",
     "denied": "A localização não está permitida. Você pode permitir nas configurações do telefone ou do navegador, ou só escrever onde está o problema.",
-    "failed": "Não conseguimos encontrar a sua localização. Tente de novo ou só escreva onde está o problema."
+    "failed": "Não conseguimos encontrar a sua localização. Tente de novo ou só escreva onde está o problema.",
+    "blockedByDevice": "Seu aparelho não deixa o navegador usar a sua localização. Ative a localização para o navegador nas configurações do aparelho, em privacidade, e tente de novo. Você também pode só escrever onde está o problema."
   },
   "tutorial": {
     "button": "Como funciona?",
