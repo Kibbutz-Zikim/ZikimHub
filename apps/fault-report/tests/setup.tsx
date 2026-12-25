@@ -13,6 +13,7 @@ import {
 } from '@zikim/sdk';
 import { ZikimProvider, uiResources } from '@zikim/ui';
 import manifest from '../manifest.json';
+import { TUTORIAL } from '../src/data';
 import App from '../src/index';
 
 /** Made-up people. Never use a real name in tests. */
@@ -32,7 +33,16 @@ export const MANAGER = someone('m1', 'Manager One', true);
 /** Renders the app the way the hub does. Everyone in a test shares its local storage. */
 export async function renderApp(
   user: HubUser,
-  { locale = 'en', data }: { locale?: 'he' | 'en'; data?: Partial<DataBackend> } = {},
+  {
+    locale = 'en',
+    data,
+    firstTime = false,
+  }: {
+    locale?: 'he' | 'en';
+    data?: Partial<DataBackend>;
+    /** Show the tutorial, as the first time someone opens the app. */
+    firstTime?: boolean;
+  } = {},
 ) {
   updateSettings({ locale });
   const i18n = createI18n({ he: { ui: uiResources.he }, en: { ui: uiResources.en } });
@@ -41,7 +51,12 @@ export async function renderApp(
     `app.${manifest.slug}`,
     async (l) => (await import(`../locales/${l}.json`)).default,
   );
-  const backend = { ...createLocalDataBackend(user.id, user.displayName), ...data };
+  const stored = createLocalDataBackend(user.id, user.displayName);
+  if (!firstTime) {
+    const parts = ['resident', 'manager'];
+    await stored.add(manifest.slug, TUTORIAL, { parts }, 'private');
+  }
+  const backend = { ...stored, ...data };
   let view!: ReturnType<typeof render>;
   await act(async () => {
     view = render(

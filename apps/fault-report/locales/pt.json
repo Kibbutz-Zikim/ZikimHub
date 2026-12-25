@@ -128,5 +128,42 @@
     "openMap": "Abrir no mapa",
     "denied": "A localização não está permitida. Você pode permitir nas configurações do telefone ou do navegador, ou só escrever onde está o problema.",
     "failed": "Não conseguimos encontrar a sua localização. Tente de novo ou só escreva onde está o problema."
+  },
+  "tutorial": {
+    "button": "Como funciona?",
+    "title": "Como funciona?",
+    "skip": "Pular",
+    "step": "Passo {{step}} de {{total}}",
+    "back": "Voltar",
+    "next": "Próximo",
+    "done": "Começar",
+    "resident": {
+      "report": {
+        "title": "Relate um problema",
+        "text": "Em \"Novo aviso\", escolha o tipo de problema, escreva onde fica e o que aconteceu, e toque em \"Enviar aviso\"."
+      },
+      "details": {
+        "title": "Ajude a encontrar",
+        "text": "Você pode adicionar uma foto e a localização exata, e escolher se é urgente. Para receber uma ligação, adicione seu telefone na sua tela pessoal, \"Eu\"."
+      },
+      "follow": {
+        "title": "Acompanhe o conserto",
+        "text": "Em \"Meus avisos\" você vê se o aviso foi lido ou resolvido. Quando houver novidade, aparece uma mensagem ao abrir o app."
+      }
+    },
+    "manager": {
+      "find": {
+        "title": "Para a gestão: encontre os avisos",
+        "text": "Em \"Gestão\" estão todos os avisos abertos, os urgentes primeiro. Você pode filtrar por tipo, urgência e situação."
+      },
+      "open": {
+        "title": "Abra um aviso",
+        "text": "Toque em \"Ver detalhes\" para ver a descrição e, se houver, a foto, o mapa e o telefone. Marque como lido para a pessoa saber que foi visto."
+      },
+      "handle": {
+        "title": "Marque como resolvido",
+        "text": "Ao terminar, toque em \"Marcar como resolvido\", ou \"Marcar que não se aplica\" se não houver o que consertar. Ele vai para o histórico, e de lá pode ser aberto de novo."
+      }
+    }
   }
 }

@@ -128,5 +128,42 @@
     "openMap": "Abrir en el mapa",
     "denied": "No hay permiso para la ubicación. Puedes darlo en los ajustes del teléfono o del navegador, o solo escribir dónde está la avería.",
     "failed": "No pudimos encontrar tu ubicación. Inténtalo de nuevo o solo escribe dónde está la avería."
+  },
+  "tutorial": {
+    "button": "¿Cómo funciona?",
+    "title": "¿Cómo funciona?",
+    "skip": "Saltar",
+    "step": "Paso {{step}} de {{total}}",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "done": "Empezar",
+    "resident": {
+      "report": {
+        "title": "Avisa de una avería",
+        "text": "En \"Nuevo aviso\", elige el tipo de avería, escribe dónde está y qué pasa, y pulsa \"Enviar aviso\"."
+      },
+      "details": {
+        "title": "Ayuda a encontrarla",
+        "text": "Puedes añadir una foto y la ubicación exacta, y elegir si es urgente. Para que te puedan llamar, añade tu teléfono en tu pantalla personal, \"Yo\"."
+      },
+      "follow": {
+        "title": "Sigue la reparación",
+        "text": "En \"Mis avisos\" ves si el aviso se leyó o se resolvió. Cuando haya novedades, verás un mensaje al abrir la app."
+      }
+    },
+    "manager": {
+      "find": {
+        "title": "Para gestionar: encuentra los avisos",
+        "text": "En \"Gestión\" están todos los avisos abiertos, primero los urgentes. Puedes filtrar por tipo, urgencia y estado."
+      },
+      "open": {
+        "title": "Abre un aviso",
+        "text": "Pulsa \"Ver detalles\" para ver la descripción y, si hay, la foto, el mapa y el teléfono. Márcalo como leído para que la persona sepa que lo vieron."
+      },
+      "handle": {
+        "title": "Márcalo como resuelto",
+        "text": "Al terminar, pulsa \"Marcar como resuelto\", o \"Marcar que no corresponde\" si no hay nada que arreglar. Pasa al historial, y desde allí se puede volver a abrir."
+      }
+    }
   }
 }

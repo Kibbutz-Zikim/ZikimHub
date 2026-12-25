@@ -128,5 +128,42 @@
     "openMap": "Open in a map",
     "denied": "Location isn't allowed. You can allow it in your phone or browser settings, or just write where the fault is.",
     "failed": "We couldn't find your location. Try again, or just write where the fault is."
+  },
+  "tutorial": {
+    "button": "How does it work?",
+    "title": "How does it work?",
+    "skip": "Skip",
+    "step": "Step {{step}} of {{total}}",
+    "back": "Back",
+    "next": "Next",
+    "done": "Get started",
+    "resident": {
+      "report": {
+        "title": "Report a fault",
+        "text": "Under \"New report\", choose the type of fault, write where it is and what is wrong, and press \"Send report\"."
+      },
+      "details": {
+        "title": "Help us find it",
+        "text": "You can add a picture and the exact location, and choose how urgent it is. To get a call, add your phone number on your personal screen, \"Me\"."
+      },
+      "follow": {
+        "title": "Follow the repair",
+        "text": "\"My reports\" shows whether the report was read or handled. When there is an update, you'll see a message when you open the app."
+      }
+    },
+    "manager": {
+      "find": {
+        "title": "For managers: find the reports",
+        "text": "\"Manage\" has all the open reports, urgent ones first. You can filter by type, urgency and status."
+      },
+      "open": {
+        "title": "Open a report",
+        "text": "Press \"See details\" for the description, and the picture, map and phone number if there are any. Mark it as read, so the person knows it was seen."
+      },
+      "handle": {
+        "title": "Mark it as handled",
+        "text": "When it's done, press \"Mark as handled\", or \"Mark as not relevant\" if there is nothing to fix. It moves to the history, and you can move it back from there."
+      }
+    }
   }
 }

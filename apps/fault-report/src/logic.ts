@@ -8,6 +8,8 @@ import {
   type Report,
   type ReportRecord,
   type Status,
+  type TutorialPart,
+  type TutorialSeen,
   type Urgency,
 } from './data';
 import type { Position } from './shared-candidate/currentPosition';
@@ -101,6 +103,10 @@ export const isUpdate = (record: ReportRecord, seenUntil: string): boolean =>
 /** Compares times, not text: the database and the browser write them differently. */
 export const isLater = (time: string, than: string): boolean =>
   than === '' || Date.parse(time) > Date.parse(than);
+
+/** The parts of the tutorial this person hasn't been shown yet. */
+export const partsNotSeen = (parts: TutorialPart[], seen: TutorialSeen[]): TutorialPart[] =>
+  parts.filter((part) => !seen.some((s) => Array.isArray(s.parts) && s.parts.includes(part)));
 
 /** The newest of these times, or '' when there are none. */
 export const latest = (times: string[]): string =>

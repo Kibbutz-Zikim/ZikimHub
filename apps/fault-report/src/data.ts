@@ -10,6 +10,8 @@ export const REPORTS = 'reports';
 export const PHOTOS = 'photos';
 /** One record per resident: up to when they have seen the updates on their reports. */
 export const SEEN = 'seen';
+/** One record per person: which parts of the tutorial they have been shown. */
+export const TUTORIAL = 'tutorial';
 
 export const PRIVATE = { visibility: 'private' } as const;
 /** The most the record store returns at once. */
@@ -47,6 +49,8 @@ export type Report = {
 };
 export type Photo = { dataUrl: string };
 export type Seen = { until: string };
+export type TutorialPart = 'resident' | 'manager';
+export type TutorialSeen = { parts: TutorialPart[] };
 
 export type ReportRecord = AppRecord<Report>;
 

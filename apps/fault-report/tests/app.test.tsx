@@ -217,3 +217,42 @@ it('still sends a report when the location is not allowed', async () => {
   expect(await screen.findByText('Broken: Example path')).toBeVisible();
   expect(screen.queryByRole('link', { name: 'Open in a map' })).toBeNull();
 });
+
+it('explains the app to a resident the first time only, and again when asked', async () => {
+  const user = userEvent.setup();
+  const first = await renderApp(RESIDENT, { firstTime: true });
+  expect(await screen.findByText('Step 1 of 3')).toBeVisible();
+  expect(screen.getByRole('heading', { name: 'Report a fault', level: 3 })).toBeVisible();
+  await user.click(button('Next'));
+  await user.click(button('Next'));
+  expect(screen.getByText('Follow the repair')).toBeVisible();
+  await user.click(button('Get started'));
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  first.unmount();
+
+  await renderApp(RESIDENT, { firstTime: true });
+  await user.click(button('Send report')); // the form is ready: nothing is in the way
+  expect(screen.queryByRole('dialog')).toBeNull();
+  await user.click(button('How does it work?'));
+  expect(await screen.findByText('Step 1 of 3')).toBeVisible();
+});
+
+it('shows a new manager only what they have not seen', async () => {
+  const user = userEvent.setup();
+  const before = await renderApp({ ...MANAGER, appAdminOf: [] }, { firstTime: true });
+  await user.click(await screen.findByRole('button', { name: 'Skip' }));
+  before.unmount();
+
+  const after = await renderApp(MANAGER, { firstTime: true });
+  expect(await screen.findByText('For managers: find the reports')).toBeVisible();
+  expect(screen.getByText('Step 1 of 3')).toBeVisible();
+  await user.click(button('Next'));
+  await user.click(button('Next'));
+  expect(screen.getByText('Mark it as handled')).toBeVisible();
+  await user.click(button('Get started'));
+  after.unmount();
+
+  await renderApp(MANAGER, { firstTime: true });
+  await user.click(button('How does it work?'));
+  expect(await screen.findByText('Step 1 of 6')).toBeVisible();
+});

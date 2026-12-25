@@ -4,6 +4,7 @@ import { Page, PageHeader, Tabs } from '@zikim/ui';
 import { Manage, NewReportsNotice } from './Manage';
 import { MyReports, UpdatesNotice } from './MyReports';
 import { ReportForm } from './ReportForm';
+import { Tutorial } from './Tutorial';
 
 type Screen = 'report' | 'mine' | 'manage';
 
@@ -19,6 +20,7 @@ export default function FaultReportApp() {
   return (
     <Page>
       <PageHeader title={manifest.name[locale]} description={manifest.description[locale]} />
+      <Tutorial isManager={isManager} />
       {isManager && screen !== 'manage' && <NewReportsNotice onOpen={() => setScreen('manage')} />}
       {screen !== 'mine' && <UpdatesNotice onOpen={() => setScreen('mine')} />}
       <Tabs
