@@ -74,6 +74,9 @@
     "updates_other": "There are updates on {{count}} of your reports"
   },
   "manage": {
+    "title": "Manage faults",
+    "onlyManagers": "Only this app's managers see this part.",
+    "reportTitle": "Report details",
     "view": "Which reports to show",
     "open": "Open",
     "history": "History",

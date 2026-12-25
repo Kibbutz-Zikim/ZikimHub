@@ -17,6 +17,9 @@ import { TUTORIAL } from '../src/data';
 import App from '../src/index';
 
 /** Made-up people. Never use a real name in tests. */
+// Missing in jsdom. It gives back a promise, as in newer versions of Chrome.
+window.scrollTo = (async () => {}) as unknown as typeof window.scrollTo;
+
 const someone = (id: string, displayName: string, isManager = false): HubUser => ({
   id,
   displayName,

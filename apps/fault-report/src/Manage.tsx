@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAppT, useCollection, usePhoneNumbers } from '@zikim/sdk';
 import {
   Alert,
@@ -6,6 +6,8 @@ import {
   Button,
   Card,
   Group,
+  Page,
+  PageHeader,
   Section,
   SegmentedControl,
   Select,
@@ -36,6 +38,7 @@ import {
   Notice,
   ReportPhoto,
   ReportTags,
+  ReportTitle,
   SomethingFailed,
   useMoment,
 } from './parts';
@@ -59,33 +62,33 @@ export function NewReportsNotice({ onOpen }: { onOpen: () => void }) {
   );
 }
 
-export function Manage() {
-  const [view, setView] = useState<'open' | 'history'>('open');
-  const [filters, setFilters] = useState<Filters>(NO_FILTERS);
-  const [selected, setSelected] = useState<ReportRecord | null>(null);
+/** What the managers' list shows. */
+export interface ListChoice {
+  view: 'open' | 'history';
+  filters: Filters;
+}
+
+export function Manage({
+  choice: { view, filters },
+  onChoice,
+  onOpen,
+}: {
+  choice: ListChoice;
+  onChoice: (choice: ListChoice) => void;
+  onOpen: (record: ReportRecord) => void;
+}) {
   const load = useReports({ where: { open: view === 'open' } }, REFRESH_MINUTES);
   const { t } = useAppT();
-
-  if (selected) {
-    return (
-      <ReportDetails
-        record={selected}
-        onChange={(record) => {
-          setSelected(record);
-          load.reload();
-        }}
-        onBack={() => setSelected(null)}
-      />
-    );
-  }
+  const setFilters = (next: Filters) => onChoice({ view, filters: next });
 
   const matching = filterReports(load.records, filters);
   const shown = view === 'open' ? urgentFirst(matching) : matching;
   const newCount = load.records.filter((r) => r.data.status === 'new').length;
 
   return (
-    <Stack gap="lg">
+    <Section title={t('manage.title')} description={t('manage.onlyManagers')} icon="🛠️">
       <SegmentedControl
+        fullWidth
         aria-label={t('manage.view')}
         value={view}
         data={[
@@ -93,8 +96,10 @@ export function Manage() {
           { value: 'history', label: t('manage.history') },
         ]}
         onChange={(value) => {
-          setView(value === 'history' ? 'history' : 'open');
-          setFilters({ ...filters, status: null });
+          onChoice({
+            view: value === 'history' ? 'history' : 'open',
+            filters: { ...filters, status: null },
+          });
         }}
       />
       <ReportFilters
@@ -126,13 +131,13 @@ export function Manage() {
               />
             )}
             {shown.map((record) => (
-              <ReportCard key={record.id} record={record} onOpen={() => setSelected(record)} />
+              <ReportCard key={record.id} record={record} onOpen={() => onOpen(record)} />
             ))}
             {load.cutOff && <Text c="dimmed">{t('manage.cutOff')}</Text>}
           </Stack>
         )}
       </Loaded>
-    </Stack>
+    </Section>
   );
 }
 
@@ -175,14 +180,9 @@ function ReportCard({ record, onOpen }: { record: ReportRecord; onOpen: () => vo
   const moment = useMoment();
   const { data } = record;
   return (
-    <Card padding="md">
-      <Stack gap="sm" align="flex-start">
-        <Text fw={600}>
-          <span aria-hidden>{CATEGORY_ICONS[data.category]} </span>
-          {t(`category.${data.category}`)}
-          {' · '}
-          <bdi>{data.location}</bdi>
-        </Text>
+    <Card component="article" shadow="none" bg="sand.0" padding="md">
+      <Stack gap="sm">
+        <ReportTitle report={data} />
         <ReportTags report={data} />
         <Text dir="auto" lineClamp={2}>
           {data.description}
@@ -207,7 +207,8 @@ function ReportCard({ record, onOpen }: { record: ReportRecord; onOpen: () => vo
   );
 }
 
-function ReportDetails({
+/** One report on a page of its own, where a manager marks how it was taken care of. */
+export function ReportDetails({
   record,
   onChange,
   onBack,
@@ -222,6 +223,10 @@ function ReportDetails({
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<'saved' | 'failed' | null>(null);
   const { data } = record;
+  // The list may have been scrolled far down.
+  useEffect(() => {
+    window.scrollTo({ top: 0 }); // no `return`: newer browsers give back a promise
+  }, []);
 
   async function mark(status: Status) {
     setBusy(true);
@@ -237,13 +242,13 @@ function ReportDetails({
   }
 
   return (
-    <Stack gap="lg" align="stretch">
-      <Group>
-        <Button variant="subtle" onClick={onBack}>
-          {t('manage.back')}
-        </Button>
-      </Group>
-      <Section title={t(`category.${data.category}`)} icon={CATEGORY_ICONS[data.category]}>
+    <Page>
+      <PageHeader
+        title={t(`category.${data.category}`)}
+        onBack={onBack}
+        backLabel={t('manage.back')}
+      />
+      <Section title={t('manage.reportTitle')} icon={CATEGORY_ICONS[data.category]}>
         <ReportTags report={data} />
         <Fact label={t('form.location')}>
           <Stack gap="xs" align="flex-start">
@@ -302,7 +307,7 @@ function ReportDetails({
           </Button>
         )}
       </Group>
-    </Stack>
+    </Page>
   );
 }
 

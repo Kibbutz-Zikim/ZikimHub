@@ -1,10 +1,11 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { useAppT, useCollection, useFormat } from '@zikim/sdk';
+import { useAppT, useCollection, useFormat, useSettings } from '@zikim/sdk';
 import {
   Alert,
   Badge,
   Button,
   Group,
+  IconBubble,
   Image,
   Skeleton,
   Stack,
@@ -69,6 +70,23 @@ export function ReportTags({ report }: { report: Report }) {
       >
         {t(`urgency.${report.urgency}`)}
       </Tag>
+    </Group>
+  );
+}
+
+/** What is broken and where, at the top of a report's card. */
+export function ReportTitle({ report, children }: { report: Report; children?: ReactNode }) {
+  const { t } = useAppT();
+  const { textSize } = useSettings();
+  return (
+    // Beside the icon, a long word in extra-large text would break in the middle.
+    <Group gap="sm" wrap={textSize === 'xlarge' ? 'wrap' : 'nowrap'}>
+      <IconBubble size="md">{CATEGORY_ICONS[report.category]}</IconBubble>
+      <Stack gap={4} align="flex-start" miw={0} style={{ overflowWrap: 'anywhere' }}>
+        {children}
+        <Text fw={700}>{t(`category.${report.category}`)}</Text>
+        <Text dir="auto">{report.location}</Text>
+      </Stack>
     </Group>
   );
 }

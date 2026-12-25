@@ -142,6 +142,23 @@ it('filters the list, and says when nothing matches', async () => {
   expect(screen.getAllByRole('button', { name: /See details/ })).toHaveLength(2);
 });
 
+it('opens a report on its own page, and comes back to the list as it was', async () => {
+  const user = userEvent.setup();
+  await renderApp(MANAGER);
+  await report('First place');
+  await user.click(button('Report another fault'));
+  await report('Second place', { type: 'Electricity' });
+  await user.click(tab('Manage'));
+  await user.click(await screen.findByRole('combobox', { name: 'Type' }));
+  await user.click(await screen.findByRole('option', { name: 'Plumbing' }));
+  await user.click(screen.getByRole('button', { name: /See details/ }));
+  expect(screen.getByRole('heading', { level: 1, name: 'Plumbing' })).toBeVisible();
+  expect(screen.queryByRole('tab')).toBeNull();
+  await user.click(button('Back to the list'));
+  expect(await screen.findByText('Broken: First place')).toBeVisible();
+  expect(screen.queryByText('Broken: Second place')).toBeNull();
+});
+
 it('sends a picture with the report', async () => {
   const user = userEvent.setup();
   await renderApp(RESIDENT);

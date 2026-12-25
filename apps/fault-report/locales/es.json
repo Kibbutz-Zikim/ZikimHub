@@ -74,6 +74,9 @@
     "updates_other": "Hay novedades en {{count}} de tus avisos"
   },
   "manage": {
+    "title": "Gestionar las averías",
+    "onlyManagers": "Solo quienes administran esta aplicación ven esta parte.",
+    "reportTitle": "Detalles de la avería",
     "view": "Qué avisos mostrar",
     "open": "Abiertos",
     "history": "Historial",

@@ -74,6 +74,9 @@
     "updates_other": "Há novidades em {{count}} dos seus avisos"
   },
   "manage": {
+    "title": "Gerenciar os problemas",
+    "onlyManagers": "Só quem administra este aplicativo vê esta parte.",
+    "reportTitle": "Detalhes do problema",
     "view": "Quais avisos mostrar",
     "open": "Abertos",
     "history": "Histórico",

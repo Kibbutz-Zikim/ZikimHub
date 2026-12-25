@@ -5,13 +5,13 @@ import type { ReportRecord } from './data';
 import { useReports, useSeen } from './hooks';
 import { isLater, isUpdate, latest } from './logic';
 import {
-  CATEGORY_ICONS,
   Description,
   Loaded,
   MapButton,
   Notice,
   ReportPhoto,
   ReportTags,
+  ReportTitle,
   useMoment,
 } from './parts';
 
@@ -96,15 +96,11 @@ function MyReport({ record, updated }: { record: ReportRecord; updated: boolean 
   const [showPhoto, setShowPhoto] = useState(false);
   const { data } = record;
   return (
-    <Card shadow="none" bg="sand.0" padding="md">
-      <Stack gap="sm" align="flex-start">
-        {updated && <Badge color="sunset">{t('mine.updated')}</Badge>}
-        <Text fw={600}>
-          <span aria-hidden>{CATEGORY_ICONS[data.category]} </span>
-          {t(`category.${data.category}`)}
-          {' · '}
-          <bdi>{data.location}</bdi>
-        </Text>
+    <Card component="article" shadow="none" bg="sand.0" padding="md">
+      <Stack gap="sm">
+        <ReportTitle report={data}>
+          {updated && <Badge color="sunset">{t('mine.updated')}</Badge>}
+        </ReportTitle>
         <ReportTags report={data} />
         <Description report={data} />
         {data.position && <MapButton position={data.position} />}

@@ -57,9 +57,9 @@ export function Tutorial({ isManager }: { isManager: boolean }) {
 
   return (
     <>
-      <Group>
+      <Group mt="xs">
         <Button
-          variant="subtle"
+          variant="white"
           leftSection={<span aria-hidden>💡</span>}
           onClick={() => setAsked(true)}
         >
