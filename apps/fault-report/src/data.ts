@@ -3,6 +3,7 @@
  * managers can read it. Phone numbers are never saved here (ADR 0020).
  */
 import type { AppRecord } from '@zikim/sdk';
+import { isPosition, type Position } from './shared-candidate/currentPosition';
 
 export const REPORTS = 'reports';
 /** Kept apart from the reports, so a list of reports stays small and quick to load. */
@@ -34,6 +35,8 @@ export type Report = {
   category: Category;
   urgency: Urgency;
   location: string;
+  /** The exact place, if the resident chose to add it. */
+  position?: Position;
   description: string;
   /** The language the resident was using, for `UserText`. */
   lang: string;
@@ -57,6 +60,7 @@ export function isReport(data: Record<string, unknown>): data is Report {
     isOneOf(URGENCIES, data.urgency) &&
     isOneOf(STATUSES, data.status) &&
     typeof data.location === 'string' &&
+    (data.position === undefined || isPosition(data.position)) &&
     typeof data.description === 'string' &&
     typeof data.lang === 'string' &&
     (data.photoId === null || typeof data.photoId === 'string')

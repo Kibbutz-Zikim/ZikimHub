@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { createLocalDataBackend, resetSettingsCache } from '@zikim/sdk';
 import manifest from '../manifest.json';
 import { smallPhoto } from '../src/shared-candidate/smallPhoto';
@@ -20,6 +20,21 @@ beforeEach(() => {
   resetSettingsCache();
   vi.mocked(smallPhoto).mockReset().mockResolvedValue(PICTURE);
 });
+
+afterEach(() => vi.unstubAllGlobals());
+
+/** Stands in for the device's location service. */
+function stubLocation(answer: Partial<GeolocationCoordinates> | 'denied') {
+  const getCurrentPosition = vi.fn((found: PositionCallback, failed: PositionErrorCallback) => {
+    if (answer === 'denied') failed({ code: 1 } as GeolocationPositionError);
+    else found({ coords: answer } as GeolocationPosition);
+  });
+  vi.stubGlobal(
+    'navigator',
+    Object.assign(Object.create(navigator), { geolocation: { getCurrentPosition } }),
+  );
+  return getCurrentPosition;
+}
 
 async function report(location: string, { type = 'Plumbing', urgency = 'Normal' } = {}) {
   const user = userEvent.setup();
@@ -169,4 +184,36 @@ it('points to the profile for a phone number instead of asking for it', async ()
   await renderApp({ ...RESIDENT, hasPhone: true });
   const form = screen.getByRole('tabpanel');
   expect(within(form).getByText(/can call the number in your profile/)).toBeVisible();
+});
+
+it('adds the exact location only when asked, and gives the manager a map link', async () => {
+  const user = userEvent.setup();
+  const locate = stubLocation({ latitude: 10.1234567, longitude: 20.7654321, accuracy: 7.2 });
+  const resident = await renderApp(RESIDENT);
+  expect(locate).not.toHaveBeenCalled();
+  await user.click(button('Add exact location'));
+  expect(await screen.findByText('Exact location added')).toBeVisible();
+  expect(screen.getByText('Accurate to about 8 meters')).toBeVisible();
+  await report('Example path');
+  resident.unmount();
+
+  await renderApp(MANAGER);
+  await user.click(tab('Manage'));
+  await user.click(await screen.findByRole('button', { name: /See details/ }));
+  expect(screen.getByRole('link', { name: 'Open in a map' })).toHaveAttribute(
+    'href',
+    'https://www.google.com/maps/search/?api=1&query=10.12346,20.76543',
+  );
+});
+
+it('still sends a report when the location is not allowed', async () => {
+  const user = userEvent.setup();
+  stubLocation('denied');
+  await renderApp(RESIDENT);
+  await user.click(button('Add exact location'));
+  expect(await screen.findByText(/Location isn't allowed/)).toBeVisible();
+  await report('Example path');
+  await user.click(button('Show my reports'));
+  expect(await screen.findByText('Broken: Example path')).toBeVisible();
+  expect(screen.queryByRole('link', { name: 'Open in a map' })).toBeNull();
 });

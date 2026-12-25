@@ -16,10 +16,21 @@ import {
 } from '@zikim/ui';
 import { CATEGORIES, PHOTOS, REPORTS, URGENCIES, type Photo, type Report } from './data';
 import { missingFields, sendReport, type Draft, type DraftField } from './logic';
-import { CATEGORY_ICONS, SomethingFailed, URGENCY_ICONS, writing } from './parts';
+import { Accuracy, CATEGORY_ICONS, SomethingFailed, URGENCY_ICONS, writing } from './parts';
+import {
+  currentPosition,
+  type Position,
+  type PositionProblem,
+} from './shared-candidate/currentPosition';
 import { smallPhoto } from './shared-candidate/smallPhoto';
 
-const EMPTY: Draft = { category: null, urgency: 'normal', location: '', description: '' };
+const EMPTY: Draft = {
+  category: null,
+  urgency: 'normal',
+  location: '',
+  position: null,
+  description: '',
+};
 const fieldId = (field: DraftField) => `fault-report-${field}`;
 
 export function ReportForm({ onShowMine }: { onShowMine: () => void }) {
@@ -32,6 +43,9 @@ export function ReportForm({ onShowMine }: { onShowMine: () => void }) {
   const [photo, setPhoto] = useState<string | null>(null);
   const [checked, setChecked] = useState(false);
   const [busy, setBusy] = useState(false);
+  /** Sending waits for these, so nothing the person added is left out. */
+  const [locating, setLocating] = useState(false);
+  const [preparingPhoto, setPreparingPhoto] = useState(false);
   const [failed, setFailed] = useState(false);
   const [sent, setSent] = useState(false);
 
@@ -113,16 +127,24 @@ export function ReportForm({ onShowMine }: { onShowMine: () => void }) {
             )}
           </Stack>
 
-          <TextInput
-            id={fieldId('location')}
-            label={t('form.location')}
-            description={t('form.locationHint')}
-            value={draft.location}
-            maxLength={200}
-            error={problem('location')}
-            {...writing(draft.location)}
-            onChange={(e) => change({ location: e.currentTarget.value })}
-          />
+          <Stack gap="sm">
+            <TextInput
+              id={fieldId('location')}
+              label={t('form.location')}
+              description={t('form.locationHint')}
+              value={draft.location}
+              maxLength={200}
+              error={problem('location')}
+              {...writing(draft.location)}
+              onChange={(e) => change({ location: e.currentTarget.value })}
+            />
+            <PositionField
+              position={draft.position}
+              onChange={(position) => change({ position })}
+              busy={locating}
+              onBusy={setLocating}
+            />
+          </Stack>
 
           <Textarea
             id={fieldId('description')}
@@ -137,7 +159,12 @@ export function ReportForm({ onShowMine }: { onShowMine: () => void }) {
             onChange={(e) => change({ description: e.currentTarget.value })}
           />
 
-          <PhotoField photo={photo} onChange={setPhoto} />
+          <PhotoField
+            photo={photo}
+            onChange={setPhoto}
+            busy={preparingPhoto}
+            onBusy={setPreparingPhoto}
+          />
 
           <Stack gap="sm" role="group" aria-labelledby="fault-report-urgency-label">
             <Text fw={600} id="fault-report-urgency-label">
@@ -170,7 +197,7 @@ export function ReportForm({ onShowMine }: { onShowMine: () => void }) {
           </div>
 
           {failed && <SomethingFailed text={t('form.failed')} />}
-          <Button type="submit" loading={busy}>
+          <Button type="submit" loading={busy || locating || preparingPhoto}>
             {t('form.send')}
           </Button>
         </Stack>
@@ -179,28 +206,85 @@ export function ReportForm({ onShowMine }: { onShowMine: () => void }) {
   );
 }
 
+/** Optional: attaches where the resident is standing now. Asked for only when they press the button. */
+function PositionField({
+  position,
+  onChange,
+  busy,
+  onBusy,
+}: {
+  position: Position | null;
+  onChange: (position: Position | null) => void;
+  busy: boolean;
+  onBusy: (busy: boolean) => void;
+}) {
+  const { t } = useAppT();
+  const [problem, setProblem] = useState<PositionProblem | null>(null);
+
+  async function locate() {
+    onBusy(true);
+    setProblem(null);
+    const result = await currentPosition();
+    if (typeof result === 'string') setProblem(result);
+    else onChange(result);
+    onBusy(false);
+  }
+
+  return (
+    <Stack gap="xs" align="flex-start">
+      {position ? (
+        <div role="status">
+          <Text fw={600}>
+            <span aria-hidden>📍 </span>
+            {t('position.added')}
+          </Text>
+          <Accuracy position={position} />
+        </div>
+      ) : (
+        <Text c="dimmed" fz="sm">
+          {t('position.hint')}
+        </Text>
+      )}
+      <Group gap="sm">
+        <Button variant="light" loading={busy} onClick={() => void locate()}>
+          {t(position ? 'position.again' : 'position.add')}
+        </Button>
+        {position && (
+          <Button variant="subtle" disabled={busy} onClick={() => onChange(null)}>
+            {t('position.remove')}
+          </Button>
+        )}
+      </Group>
+      {problem && <SomethingFailed text={t(`position.${problem}`)} />}
+    </Stack>
+  );
+}
+
 function PhotoField({
   photo,
   onChange,
+  busy,
+  onBusy,
 }: {
   photo: string | null;
   onChange: (photo: string | null) => void;
+  busy: boolean;
+  onBusy: (busy: boolean) => void;
 }) {
   const { t } = useAppT();
   const input = useRef<HTMLInputElement>(null);
-  const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
   async function choose(file: File | undefined) {
     if (!file) return;
-    setBusy(true);
+    onBusy(true);
     setFailed(false);
     try {
       onChange(await smallPhoto(file));
     } catch {
       setFailed(true);
     } finally {
-      setBusy(false);
+      onBusy(false);
       if (input.current) input.current.value = ''; // so the same file can be chosen again
     }
   }

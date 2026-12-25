@@ -117,5 +117,16 @@
     "title": "We couldn't load the reports",
     "message": "Check your internet connection and try again.",
     "retry": "Try again"
+  },
+  "position": {
+    "hint": "Optional: if you are next to the fault now, you can add the exact location. Only you and the people who handle reports see it.",
+    "add": "Add exact location",
+    "added": "Exact location added",
+    "accuracy": "Accurate to about {{distance}}",
+    "again": "Update the location",
+    "remove": "Remove the location",
+    "openMap": "Open in a map",
+    "denied": "Location isn't allowed. You can allow it in your phone or browser settings, or just write where the fault is.",
+    "failed": "We couldn't find your location. Try again, or just write where the fault is."
   }
 }

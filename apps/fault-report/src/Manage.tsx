@@ -27,10 +27,12 @@ import {
 import { useReports } from './hooks';
 import { filterReports, isOpen, markReport, NO_FILTERS, urgentFirst, type Filters } from './logic';
 import {
+  Accuracy,
   CATEGORY_ICONS,
   Description,
   Fact,
   Loaded,
+  MapButton,
   Notice,
   ReportPhoto,
   ReportTags,
@@ -244,7 +246,15 @@ function ReportDetails({
       <Section title={t(`category.${data.category}`)} icon={CATEGORY_ICONS[data.category]}>
         <ReportTags report={data} />
         <Fact label={t('form.location')}>
-          <bdi>{data.location}</bdi>
+          <Stack gap="xs" align="flex-start">
+            <bdi>{data.location}</bdi>
+            {data.position && (
+              <>
+                <MapButton position={data.position} />
+                <Accuracy position={data.position} />
+              </>
+            )}
+          </Stack>
         </Fact>
         <Fact label={t('form.description')}>
           <Description report={data} />

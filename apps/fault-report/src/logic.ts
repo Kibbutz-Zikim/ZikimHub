@@ -10,11 +10,13 @@ import {
   type Status,
   type Urgency,
 } from './data';
+import type { Position } from './shared-candidate/currentPosition';
 
 export type Draft = {
   category: Category | null;
   urgency: Urgency;
   location: string;
+  position: Position | null;
   description: string;
 };
 export type DraftField = 'category' | 'location' | 'description';
@@ -44,6 +46,7 @@ export async function sendReport(
         category: draft.category,
         urgency: draft.urgency,
         location: draft.location.trim(),
+        ...(draft.position && { position: draft.position }),
         description: draft.description.trim(),
         lang,
         status: 'new',

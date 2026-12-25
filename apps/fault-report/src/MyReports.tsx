@@ -8,6 +8,7 @@ import {
   CATEGORY_ICONS,
   Description,
   Loaded,
+  MapButton,
   Notice,
   ReportPhoto,
   ReportTags,
@@ -106,6 +107,7 @@ function MyReport({ record, updated }: { record: ReportRecord; updated: boolean 
         </Text>
         <ReportTags report={data} />
         <Description report={data} />
+        {data.position && <MapButton position={data.position} />}
         <Text c="dimmed" fz="sm">
           {t('sentAt', { when: moment(record.createdAt) })}
         </Text>

@@ -117,5 +117,16 @@
     "title": "No pudimos cargar los avisos",
     "message": "Revisa tu conexión a internet e inténtalo de nuevo.",
     "retry": "Intentar de nuevo"
+  },
+  "position": {
+    "hint": "Opcional: si estás junto a la avería ahora, puedes añadir la ubicación exacta. Solo la ven tú y quienes se ocupan de los avisos.",
+    "add": "Añadir ubicación exacta",
+    "added": "Ubicación exacta añadida",
+    "accuracy": "Precisión aproximada: {{distance}}",
+    "again": "Actualizar la ubicación",
+    "remove": "Quitar la ubicación",
+    "openMap": "Abrir en el mapa",
+    "denied": "No hay permiso para la ubicación. Puedes darlo en los ajustes del teléfono o del navegador, o solo escribir dónde está la avería.",
+    "failed": "No pudimos encontrar tu ubicación. Inténtalo de nuevo o solo escribe dónde está la avería."
   }
 }

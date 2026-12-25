@@ -22,6 +22,7 @@ import {
   type Urgency,
 } from './data';
 import { useDelay, type ReportsLoad } from './hooks';
+import { mapLink, type Position } from './shared-candidate/currentPosition';
 
 export const CATEGORY_ICONS: Record<Category, string> = {
   plumbing: '🚰',
@@ -144,6 +145,38 @@ export function Notice({
         </Button>
       </Stack>
     </Alert>
+  );
+}
+
+export function Accuracy({ position }: { position: Position }) {
+  const { t } = useAppT();
+  const format = useFormat();
+  const distance = format.number(position.accuracy, {
+    style: 'unit',
+    unit: 'meter',
+    unitDisplay: 'long',
+  });
+  return (
+    <Text c="dimmed" fz="sm">
+      {t('position.accuracy', { distance })}
+    </Text>
+  );
+}
+
+/** Opens the exact place on a map, outside the app. */
+export function MapButton({ position }: { position: Position }) {
+  const { t } = useAppT();
+  return (
+    <Button
+      component="a"
+      href={mapLink(position)}
+      target="_blank"
+      rel="noreferrer"
+      variant="light"
+      leftSection={<span aria-hidden>📍</span>}
+    >
+      {t('position.openMap')}
+    </Button>
   );
 }
 

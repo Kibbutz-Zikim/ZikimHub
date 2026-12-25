@@ -57,6 +57,7 @@ const DRAFT = {
   category: 'electricity',
   urgency: 'urgent',
   location: ' Example path ',
+  position: null,
   description: ' A lamp is out ',
 } as const;
 const PICTURE = 'data:image/jpeg;base64,AAAA';
@@ -69,7 +70,13 @@ beforeEach(() => {
 describe('sending a report', () => {
   it('names the fields that are missing, in screen order', () => {
     expect(
-      missingFields({ category: null, urgency: 'normal', location: '  ', description: '' }),
+      missingFields({
+        category: null,
+        urgency: 'normal',
+        location: '  ',
+        position: null,
+        description: '',
+      }),
     ).toEqual(['category', 'location', 'description']);
     expect(missingFields(DRAFT)).toEqual([]);
   });
@@ -89,6 +96,15 @@ describe('sending a report', () => {
       },
     });
     expect(picture?.visibility).toBe('private');
+  });
+
+  it('saves the exact location only when it was added', async () => {
+    const position = { latitude: 10.12345, longitude: 20.54321, accuracy: 8 };
+    await sendReport(reports, photos, DRAFT, null, 'he');
+    await sendReport(reports, photos, { ...DRAFT, position }, null, 'he');
+    const saved = (await reports.list()).map((r) => r.data.position);
+    expect(saved).toHaveLength(2);
+    expect(saved).toEqual(expect.arrayContaining([undefined, position]));
   });
 
   it('leaves no picture behind when the report fails', async () => {
@@ -150,6 +166,12 @@ it('skips records that do not fit', () => {
   expect(isReport(REPORT)).toBe(true);
   expect(isReport({ ...REPORT, category: 'something else' })).toBe(false);
   expect(isReport({})).toBe(false);
+  expect(isReport({ ...REPORT, position: { latitude: 10, longitude: 20, accuracy: 5 } })).toBe(
+    true,
+  );
+  expect(isReport({ ...REPORT, position: { latitude: 'x', longitude: 20, accuracy: 5 } })).toBe(
+    false,
+  );
   expect(isPhoto({ dataUrl: PICTURE })).toBe(true);
   expect(isPhoto({ dataUrl: 'https://example.test/a.jpg' })).toBe(false);
 });

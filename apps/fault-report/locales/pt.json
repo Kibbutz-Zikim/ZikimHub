@@ -117,5 +117,16 @@
     "title": "Não conseguimos carregar os avisos",
     "message": "Confira a sua internet e tente de novo.",
     "retry": "Tentar de novo"
+  },
+  "position": {
+    "hint": "Opcional: se você está ao lado do problema agora, pode adicionar a localização exata. Só você e quem cuida dos avisos veem.",
+    "add": "Adicionar localização exata",
+    "added": "Localização exata adicionada",
+    "accuracy": "Precisão aproximada: {{distance}}",
+    "again": "Atualizar a localização",
+    "remove": "Remover a localização",
+    "openMap": "Abrir no mapa",
+    "denied": "A localização não está permitida. Você pode permitir nas configurações do telefone ou do navegador, ou só escrever onde está o problema.",
+    "failed": "Não conseguimos encontrar a sua localização. Tente de novo ou só escreva onde está o problema."
   }
 }
