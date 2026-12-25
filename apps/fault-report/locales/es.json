@@ -1,0 +1,173 @@
+{
+  "tabs": {
+    "report": "Nuevo aviso",
+    "mine": "Mis avisos",
+    "manage": "Gestión"
+  },
+  "category": {
+    "plumbing": "Fontanería",
+    "gardening": "Jardinería",
+    "electricity": "Electricidad",
+    "home": "Avería en casa",
+    "communications": "Internet y teléfono"
+  },
+  "urgency": {
+    "urgent": "Urgente",
+    "normal": "Normal",
+    "low": "No es urgente"
+  },
+  "status": {
+    "new": "Nuevo",
+    "read": "Leído",
+    "handled": "Resuelto",
+    "notRelevant": "No corresponde"
+  },
+  "form": {
+    "title": "¿Qué pasó?",
+    "category": "Tipo de avería",
+    "categoryMissing": "Elige el tipo de avería.",
+    "location": "¿Dónde está?",
+    "locationHint": "Por ejemplo: junto al salón",
+    "locationMissing": "Escribe dónde está la avería.",
+    "description": "¿Qué problema hay?",
+    "descriptionHint": "¿Qué no funciona y desde cuándo?",
+    "descriptionMissing": "Escribe cuál es el problema.",
+    "urgency": "¿Es urgente?",
+    "danger": "¿Hay peligro, como olor a gas o un cable pelado? No esperes una respuesta aquí. Aléjate y llama a emergencias.",
+    "phone": "Teléfono de contacto",
+    "phoneFromProfile": "Quien se ocupe del aviso podrá llamar al número de tu perfil.",
+    "phoneNone": "No hay ningún número en tu perfil. Para que te puedan llamar, añádelo en tu pantalla personal, \"Yo\". También puedes enviar sin él.",
+    "send": "Enviar aviso",
+    "failed": "El aviso no se envió. Lo que escribiste sigue aquí. Revisa tu conexión a internet e inténtalo de nuevo."
+  },
+  "photo": {
+    "label": "Foto (opcional)",
+    "title": "Foto",
+    "hint": "Muestra solo la avería, sin personas.",
+    "add": "Añadir una foto",
+    "replace": "Cambiar la foto",
+    "remove": "Quitar la foto",
+    "show": "Ver la foto",
+    "alt": "La foto añadida al aviso",
+    "failed": "No pudimos abrir esta foto. Prueba con otra.",
+    "missing": "No pudimos mostrar la foto."
+  },
+  "sent": {
+    "title": "Aviso enviado",
+    "message": "Puedes seguirlo en \"Mis avisos\".",
+    "showMine": "Ver mis avisos",
+    "another": "Avisar de otra avería"
+  },
+  "sentAt": "Enviado: {{when}}",
+  "updatedAt": "Actualizado: {{when}}",
+  "formerMember": "Alguien que ya no está",
+  "mine": {
+    "open": "Abiertos",
+    "noOpen": "No tienes avisos abiertos.",
+    "history": "Historial",
+    "emptyTitle": "Todavía no hay avisos",
+    "emptyMessage": "Aquí verás las averías que avises y cómo van.",
+    "report": "Avisar de una avería",
+    "updated": "Novedad",
+    "showUpdates": "Ver la novedad",
+    "updates_one": "Hay novedades en 1 de tus avisos",
+    "updates_other": "Hay novedades en {{count}} de tus avisos"
+  },
+  "manage": {
+    "title": "Gestionar las averías",
+    "onlyManagers": "Solo quienes administran esta aplicación ven esta parte.",
+    "reportTitle": "Detalles de la avería",
+    "view": "Qué avisos mostrar",
+    "open": "Abiertos",
+    "history": "Historial",
+    "newReports_one": "Hay 1 aviso nuevo",
+    "newReports_other": "Hay {{count}} avisos nuevos",
+    "showNew": "Ver los avisos",
+    "openEmpty": "No hay avisos abiertos",
+    "openEmptyMessage": "Los avisos nuevos aparecerán aquí.",
+    "historyEmpty": "Todavía no hay historial",
+    "historyEmptyMessage": "Aquí aparecerán los avisos resueltos o que no corresponden.",
+    "cutOff": "Se muestran los últimos 500 avisos.",
+    "details": "Ver detalles",
+    "detailsOf": "Ver detalles: {{category}}, {{location}}",
+    "back": "Volver a la lista",
+    "reporter": "Quién avisó",
+    "sent": "Enviado",
+    "lastChange": "Último cambio",
+    "phoneNone": "Sin número en el perfil",
+    "phoneFailed": "No pudimos cargar el número",
+    "markRead": "Marcar como leído",
+    "markHandled": "Marcar como resuelto",
+    "markNotRelevant": "Marcar que no corresponde",
+    "reopen": "Volver a abrir",
+    "marked": {
+      "new": "Marcado como nuevo.",
+      "read": "Marcado como leído. Está en los abiertos.",
+      "handled": "Marcado como resuelto. Pasó al historial.",
+      "notRelevant": "Marcado que no corresponde. Pasó al historial."
+    },
+    "markFailed": "El cambio no se guardó. Revisa tu conexión a internet e inténtalo de nuevo."
+  },
+  "filter": {
+    "all": "Todos",
+    "category": "Tipo",
+    "urgency": "Urgencia",
+    "status": "Estado",
+    "noneTitle": "Ningún aviso coincide con los filtros",
+    "clear": "Quitar filtros"
+  },
+  "error": {
+    "title": "No pudimos cargar los avisos",
+    "message": "Revisa tu conexión a internet e inténtalo de nuevo.",
+    "retry": "Intentar de nuevo"
+  },
+  "position": {
+    "hint": "Opcional: si estás junto a la avería ahora, puedes añadir la ubicación exacta. Solo la ven tú y quienes se ocupan de los avisos.",
+    "add": "Añadir ubicación exacta",
+    "added": "Ubicación exacta añadida",
+    "accuracy": "Precisión aproximada: {{distance}}",
+    "again": "Actualizar la ubicación",
+    "remove": "Quitar la ubicación",
+    "openMap": "Abrir en el mapa",
+    "denied": "No hay permiso para la ubicación. Puedes darlo en los ajustes del teléfono o del navegador, o solo escribir dónde está la avería.",
+    "failed": "No pudimos encontrar tu ubicación. Inténtalo de nuevo o solo escribe dónde está la avería.",
+    "blockedByDevice": "Tu dispositivo no deja que el navegador use tu ubicación. Actívala para el navegador en los ajustes del dispositivo, en privacidad, e inténtalo de nuevo. También puedes solo escribir dónde está la avería."
+  },
+  "tutorial": {
+    "button": "¿Cómo funciona?",
+    "title": "¿Cómo funciona?",
+    "skip": "Saltar",
+    "step": "Paso {{step}} de {{total}}",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "done": "Empezar",
+    "resident": {
+      "report": {
+        "title": "Avisa de una avería",
+        "text": "En \"Nuevo aviso\", elige el tipo de avería, escribe dónde está y qué pasa, y pulsa \"Enviar aviso\"."
+      },
+      "details": {
+        "title": "Ayuda a encontrarla",
+        "text": "Puedes añadir una foto y la ubicación exacta, y elegir si es urgente. Para que te puedan llamar, añade tu teléfono en tu pantalla personal, \"Yo\"."
+      },
+      "follow": {
+        "title": "Sigue la reparación",
+        "text": "En \"Mis avisos\" ves si el aviso se leyó o se resolvió. Cuando haya novedades, verás un mensaje al abrir la app."
+      }
+    },
+    "manager": {
+      "find": {
+        "title": "Para gestionar: encuentra los avisos",
+        "text": "En \"Gestión\" están todos los avisos abiertos, primero los urgentes. Puedes filtrar por tipo, urgencia y estado."
+      },
+      "open": {
+        "title": "Abre un aviso",
+        "text": "Pulsa \"Ver detalles\" para ver la descripción y, si hay, la foto, el mapa y el teléfono. Márcalo como leído para que la persona sepa que lo vieron."
+      },
+      "handle": {
+        "title": "Márcalo como resuelto",
+        "text": "Al terminar, pulsa \"Marcar como resuelto\", o \"Marcar que no corresponde\" si no hay nada que arreglar. Pasa al historial, y desde allí se puede volver a abrir."
+      }
+    }
+  }
+}

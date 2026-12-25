@@ -1,0 +1,173 @@
+{
+  "tabs": {
+    "report": "Novo aviso",
+    "mine": "Meus avisos",
+    "manage": "Gestão"
+  },
+  "category": {
+    "plumbing": "Encanamento",
+    "gardening": "Jardinagem",
+    "electricity": "Eletricidade",
+    "home": "Problema em casa",
+    "communications": "Internet e telefone"
+  },
+  "urgency": {
+    "urgent": "Urgente",
+    "normal": "Normal",
+    "low": "Não é urgente"
+  },
+  "status": {
+    "new": "Novo",
+    "read": "Lido",
+    "handled": "Resolvido",
+    "notRelevant": "Não se aplica"
+  },
+  "form": {
+    "title": "O que aconteceu?",
+    "category": "Tipo de problema",
+    "categoryMissing": "Escolha o tipo de problema.",
+    "location": "Onde fica?",
+    "locationHint": "Por exemplo: ao lado do salão",
+    "locationMissing": "Escreva onde está o problema.",
+    "description": "Qual é o problema?",
+    "descriptionHint": "O que não funciona, e desde quando?",
+    "descriptionMissing": "Escreva qual é o problema.",
+    "urgency": "É urgente?",
+    "danger": "Há perigo, como cheiro de gás ou um fio desencapado? Não espere uma resposta aqui. Afaste-se e ligue para a emergência.",
+    "phone": "Telefone para contato",
+    "phoneFromProfile": "Quem cuidar do aviso poderá ligar para o número do seu perfil.",
+    "phoneNone": "Não há número no seu perfil. Para receber uma ligação, adicione um na sua tela pessoal, \"Eu\". Você também pode enviar sem ele.",
+    "send": "Enviar aviso",
+    "failed": "O aviso não foi enviado. O que você escreveu continua aqui. Confira a sua internet e tente de novo."
+  },
+  "photo": {
+    "label": "Foto (opcional)",
+    "title": "Foto",
+    "hint": "Mostre só o problema, sem pessoas.",
+    "add": "Adicionar uma foto",
+    "replace": "Trocar a foto",
+    "remove": "Remover a foto",
+    "show": "Ver a foto",
+    "alt": "A foto adicionada ao aviso",
+    "failed": "Não conseguimos abrir esta foto. Tente outra.",
+    "missing": "Não conseguimos mostrar a foto."
+  },
+  "sent": {
+    "title": "Aviso enviado",
+    "message": "Você pode acompanhar em \"Meus avisos\".",
+    "showMine": "Ver meus avisos",
+    "another": "Relatar outro problema"
+  },
+  "sentAt": "Enviado: {{when}}",
+  "updatedAt": "Atualizado: {{when}}",
+  "formerMember": "Alguém que não está mais aqui",
+  "mine": {
+    "open": "Abertos",
+    "noOpen": "Você não tem avisos abertos.",
+    "history": "Histórico",
+    "emptyTitle": "Ainda não há avisos",
+    "emptyMessage": "Aqui aparecem os problemas que você relatar e o andamento.",
+    "report": "Relatar um problema",
+    "updated": "Novidade",
+    "showUpdates": "Ver a novidade",
+    "updates_one": "Há novidade em 1 dos seus avisos",
+    "updates_other": "Há novidades em {{count}} dos seus avisos"
+  },
+  "manage": {
+    "title": "Gerenciar os problemas",
+    "onlyManagers": "Só quem administra este aplicativo vê esta parte.",
+    "reportTitle": "Detalhes do problema",
+    "view": "Quais avisos mostrar",
+    "open": "Abertos",
+    "history": "Histórico",
+    "newReports_one": "Há 1 aviso novo",
+    "newReports_other": "Há {{count}} avisos novos",
+    "showNew": "Ver os avisos",
+    "openEmpty": "Não há avisos abertos",
+    "openEmptyMessage": "Os avisos novos aparecem aqui.",
+    "historyEmpty": "Ainda não há histórico",
+    "historyEmptyMessage": "Aqui aparecem os avisos resolvidos ou que não se aplicam.",
+    "cutOff": "Mostrando os últimos 500 avisos.",
+    "details": "Ver detalhes",
+    "detailsOf": "Ver detalhes: {{category}}, {{location}}",
+    "back": "Voltar para a lista",
+    "reporter": "Quem avisou",
+    "sent": "Enviado",
+    "lastChange": "Última mudança",
+    "phoneNone": "Sem número no perfil",
+    "phoneFailed": "Não conseguimos carregar o número",
+    "markRead": "Marcar como lido",
+    "markHandled": "Marcar como resolvido",
+    "markNotRelevant": "Marcar que não se aplica",
+    "reopen": "Abrir de novo",
+    "marked": {
+      "new": "Marcado como novo.",
+      "read": "Marcado como lido. Está nos abertos.",
+      "handled": "Marcado como resolvido. Foi para o histórico.",
+      "notRelevant": "Marcado que não se aplica. Foi para o histórico."
+    },
+    "markFailed": "A mudança não foi salva. Confira a sua internet e tente de novo."
+  },
+  "filter": {
+    "all": "Todos",
+    "category": "Tipo",
+    "urgency": "Urgência",
+    "status": "Situação",
+    "noneTitle": "Nenhum aviso corresponde aos filtros",
+    "clear": "Limpar filtros"
+  },
+  "error": {
+    "title": "Não conseguimos carregar os avisos",
+    "message": "Confira a sua internet e tente de novo.",
+    "retry": "Tentar de novo"
+  },
+  "position": {
+    "hint": "Opcional: se você está ao lado do problema agora, pode adicionar a localização exata. Só você e quem cuida dos avisos veem.",
+    "add": "Adicionar localização exata",
+    "added": "Localização exata adicionada",
+    "accuracy": "Precisão aproximada: {{distance}}",
+    "again": "Atualizar a localização",
+    "remove": "Remover a localização",
+    "openMap": "Abrir no mapa",
+    "denied": "A localização não está permitida. Você pode permitir nas configurações do telefone ou do navegador, ou só escrever onde está o problema.",
+    "failed": "Não conseguimos encontrar a sua localização. Tente de novo ou só escreva onde está o problema.",
+    "blockedByDevice": "Seu aparelho não deixa o navegador usar a sua localização. Ative a localização para o navegador nas configurações do aparelho, em privacidade, e tente de novo. Você também pode só escrever onde está o problema."
+  },
+  "tutorial": {
+    "button": "Como funciona?",
+    "title": "Como funciona?",
+    "skip": "Pular",
+    "step": "Passo {{step}} de {{total}}",
+    "back": "Voltar",
+    "next": "Próximo",
+    "done": "Começar",
+    "resident": {
+      "report": {
+        "title": "Relate um problema",
+        "text": "Em \"Novo aviso\", escolha o tipo de problema, escreva onde fica e o que aconteceu, e toque em \"Enviar aviso\"."
+      },
+      "details": {
+        "title": "Ajude a encontrar",
+        "text": "Você pode adicionar uma foto e a localização exata, e escolher se é urgente. Para receber uma ligação, adicione seu telefone na sua tela pessoal, \"Eu\"."
+      },
+      "follow": {
+        "title": "Acompanhe o conserto",
+        "text": "Em \"Meus avisos\" você vê se o aviso foi lido ou resolvido. Quando houver novidade, aparece uma mensagem ao abrir o app."
+      }
+    },
+    "manager": {
+      "find": {
+        "title": "Para a gestão: encontre os avisos",
+        "text": "Em \"Gestão\" estão todos os avisos abertos, os urgentes primeiro. Você pode filtrar por tipo, urgência e situação."
+      },
+      "open": {
+        "title": "Abra um aviso",
+        "text": "Toque em \"Ver detalhes\" para ver a descrição e, se houver, a foto, o mapa e o telefone. Marque como lido para a pessoa saber que foi visto."
+      },
+      "handle": {
+        "title": "Marque como resolvido",
+        "text": "Ao terminar, toque em \"Marcar como resolvido\", ou \"Marcar que não se aplica\" se não houver o que consertar. Ele vai para o histórico, e de lá pode ser aberto de novo."
+      }
+    }
+  }
+}
