@@ -1,0 +1,121 @@
+{
+  "tabs": {
+    "report": "Nuevo aviso",
+    "mine": "Mis avisos",
+    "manage": "Gestión"
+  },
+  "category": {
+    "plumbing": "Fontanería",
+    "gardening": "Jardinería",
+    "electricity": "Electricidad",
+    "home": "Avería en casa",
+    "communications": "Internet y teléfono"
+  },
+  "urgency": {
+    "urgent": "Urgente",
+    "normal": "Normal",
+    "low": "No es urgente"
+  },
+  "status": {
+    "new": "Nuevo",
+    "read": "Leído",
+    "handled": "Resuelto",
+    "notRelevant": "No corresponde"
+  },
+  "form": {
+    "title": "¿Qué pasó?",
+    "category": "Tipo de avería",
+    "categoryMissing": "Elige el tipo de avería.",
+    "location": "¿Dónde está?",
+    "locationHint": "Por ejemplo: junto al salón",
+    "locationMissing": "Escribe dónde está la avería.",
+    "description": "¿Qué problema hay?",
+    "descriptionHint": "¿Qué no funciona y desde cuándo?",
+    "descriptionMissing": "Escribe cuál es el problema.",
+    "urgency": "¿Es urgente?",
+    "danger": "¿Hay peligro, como olor a gas o un cable pelado? No esperes una respuesta aquí. Aléjate y llama a emergencias.",
+    "phone": "Teléfono de contacto",
+    "phoneFromProfile": "Quien se ocupe del aviso podrá llamar al número de tu perfil.",
+    "phoneNone": "No hay ningún número en tu perfil. Para que te puedan llamar, añádelo en tu pantalla personal, \"Yo\". También puedes enviar sin él.",
+    "send": "Enviar aviso",
+    "failed": "El aviso no se envió. Lo que escribiste sigue aquí. Revisa tu conexión a internet e inténtalo de nuevo."
+  },
+  "photo": {
+    "label": "Foto (opcional)",
+    "title": "Foto",
+    "hint": "Muestra solo la avería, sin personas.",
+    "add": "Añadir una foto",
+    "replace": "Cambiar la foto",
+    "remove": "Quitar la foto",
+    "show": "Ver la foto",
+    "alt": "La foto añadida al aviso",
+    "failed": "No pudimos abrir esta foto. Prueba con otra.",
+    "missing": "No pudimos mostrar la foto."
+  },
+  "sent": {
+    "title": "Aviso enviado",
+    "message": "Puedes seguirlo en \"Mis avisos\".",
+    "showMine": "Ver mis avisos",
+    "another": "Avisar de otra avería"
+  },
+  "sentAt": "Enviado: {{when}}",
+  "updatedAt": "Actualizado: {{when}}",
+  "formerMember": "Alguien que ya no está",
+  "mine": {
+    "open": "Abiertos",
+    "noOpen": "No tienes avisos abiertos.",
+    "history": "Historial",
+    "emptyTitle": "Todavía no hay avisos",
+    "emptyMessage": "Aquí verás las averías que avises y cómo van.",
+    "report": "Avisar de una avería",
+    "updated": "Novedad",
+    "showUpdates": "Ver la novedad",
+    "updates_one": "Hay novedades en 1 de tus avisos",
+    "updates_other": "Hay novedades en {{count}} de tus avisos"
+  },
+  "manage": {
+    "view": "Qué avisos mostrar",
+    "open": "Abiertos",
+    "history": "Historial",
+    "newReports_one": "Hay 1 aviso nuevo",
+    "newReports_other": "Hay {{count}} avisos nuevos",
+    "showNew": "Ver los avisos",
+    "openEmpty": "No hay avisos abiertos",
+    "openEmptyMessage": "Los avisos nuevos aparecerán aquí.",
+    "historyEmpty": "Todavía no hay historial",
+    "historyEmptyMessage": "Aquí aparecerán los avisos resueltos o que no corresponden.",
+    "cutOff": "Se muestran los últimos 500 avisos.",
+    "details": "Ver detalles",
+    "detailsOf": "Ver detalles: {{category}}, {{location}}",
+    "back": "Volver a la lista",
+    "reporter": "Quién avisó",
+    "sent": "Enviado",
+    "lastChange": "Último cambio",
+    "phoneNone": "Sin número en el perfil",
+    "phoneFailed": "No pudimos cargar el número",
+    "markRead": "Marcar como leído",
+    "markHandled": "Marcar como resuelto",
+    "markNotRelevant": "Marcar que no corresponde",
+    "reopen": "Volver a abrir",
+    "marked": {
+      "new": "Marcado como nuevo.",
+      "read": "Marcado como leído. Está en los abiertos.",
+      "handled": "Marcado como resuelto. Pasó al historial.",
+      "notRelevant": "Marcado que no corresponde. Pasó al historial."
+    },
+    "markFailed": "El cambio no se guardó. Revisa tu conexión a internet e inténtalo de nuevo."
+  },
+  "filter": {
+    "all": "Todos",
+    "category": "Tipo",
+    "urgency": "Urgencia",
+    "status": "Estado",
+    "noneTitle": "Ningún aviso coincide con los filtros",
+    "clear": "Quitar filtros"
+  },
+  "error": {
+    "title": "No pudimos cargar los avisos",
+    "message": "Revisa tu conexión a internet e inténtalo de nuevo.",
+    "retry": "Intentar de nuevo"
+  }
+}

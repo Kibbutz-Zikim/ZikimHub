@@ -1,0 +1,121 @@
+{
+  "tabs": {
+    "report": "New report",
+    "mine": "My reports",
+    "manage": "Manage"
+  },
+  "category": {
+    "plumbing": "Plumbing",
+    "gardening": "Gardening",
+    "electricity": "Electricity",
+    "home": "Problem at home",
+    "communications": "Internet and phone"
+  },
+  "urgency": {
+    "urgent": "Urgent",
+    "normal": "Normal",
+    "low": "Not urgent"
+  },
+  "status": {
+    "new": "New",
+    "read": "Read",
+    "handled": "Handled",
+    "notRelevant": "Not relevant"
+  },
+  "form": {
+    "title": "What happened?",
+    "category": "Type of fault",
+    "categoryMissing": "Choose the type of fault.",
+    "location": "Where is it?",
+    "locationHint": "For example: next to the clubhouse",
+    "locationMissing": "Write where the fault is.",
+    "description": "What is wrong?",
+    "descriptionHint": "What isn't working, and since when?",
+    "descriptionMissing": "Write what is wrong.",
+    "urgency": "How urgent is it?",
+    "danger": "Is there danger, such as a smell of gas or a bare electric wire? Don't wait for an answer here. Move away and call the emergency services.",
+    "phone": "Contact phone",
+    "phoneFromProfile": "Whoever handles the report can call the number in your profile.",
+    "phoneNone": "There is no number in your profile. To get a call, add one on your personal screen, \"Me\". You can also send without it.",
+    "send": "Send report",
+    "failed": "The report wasn't sent. What you wrote is still here. Check your internet connection and try again."
+  },
+  "photo": {
+    "label": "Picture (optional)",
+    "title": "Picture",
+    "hint": "Show only the fault, without people.",
+    "add": "Add a picture",
+    "replace": "Change the picture",
+    "remove": "Remove the picture",
+    "show": "Show the picture",
+    "alt": "The picture added to the report",
+    "failed": "We couldn't open this picture. Try another one.",
+    "missing": "We couldn't show the picture."
+  },
+  "sent": {
+    "title": "Report sent",
+    "message": "You can follow it under \"My reports\".",
+    "showMine": "Show my reports",
+    "another": "Report another fault"
+  },
+  "sentAt": "Sent: {{when}}",
+  "updatedAt": "Updated: {{when}}",
+  "formerMember": "A former member",
+  "mine": {
+    "open": "Open",
+    "noOpen": "You have no open reports.",
+    "history": "History",
+    "emptyTitle": "No reports yet",
+    "emptyMessage": "Faults you report will appear here, with their status.",
+    "report": "Report a fault",
+    "updated": "New update",
+    "showUpdates": "Show the update",
+    "updates_one": "There is an update on 1 of your reports",
+    "updates_other": "There are updates on {{count}} of your reports"
+  },
+  "manage": {
+    "view": "Which reports to show",
+    "open": "Open",
+    "history": "History",
+    "newReports_one": "1 new report is waiting",
+    "newReports_other": "{{count}} new reports are waiting",
+    "showNew": "Show the reports",
+    "openEmpty": "No open reports",
+    "openEmptyMessage": "New reports will appear here.",
+    "historyEmpty": "No history yet",
+    "historyEmptyMessage": "Reports marked as handled or not relevant will appear here.",
+    "cutOff": "Showing the latest 500 reports.",
+    "details": "See details",
+    "detailsOf": "See details: {{category}}, {{location}}",
+    "back": "Back to the list",
+    "reporter": "Reported by",
+    "sent": "Sent",
+    "lastChange": "Last change",
+    "phoneNone": "No number in their profile",
+    "phoneFailed": "We couldn't load the number",
+    "markRead": "Mark as read",
+    "markHandled": "Mark as handled",
+    "markNotRelevant": "Mark as not relevant",
+    "reopen": "Move back to open",
+    "marked": {
+      "new": "Marked as new.",
+      "read": "Marked as read. It is with the open reports.",
+      "handled": "Marked as handled and moved to the history.",
+      "notRelevant": "Marked as not relevant and moved to the history."
+    },
+    "markFailed": "The change wasn't saved. Check your internet connection and try again."
+  },
+  "filter": {
+    "all": "All",
+    "category": "Type",
+    "urgency": "Urgency",
+    "status": "Status",
+    "noneTitle": "No reports match these filters",
+    "clear": "Clear filters"
+  },
+  "error": {
+    "title": "We couldn't load the reports",
+    "message": "Check your internet connection and try again.",
+    "retry": "Try again"
+  }
+}

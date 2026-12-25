@@ -1,0 +1,20 @@
+{
+  "slug": "fault-report",
+  "kind": "internal",
+  "name": {
+    "he": "פתיחת תקלה",
+    "en": "Report a fault",
+    "es": "Avisar de una avería",
+    "pt": "Relatar um problema"
+  },
+  "description": {
+    "he": "לדווח על תקלה בקיבוץ ולעקוב אחרי הטיפול",
+    "en": "Report something broken and follow the repair",
+    "es": "Avisa de algo roto y sigue la reparación",
+    "pt": "Avise que algo quebrou e acompanhe o conserto"
+  },
+  "icon": "🛠️",
+  "sdkVersion": "0.11.0",
+  "environments": ["dev"],
+  "roles": ["member"]
+}
